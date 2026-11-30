@@ -27,6 +27,21 @@ ONLINE_URLS = [
 # 第三方解密网关（作者本人在 workflow 里同款用法）
 DECRYPT_GW = "http://www.xn--sss604efuw.art/jm/jiemi.php?url=http%3A%2F%2Fwww.%E9%A5%AD%E5%A4%AA%E7%A1%AC.art%2Ftv"
 
+# 本地覆盖规则：解析类不在包内（实测确认），强制移出搜索队列
+FORCE_NOSEARCH = {"csp_XPathGuard"}
+
+
+def apply_local_patch(cfg):
+    n = 0
+    for s in cfg.get("sites", []):
+        if str(s.get("api")) in FORCE_NOSEARCH and int(s.get("searchable", 1)) != 0:
+            s["searchable"] = 0
+            s["quickSearch"] = 0
+            n += 1
+    if n:
+        print(f"[=] 本地规则：{n} 个源已移出搜索队列")
+    return cfg
+
 
 def _fetch(url, timeout=30):
     ctx = ssl.create_default_context()
@@ -130,6 +145,7 @@ def main():
             print(f"[+] lives 已替换为自己的线路，共 {len(lives)} 条")
 
     # --- 统计 ---
+    apply_local_patch(cfg)
     ss = cfg.get("sites", [])
     sea = [s for s in ss if int(s.get("searchable", 1)) == 1]
     qs = [s for s in sea if int(s.get("quickSearch", 0)) == 1]

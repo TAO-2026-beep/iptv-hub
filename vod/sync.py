@@ -25,6 +25,22 @@ ONLINE = ["http://www.xn--sss604efuw.net/tv", "http://xn--sss604efuw.net/tv"]
 SPIDER_BASE = "https://raw.githubusercontent.com/qist/tvbox/master/jar/fan.txt"
 SPIDER_MIRROR = "https://gh-proxy.org/" + SPIDER_BASE
 
+# 本地覆盖规则：这些源的解析类在包内不存在（已实测确认），强制不参与搜索，
+# 避免占用搜索并发槽位、拖慢整体返回。上游若修复了类，可从此列表移除。
+FORCE_NOSEARCH = {"csp_XPathGuard"}
+
+
+def apply_local_patch(cfg):
+    n = 0
+    for s in cfg.get("sites", []):
+        if str(s.get("api")) in FORCE_NOSEARCH and int(s.get("searchable", 1)) != 0:
+            s["searchable"] = 0
+            s["quickSearch"] = 0
+            n += 1
+    if n:
+        print(f"[=] 本地规则：{n} 个源已移出搜索队列")
+    return cfg
+
 
 def fetch(u, timeout=30):
     ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
@@ -68,6 +84,7 @@ def main():
         return 0
 
     online = json.loads(normalize(raw))
+    apply_local_patch(online)          # 对比前先应用本地规则，保证与本地状态可比
     online_sites = {s["key"]: s for s in online.get("sites", [])}
 
     # --- 2. 对比 ---
@@ -127,6 +144,7 @@ def main():
             online["spider"] = f"./jar/fan.txt;md5;{md5}"
         if os.path.exists(os.path.join(BASE, "my_lives.json")):
             online["lives"] = json.load(open(os.path.join(BASE, "my_lives.json"), encoding="utf-8"))
+        apply_local_patch(online)
         json.dump(online, open(CFG, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("[+] tvbox.json 已更新")
         print("CHANGED=1")
