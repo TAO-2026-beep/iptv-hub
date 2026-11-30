@@ -1,0 +1,79 @@
+name: vod-cloud
+
+# 云端聚合层：每日巡检源池 → 自动提交 → 自动部署
+# 关键：Actions 跑在境外 IP，能访问本机直连被限的采集源
+
+on:
+  schedule:
+    # UTC 03:00 = 北京时间 11:00
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vod-cloud
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 源池巡检
+    runs-on: ubuntu-latest
+    outputs:
+      sources_json: ${{ steps.probe.outputs.sources_json }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 巡检候选源
+        id: probe
+        working-directory: vod-worker
+        run: |
+          python check_sources.py --probe 战狼2 --timeout 15 --max-ms 4000 --workers 10
+          echo "sources_json=$(cat sources.json | python -c 'import json,sys; print(json.dumps(json.load(sys.stdin)))')" >> $GITHUB_OUTPUT
+
+      - name: 提交巡检结果
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          file_pattern: "vod-worker/sources.json worker/sources-report.md"
+
+  deploy:
+    name: 部署到 Cloudflare
+    needs: check
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 发布 Worker
+        working-directory: vod-worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 deploy \
+            --name vod-cloud \
+            --var "SOURCES_JSON:${{ needs.check.outputs.sources_json }}"
+
+  verify:
+    name: 部署后验证
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 探测线上接口
+        run: |
+          URL="https://vod-cloud.${{ secrets.CLOUDFLARE_SUBDOMAIN || 'workers' }}.dev"
+          for i in 1 2 3; do
+            echo "--- 第 $i 次探测 ---"
+            curl -s -m 25 "$URL/health" | head -c 1200
+            echo
+            curl -s -m 25 "$URL/api.php/provide/vod/?wd=%E6%9D%80%E7%A0%B4%E7%8B%BC" | head -c 600
+            echo
+            sleep 5
+          done

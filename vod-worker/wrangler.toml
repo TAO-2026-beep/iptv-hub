@@ -1,0 +1,11 @@
+name = "vod-cloud"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+compatibility_flags = ["nodejs_compat"]
+
+# 源清单在 CI 中由巡检结果注入（SOURCES_JSON），此处不硬编码
+[vars]
+
+# 部署与源码分离：CI 每次巡检后重新发布，源池与规则始终来自仓库
+[observability]
+enabled = true

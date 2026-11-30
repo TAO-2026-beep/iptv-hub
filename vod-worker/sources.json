@@ -1,0 +1,20 @@
+[
+  {
+    "id": "bdzy",
+    "name": "百度资源",
+    "url": "https://api.apibdzy.com/api.php/provide/vod/",
+    "enabled": true
+  },
+  {
+    "id": "360zy",
+    "name": "360资源",
+    "url": "https://360zy.com/api.php/provide/vod/from/360zy/",
+    "enabled": true
+  },
+  {
+    "id": "mdzy",
+    "name": "魔都资源",
+    "url": "https://www.mdzyapi.com/api.php/provide/vod/from/modum3u8/",
+    "enabled": true
+  }
+]
