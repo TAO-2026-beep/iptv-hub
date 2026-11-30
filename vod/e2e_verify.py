@@ -152,7 +152,7 @@ for s in sea:
 if bad_field:
     bad(f"{len(bad_field)} 个源字段缺失: {bad_field[:5]}")
 else:
-    ok("32 个搜索源字段完整（key/name/api/type 均非空）")
+    ok(f"{len(sea)} 个搜索源字段完整（key/name/api/type 均非空）")
 
 if missing_cls:
     warn(f"{len(missing_cls)} 个源的类不在包内: {missing_cls[:5]}")
@@ -219,7 +219,7 @@ if FAIL:
     print("\n结论：存在阻断性问题，客户端可能无法正常加载。")
     sys.exit(1)
 else:
-    print("\n结论：全链路通过，客户端可正常加载并使用 32 个搜索源。")
+    print(f"\n结论：全链路通过，客户端可正常加载并使用 {len(sea)} 个搜索源（{sum(1 for x in sea if int(x.get('quickSearch',0))==1)} 个快源）。")
     if WARN:
         print("  非阻断告警：")
         for w in WARN: print("   -", w)
