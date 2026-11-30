@@ -194,7 +194,7 @@ for lv in cfg.get("lives", []):
     if not u.startswith("http"):
         continue
     try:
-        st, d = http_get(u, timeout=30, retries=2)
+        st, d = http_get(u, timeout=40, retries=3)
         ok(f"{lv.get('name')} HTTP {st}，{len(d)} 字节")
     except Exception as e:
         warn(f"{lv.get('name')} 不可达（{str(e)[:40]}）—— 不影响点播搜索")

@@ -17,14 +17,6 @@
     "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-    "name": "Kimentanm",
-    "type": 0,
-    "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-    "playerType": 1,
-    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
     "name": "虎牙一起看",
     "type": 0,
     "url": "https://sub.ottiptv.cc/huyayqk.m3u",
