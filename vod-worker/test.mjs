@@ -61,6 +61,40 @@ else {
   ok(`去重后无重复片名（重复 ${dup} 条）`);
 }
 
+console.log('\n[3b] 搜索降级链与多样性');
+{
+  const m = s1.data._meta || {};
+  ok(`降级链元信息：尝试 ${m.sourcesTried} 源 / 一轮成功 ${m.firstRoundOk} / 重试 ${m.retried} 源 / 重试成功 ${m.retryOk} / 失败 ${m.failed}`);
+  const bySrc = new Map();
+  for (const x of s1.data.list) {
+    const sid = String(x.vod_id || '').split('~')[0] || '_';
+    bySrc.set(sid, (bySrc.get(sid) || 0) + 1);
+  }
+  const per = [...bySrc.entries()].map(([k, v]) => `${k}:${v}`).join(' ');
+  ok(`来源分布：${per || '(空)'}`);
+  const maxPer = Math.max(0, ...bySrc.values());
+  if (s1.data.list.length > 0 && maxPer > 25) bad(`单源刷屏：${maxPer} 条 > 上限 25`);
+  else ok(`无单源刷屏（单源最多 ${maxPer} 条）`);
+  if (s1.data.list.length > 0 && bySrc.size === 1 && m.sourcesTried > 1) {
+    console.log('        注：仅一个源有结果，其余源零命中');
+  }
+}
+
+console.log('\n[3c] 多关键词搜索广度');
+{
+  const kws = ['战狼2', '庆余年', '流浪地球', '三体', '甄嬛传'];
+  let total = 0, hits = 0;
+  for (const kw of kws) {
+    const r = await hit('/api.php/provide/vod/?wd=' + encodeURIComponent(kw));
+    const n = r.data?.list?.length || 0;
+    total += n;
+    if (n > 0) hits += 1;
+    console.log(`        ${kw.padEnd(6)} ${String(n).padStart(3)} 条  ${r.ms}ms`);
+  }
+  ok(`5 个关键词平均 ${(total / kws.length).toFixed(1)} 条，命中率 ${hits}/${kws.length}`);
+  if (hits === 0) bad('全部关键词零结果');
+}
+
 console.log('\n[4] 搜索缓存命中（第二次请求）');
 const s2 = await hit('/api.php/provide/vod/?wd=' + encodeURIComponent('杀破狼'));
 ok(`耗时 ${s2.ms}ms（首次 ${s1.ms}ms）`);

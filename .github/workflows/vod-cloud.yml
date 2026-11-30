@@ -26,18 +26,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 巡检候选源
+      - name: 探测全网候选源池（境外 IP）
         id: probe
         working-directory: vod-worker
         run: |
-          python check_sources.py --probe 战狼2 --timeout 15 --max-ms 4000 --workers 10
-          echo "sources_json=$(cat sources.json | python -c 'import json,sys; print(json.dumps(json.load(sys.stdin)))')" >> $GITHUB_OUTPUT
+          python probe_pool.py --pool _raw/pool.json --out pool_probed.json --probe 战狼2 --timeout 15 --max-ms 6000 --workers 12
+          python build_sources.py --probed pool_probed.json --out sources.json
+          echo "sources_json=$(python -c 'import json;print(json.dumps(json.load(open("sources.json"))))')" >> $GITHUB_OUTPUT
 
       - name: 提交巡检结果
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md"
+          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md vod-worker/pool_probed.json"
 
   deploy:
     name: 部署到 Cloudflare
@@ -77,3 +78,21 @@ jobs:
             echo
             sleep 5
           done
+
+  probe-overseas:
+    name: 境外源池探测
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 探测（境外 IP）
+        working-directory: vod-worker
+        run: |
+          python probe_pool.py --pool _raw/pool.json --out pool_probed_overseas.json --probe 战狼2 --timeout 15 --max-ms 8000 --workers 12
+      - name: 上传报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: pool-probed-overseas
+          path: vod-worker/pool_probed_overseas.json
