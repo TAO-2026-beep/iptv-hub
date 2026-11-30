@@ -1,0 +1,41 @@
+[
+  {
+    "name": "我的直播(自建·周更)",
+    "type": 0,
+    "url": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/live.m3u",
+    "playerType": 1,
+    "ua": "okhttp/3.15",
+    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+    "logo": "https://live.fanmingming.com/tv/{name}.png"
+  },
+  {
+    "name": "综合",
+    "type": 0,
+    "url": "http://193.123.86.190:14888/TV/iptv.php",
+    "playerType": 1,
+    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+    "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+    "name": "Kimentanm",
+    "type": 0,
+    "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+    "playerType": 1,
+    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+    "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+    "name": "虎牙一起看",
+    "type": 0,
+    "url": "https://sub.ottiptv.cc/huyayqk.m3u",
+    "playerType": 1,
+    "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+    "name": "斗鱼一起看",
+    "type": 0,
+    "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
+    "playerType": 1,
+    "logo": "https://epg.112114.xyz/logo/{name}.png"
+  }
+]
