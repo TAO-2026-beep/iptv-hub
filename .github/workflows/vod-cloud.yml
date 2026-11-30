@@ -43,7 +43,7 @@ jobs:
     name: 部署到 Cloudflare
     needs: check
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || secrets.CLOUDFLARE_API_TOKEN != '' }}
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
