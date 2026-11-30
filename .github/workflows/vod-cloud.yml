@@ -3,7 +3,7 @@ name: vod-cloud
 # 云端聚合层：每日巡检源池 → 自动提交 → 自动部署
 # 关键：Actions 跑在境外 IP，能访问本机直连被限的采集源
 
-on:
+"on":
   schedule:
     # UTC 03:00 = 北京时间 11:00
     - cron: "0 3 * * *"

@@ -1,6 +1,6 @@
 name: VOD Sync
 
-on:
+"on":
   workflow_dispatch:
   schedule:
     - cron: "0 6 * * *"      # 每天 06:00 UTC = 北京 14:00
