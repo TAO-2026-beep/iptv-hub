@@ -37,7 +37,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          file_pattern: "vod-worker/sources.json worker/sources-report.md"
+          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md"
 
   deploy:
     name: 部署到 Cloudflare
