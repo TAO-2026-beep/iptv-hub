@@ -3,6 +3,224 @@
   "wallpaper": "https://动态壁纸.饭.eu.org/",
   "sites": [
     {
+      "key": "cms_zuidazyme",
+      "name": "★zuidazy.me",
+      "type": 1,
+      "api": "http://zuidazy.me/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_lzizy1com",
+      "name": "★lzizy1.com",
+      "type": 1,
+      "api": "https://lzizy1.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_lovedannet",
+      "name": "★lovedan.net",
+      "type": 1,
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_iqiyi2",
+      "name": "★爱奇艺www",
+      "type": 1,
+      "api": "https://www.iqiyizyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_hn2",
+      "name": "★红牛m3u8",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_mdzy2",
+      "name": "★魔都m3u8",
+      "type": 1,
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/from/modum3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_ffzy2",
+      "name": "★非凡www",
+      "type": 1,
+      "api": "https://www.ffzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_jying",
+      "name": "★金鹰点播",
+      "type": 1,
+      "api": "https://jinyingzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_xinlang",
+      "name": "★新浪资源",
+      "type": 1,
+      "api": "https://api.xinlangapi.me/xinlangapi.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_maoyan2",
+      "name": "★猫眼主域",
+      "type": 1,
+      "api": "https://www.maoyanzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_zeqaht",
+      "name": "★则奇资源",
+      "type": 1,
+      "api": "https://api.zeqaht.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_360zy2",
+      "name": "★360m3u8",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod/from/360zy/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_0",
+      "name": "▣4khdr",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/4khdr.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_4",
+      "name": "▣huya2",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/huya2.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_5",
+      "name": "▣huyazhibo",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/huyazhibo.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_7",
+      "name": "▣jp1",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/jp1.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_8",
+      "name": "▣jrk",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/jrk.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_13",
+      "name": "▣上头短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E4%B8%8A%E5%A4%B4%E7%9F%AD%E5%89%A7.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_14",
+      "name": "▣兔小贝",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E5%85%94%E5%B0%8F%E8%B4%9D.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_15",
+      "name": "▣有声小说吧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_17",
+      "name": "▣盘他",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E7%9B%98%E4%BB%96.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_18",
+      "name": "▣短视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E7%9F%AD%E8%A7%86%E9%A2%91.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "drpy_19",
+      "name": "▣酷奇MV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E9%85%B7%E5%A5%87MV.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
       "key": "点我切源",
       "name": "片单┃ <修复夸父扫码>",
       "type": 3,
@@ -636,23 +854,7 @@
       "type": 0,
       "url": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/live.m3u",
       "playerType": 1,
-      "ua": "okhttp/3.15",
-      "epg": "http://diyp.112114.xyz/?ch={name}&date={date}",
-      "logo": "https://epg.112114.xyz/logo/{name}.png"
-    },
-    {
-      "name": "虎牙一起看",
-      "type": 0,
-      "url": "https://sub.ottiptv.cc/huyayqk.m3u",
-      "playerType": 1,
-      "logo": "https://epg.112114.xyz/logo/{name}.png"
-    },
-    {
-      "name": "斗鱼一起看",
-      "type": 0,
-      "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
-      "playerType": 1,
-      "logo": "https://epg.112114.xyz/logo/{name}.png"
+      "ua": "okhttp/3.15"
     }
   ],
   "parses": [
