@@ -846,7 +846,7 @@
       "url": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/live.m3u",
       "playerType": 1,
       "ua": "okhttp/3.15",
-      "epg": "http://diyp.112114.xyz/?ch={name}&date={date}",
+      "epg": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/epg/{name}.json",
       "logo": "https://epg.112114.xyz/logo/{name}.png"
     }
   ],
