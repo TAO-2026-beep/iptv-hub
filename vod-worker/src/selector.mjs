@@ -46,10 +46,29 @@ export function joinUrl(fromPath, nowPath) {
   }
 }
 
-/** squash_space 文本提取（对齐 pyquery text(squash_space=True)） */
+/**
+ * squash_space 文本提取（对齐 pyquery text(squash_space=True)）
+ *
+ * 版本兼容：cheerio 1.0.0-rc.12 提供静态导出 `cheerio.text(el)`，
+ * 但 1.x 正式版（1.2.0 起）**移除了全部静态导出**（text/html/xml/root
+ * 均变为 undefined）。这里优先用实例方法 el.text()（两版都稳定），
+ * 静态方法仅作旧版回退。
+ *
+ * 踩坑记录：曾直接用 cheerio.text(el)，CI 装到 cheerio 1.2.0 后
+ * 抛 TypeError 被上层 catch 吞掉 → 所有 Text 取值静默返回空字符串，
+ * 本地（rc.12）却全绿。Text 取值是 drpy 规则最高频的取值器，
+ * 一旦失效，标题/备注全为空且无任何报错。
+ */
 function squashText(el) {
-  const raw = cheerio.text(el);
-  return raw.replace(/\s+/g, ' ').trim();
+  let raw;
+  if (el && typeof el.text === 'function') {
+    raw = el.text();
+  } else if (typeof cheerio.text === 'function') {
+    raw = cheerio.text(el);
+  } else {
+    raw = '';
+  }
+  return String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
 }
 
 /** 解转义（对齐 Python unescape） */

@@ -34,18 +34,25 @@ concurrency:
 jobs:
   # ───────────────────────── 测试门禁 ─────────────────────────
   test:
-    name: 测试门禁
+    name: 测试门禁（Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      # 版本矩阵：cheerio 1.x 正式版移除了全部静态导出（text/html/xml/root），
+      # 曾导致「本地 rc.12 全绿、CI 装 1.2.0 后 Text 取值静默返回空」。
+      # 固定 lock + 多版本矩阵双管齐下，任何版本漂移都会立刻暴露。
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: ${{ matrix.node }}
 
-      - name: 安装依赖
+      - name: 安装依赖（严格按 package-lock.json）
         working-directory: vod-worker
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: 单元测试（选择器语义 / 双引擎一致性 / 内容过滤 / 缓存层）
         working-directory: vod-worker
