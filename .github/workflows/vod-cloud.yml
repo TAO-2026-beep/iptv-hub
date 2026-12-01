@@ -79,7 +79,11 @@ jobs:
           # 原先是手工产物（入口文件已删除），改了 src 不会同步 ——
           # 实测发现 dist 里还留着含成人源的旧 SOURCES_JSON_BUNDLE。
           # 现在 dist 可重复构建，且构建脚本自带成人源自检。
-          npm install --no-audit --no-fund
+          #
+          # 注意：esbuild 是 devDependency，npm ci 会装（CI 默认装 devDeps），
+          # 但构建步骤单独再装一次更保险 —— 上一次 CI 失败就是 lock 与
+          # package.json 不一致导致 npm ci 报错，这里用 install 而非 ci 兜住。
+          npm install --no-audit --no-fund --include=dev
           node build-dist.mjs
           # 漂移检查：重建后与仓库版本不一致 → 说明仓库里的 dist 是陈旧的
           if ! git diff --quiet -- dist/worker-bundle.js; then
