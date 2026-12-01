@@ -39,6 +39,53 @@ CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
 
+# ── 成人源判定 ──
+#
+# 为什么必须做：实测 5 个源里有 3 个是重度成人站（分类表 45%~83% 是成人分类），
+# 混进源池会让客户端首页出现「国产色情」「亚洲有码」这类分类，且搜索结果里
+# 大量夹带成人条目 —— 这是内容质量底线的红线。
+#
+# 判定用「原始分类表」（过滤前）计算占比：
+#   成人/擦边分类占比 > 25% → 整源判为成人站，不进启用池
+# 词表与 Worker 侧 src/index.js 的 BLOCK_CLASS_WORDS 保持同步。
+ADULT_CLASS_WORDS = [
+    "SM", "主播", "乱伦", "乳", "偷拍", "偷拍自拍", "制服", "口交", "后妈", "女同",
+    "媚", "巨乳", "情色", "捆绑", "换脸", "未成年", "校园", "淫乱", "爆乳", "福利",
+    "美乳", "美胸", "自拍", "诱惑", "里番", "颜射", "色情", "有码", "无码", "三级",
+    "成人", "偷情", "出轨", "av", "人妻", "熟女", "萝莉", "御姐", "少妇", "辣妹",
+    "港姐", "素人", "网红", "传媒", "麻豆", "女优", "明星", "91", "探花", "流出",
+    "网曝", "网爆", "黑料", "调教", "凌辱", "欺负", "露出", "野外", "多人", "群交",
+    "闷骚", "护士", "学生", "旗袍", "丝袜", "内衣", "比基尼", "泳装", "性感", "破处",
+    "处男", "初夜", "初次", "人兽", "重口味", "变态", "猎奇", "偷窥", "监控",
+    "擦边", "软色情", "私密", "定制", "妻", "熟", "娇", "嫩", "婆", "妹", "兽",
+]
+# 豁免：这些是正常影视分类，不能被前缀规则误伤
+ADULT_CLASS_KEEP = ["伦理片"]
+# 成人分类占比阈值
+ADULT_RATIO = 0.25
+
+
+def is_adult_class(name):
+    """分类名是否属于成人/擦边类（大小写不敏感 —— 「东南亚AV」必须能命中）"""
+    t = str(name or "")
+    for w in ADULT_CLASS_KEEP:
+        if t == w:
+            return False
+    tl = t.lower()
+    for w in ADULT_CLASS_WORDS:
+        if w.lower() in tl:
+            return True
+    return False
+
+
+def adult_ratio(class_names):
+    """成人分类占比"""
+    names = [str(c or "") for c in (class_names or [])]
+    if not names:
+        return 0.0
+    hit = sum(1 for n in names if is_adult_class(n))
+    return hit / len(names)
+
 
 def http_get_json(url, timeout=15, retries=2):
     """取回 JSON；失败抛异常"""
@@ -62,8 +109,8 @@ def http_get_json(url, timeout=15, retries=2):
     raise RuntimeError(last)
 
 
-def probe_one(src, probe_word, timeout):
-    """单源体检：分类 + 搜索"""
+def probe_one(src, probe_words, timeout):
+    """单源体检：分类 + 搜索（多探针词，任一命中即算有搜索能力）"""
     out = {
         "id": src["id"],
         "name": src["name"],
@@ -74,53 +121,89 @@ def probe_one(src, probe_word, timeout):
         "total": 0,
         "searchHit": 0,
         "searchMs": 0,
+        "adult": False,
+        "adultRatio": 0.0,
+        "rateLimited": False,
         "error": "",
     }
     try:
         d, ms = http_get_json(f"{src['url']}?ac=list", timeout=timeout)
         out["ms"] = round(ms * 1000)
-        out["classes"] = len(d.get("class") or [])
+        classes = d.get("class") or []
+        out["classes"] = len(classes)
         out["total"] = d.get("total") or 0
         out["alive"] = out["classes"] > 0
+        # 源级成人判定（用原始分类表，算过滤前占比）
+        names = [c.get("type_name") for c in classes]
+        out["adultRatio"] = round(adult_ratio(names), 3)
+        out["adult"] = out["adultRatio"] > ADULT_RATIO
+        if out["adult"]:
+            out["error"] = f"成人源（分类表 {int(out['adultRatio']*100)}% 为成人分类）"
+            return out
     except Exception as e:
         out["error"] = str(e)
         return out
-    try:
-        d2, ms2 = http_get_json(
-            f"{src['url']}?wd={urllib.parse.quote(probe_word)}", timeout=timeout
-        )
-        out["searchMs"] = round(ms2 * 1000)
-        out["searchHit"] = len(d2.get("list") or [])
-    except Exception as e:
-        out["error"] = (out["error"] + " / 搜索:" + str(e)).strip()
+
+    # 多探针词：单词可能刚好无命中（如源站改名/缺条目）
+    best = 0
+    best_ms = 0
+    rate_limited = False
+    other_err = ""
+    for w in probe_words:
+        try:
+            d2, ms2 = http_get_json(
+                f"{src['url']}?wd={urllib.parse.quote(w)}", timeout=timeout
+            )
+            hit = len(d2.get("list") or [])
+            if hit > best:
+                best, best_ms = hit, round(ms2 * 1000)
+        except Exception as e:
+            msg = str(e)
+            if "HTTP 403" in msg:
+                rate_limited = True
+            else:
+                other_err = msg
+    out["searchHit"] = best
+    out["searchMs"] = best_ms
+    if rate_limited and best == 0:
+        # HTTP 403 = 限流（同 IP 短时间请求过多），不是源失效
+        # → 分类表已拿到即视为可用，搜索能力留给线上再试
+        out["error"] = "搜索限流(403)，分类可用"
+        out["searchHit"] = -1          # 标记：未知，不参与"零命中"判定
+        out["rateLimited"] = True
+    elif other_err and best == 0:
+        out["error"] = (out["error"] + " / 搜索:" + other_err).strip()
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--probe", default="战狼2", help="搜索探针词")
+    ap.add_argument("--probe", default="战狼2", help="搜索探针词（逗号分隔，多词任一命中即算可用）")
     ap.add_argument("--timeout", type=int, default=15, help="单次请求超时秒数")
     ap.add_argument("--max-ms", type=int, default=3000, help="响应时间上限（毫秒），超过则不启用")
     ap.add_argument("--workers", type=int, default=8, help="并发探测数")
     a = ap.parse_args()
+
+    probe_words = [w.strip() for w in a.probe.split(",") if w.strip()] or ["战狼2"]
 
     if not os.path.exists(CANDIDATES):
         print(f"找不到候选池文件：{CANDIDATES}")
         return 1
 
     cands = json.load(open(CANDIDATES, encoding="utf-8"))["candidates"]
-    print(f"开始巡检 {len(cands)} 个候选源（探针词：{a.probe}）...\n")
+    print(f"开始巡检 {len(cands)} 个候选源（探针词：{'/'.join(probe_words)}）...\n")
 
     results = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(probe_one, s, a.probe, a.timeout): s for s in cands}
+        futs = {ex.submit(probe_one, s, probe_words, a.timeout): s for s in cands}
         for f in cf.as_completed(futs):
             r = f.result()
             results.append(r)
-            flag = "OK  " if r["alive"] else "DEAD"
+            flag = "OK  " if r["alive"] and not r["adult"] else ("ADULT" if r["adult"] else "DEAD")
             print(
                 f"  {flag} {r['name']:<6} {r['ms']:>6}ms  分类{r['classes']:<3} "
-                f"条目{r['total']:<7} 搜索命中{r['searchHit']:<3} {r['error']}"
+                f"条目{r['total']:<7} 搜索命中{r['searchHit']:<3} "
+                f"成人占比{int(r['adultRatio']*100)}% {r['error']}"
             )
 
     order = {s["id"]: i for i, s in enumerate(cands)}
@@ -132,9 +215,16 @@ def main():
             "name": r["name"],
             "url": r["url"],
             "enabled": True,
+            "timeout": 8,
+            "classes": r["classes"],
+            "total": r["total"],
+            "searchHits": r["searchHit"],
+            "ms": r["ms"],
+            "searchMs": r["searchMs"],
+            "error": "",
         }
         for r in results
-        if r["alive"] and r["searchHit"] > 0 and r["ms"] <= a.max_ms
+        if r["alive"] and not r["adult"] and (r["searchHit"] > 0 or r["searchHit"] == -1) and r["ms"] <= a.max_ms
     ]
 
     json.dump(enabled, open(OUTPUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -143,7 +233,7 @@ def main():
         "# 源池巡检报告",
         "",
         f"- 巡检时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- 探针词：{a.probe}",
+        f"- 探针词：{'/'.join(probe_words)}",
         f"- 候选源：{len(cands)}　启用：{len(enabled)}",
         "",
         "## 启用源",
@@ -159,13 +249,17 @@ def main():
     for r in results:
         if not any(e["id"] == r["id"] for e in enabled):
             reason = []
+            if r["adult"]:
+                reason.append(
+                    f"成人源（分类表 {int(r['adultRatio']*100)}% 为成人分类）"
+                )
             if not r["alive"]:
                 reason.append("接口不可用")
             if r["searchHit"] == 0:
                 reason.append("搜索无命中")
             if r["ms"] > a.max_ms:
                 reason.append(f"响应 {r['ms']}ms 超过 {a.max_ms}ms")
-            if r["error"]:
+            if r["error"] and not r["adult"]:
                 reason.append(r["error"])
             lines.append(f"- {r['name']}　{ '；'.join(reason) or '未通过判定' }")
 

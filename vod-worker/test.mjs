@@ -95,6 +95,33 @@ console.log('\n[3c] 多关键词搜索广度');
   if (hits === 0) bad('全部关键词零结果');
 }
 
+console.log('\n[3d] 内容质量底线（成人内容零泄漏）');
+{
+  const BAD = ['HEYZO', '偷拍', '自慰', '乱伦', '调教', '无码', '福利姬', '痴女',
+    'porn', 'erotic', 'nude', '淫', '乳', '颜射', '口交', '强奸'];
+  // 分类表
+  const cls = home.data.class || [];
+  const badCls = cls.filter((c) => BAD.some((w) => String(c.type_name).includes(w)));
+  if (badCls.length) bad(`分类表含 ${badCls.length} 个成人分类：${badCls.slice(0, 3).map((c) => c.type_name).join('/')}`);
+  else ok(`分类表 ${cls.length} 个，无成人分类`);
+
+  // 首屏
+  const badHome = (home.data.list || []).filter((x) => BAD.some((w) => String(x.vod_name).includes(w)));
+  if (badHome.length) bad(`首屏含 ${badHome.length} 条成人内容：${badHome.slice(0, 2).map((x) => x.vod_name).join('/')}`);
+  else ok(`首屏 ${(home.data.list || []).length} 条，无成人内容`);
+
+  // 搜索结果
+  const badSearch = (s1.data.list || []).filter((x) => BAD.some((w) => String(x.vod_name).includes(w)));
+  if (badSearch.length) bad(`搜索含 ${badSearch.length} 条成人内容：${badSearch.slice(0, 2).map((x) => x.vod_name).join('/')}`);
+  else ok(`搜索 ${(s1.data.list || []).length} 条，无成人内容`);
+
+  // 分类列表
+  const cl = await hit('/api.php/provide/vod/?ac=list&t=1&pg=1');
+  const badList = (cl.data.list || []).filter((x) => BAD.some((w) => String(x.vod_name).includes(w)));
+  if (badList.length) bad(`分类列表含 ${badList.length} 条成人内容`);
+  else ok(`分类列表 ${(cl.data.list || []).length} 条，无成人内容`);
+}
+
 console.log('\n[4] 搜索缓存命中（第二次请求）');
 const s2 = await hit('/api.php/provide/vod/?wd=' + encodeURIComponent('杀破狼'));
 ok(`耗时 ${s2.ms}ms（首次 ${s1.ms}ms）`);

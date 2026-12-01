@@ -1,0 +1,2059 @@
+{
+ "generatedAt": "2026-12-01T02:48:05.712Z",
+ "count": 92,
+ "stats": {
+  "total": 176,
+  "evalFail": 0,
+  "excluded": 5,
+  "noHost": 0,
+  "noSearch": 33,
+  "jsFragment": 46,
+  "jsonMode": 29,
+  "htmlMode": 63,
+  "withDetail": 69,
+  "fromTemplate": 26
+ },
+ "adapters": [
+  {
+   "id": "310直播",
+   "title": "310直播",
+   "host": "http://www.310.tv",
+   "searchUrl": "",
+   "search": {
+    "mode": "html",
+    "list": ".list_content a",
+    "title": ".jiabifeng&&p:lt(5)&&Text",
+    "pic": ".feleimg img&&src",
+    "remark": "a&&t-nzf-o",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "348电影网",
+   "title": "348电影网",
+   "host": "https://www.348z.com",
+   "searchUrl": "/vodsearch/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".pack-packcover.returl.list-top-b",
+    "title": "a&&title",
+    "pic": ".eclazy&&data-original",
+    "remark": ".pack-prb&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".fyy&&Text;.s-top-info-detail&&Text",
+    "img": ".g-playicon&&img&&src",
+    "desc": ".s-top-info-title span&&Text;;;.item-type&&Text;.item-actor:eq(2)&&Text",
+    "content": ".ec-palytcji span&&Text",
+    "tabs": ".swiper-wrapper:eq(1) .channelname",
+    "lists": ".content_playlist:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "360影视-官",
+   "title": "360影视[官]",
+   "host": "https://www.360kan.com",
+   "searchUrl": "https://api.so.360kan.com/index?force_v=1&kw=**&from=&pageno=fypage&v_ap=1&tab=all",
+   "search": {
+    "mode": "json",
+    "list": "data.longData.rows",
+    "title": "titleTxt||titlealias",
+    "pic": "cover",
+    "remark": "cat_name",
+    "link": "cat_id+en_id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "https://api.web.360kan.com/v1/detail?cat=fyclass&id=fyid",
+   "detail": {
+    "replay": "let html = JSON.parse(fetch(input, fetch_params));\n        let data = html.data;\n        let tilte = data.title;\n        let img = data.cdncover;\n        let vod_type = data.moviecategory.join(\",\");\n        let area = data.area.join(\",\");\n        let director = data.director.join(\",\");\n        let actor = data.actor.join(\",\");\n        let content = data.description;\n        let base_vod = {\n            vod_id: input,\n            vod_name: tilte,\n            type_name: vod_type,\n            vod_actor: actor,\n            vod_director: director,\n            vod_content: content,\n            vod_remarks: area,\n            vod_pic: urljoin2(input, img)\n        };\n        let delta = 50;\n        let vod_play = {};\n        let sites = data.playlink_sites;\n        sites.forEach(function(site) {\n            let playList = \"\";\n            let vodItems = [];\n            print(data)\n            if (data.allupinfo) {\n                let total = parseInt(data.allupinfo[site]);\n                print(total)\n                for (let j = 1; j < total; j += delta) {\n                    let end = Math.min(total, j + delta - 1);\n                    print(end)\n                    let url2 = buildUrl(input, {\n                        start: j,\n                        end: end,\n                        site: site\n                    });\n                    let vod_data = JSON.parse(fetch(url2), fetch_params).data;\n                    if (vod_data != null) {\n                        if (vod_data.allepidetail) {\n                            vod_data = vod_data.allepidetail[site];\n                            vod_data.forEach(function(item, index) {\n                                vodItems.push((item.playlink_num || \"\") + \"$\" + urlDeal(item.url || \"\"))\n                            })\n                        } else {\n                            vod_data = vod_data.defaultepisode;\n                            vod_data.forEach(function(item, index) {\n                                vodItems.push((item.period || \"\") + (item.name || \"\") + \"$\" + urlDeal(item.url) || \"\")\n                            })\n                        }\n                    }\n                }\n            } else {\n                let item = data.playlinksdetail[site];\n                vodItems.push((item.sort || \"\") + \"$\" + urlDeal(item.default_url || \"\"))\n            }\n            if (vodItems.length > 0) {\n                playList = vodItems.join(\"#\")\n            }\n            if (playList.length < 1) {\n                return\n            }\n            vod_play[site] = playList\n        });\n        let tabs = Object.keys(vod_play);\n        let playUrls = [];\n        for (let id in tabs) {\n            print(\"id:\" + id);\n            playUrls.push(vod_play[tabs[id]])\n        }\n        if (tabs.length > 0) {\n            let vod_play_from = tabs.join(\"$$$\");\n            let vod_play_url = playUrls.join(\"$$$\");\n            base_vod.vod_play_from = vod_play_from;\n            base_vod.vod_play_url = vod_play_url\n        }\n        VOD = base_vod;"
+   }
+  },
+  {
+   "id": "369影视",
+   "title": "369影视",
+   "host": "https://www.cs1369.com",
+   "searchUrl": "/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".stui-vodlist__media li",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".pic-text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/detail/fyid.html",
+   "detail": {
+    "title": "h1&&Text;.data&&Text",
+    "img": "img&&data-original",
+    "desc": ";;;.video-info-actor:eq(1)&&Text;.video-info-actor:eq(0)&&Text",
+    "content": ".stui-pannel:eq(2)&&p&&Text",
+    "tabs": "h3:eq(0)",
+    "lists": ".stui-content__playlist&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "4K剧院",
+   "title": "4K剧院",
+   "host": "https://4k4k.live",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "539影视",
+   "title": "539影视",
+   "host": "https://539539.xyz",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "555影视-飞",
+   "title": "555影视[飞]",
+   "host": "https://www.555dyy.top",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "58动漫",
+   "title": "58动漫",
+   "host": "http://www.ting38.com",
+   "searchUrl": "/search.php?page=fypage&searchword=**&searchtype=",
+   "search": {
+    "mode": "html",
+    "list": ".fed-list-item",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".fed-list-remarks&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.fed-col-md3:eq(0)&&Text",
+    "desc": ".fed-col-md3:eq(3)&&Text;;;.fed-col-md6--span:eq(0)&&Text;.fed-col-md6--span:eq(1)&&Text",
+    "tabs": ".nav-tabs&&li",
+    "lists": ".myui-content__list:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "69美剧-V2",
+   "title": "69美剧[V2]",
+   "host": "https://www.69mj.com",
+   "searchUrl": "/xgapp.php/v2/search?text=**&pg=fypage",
+   "search": {
+    "mode": "json",
+    "list": "data",
+    "title": "vod_name",
+    "pic": "vod_pic",
+    "remark": "vod_remarks",
+    "link": "vod_id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/xgapp.php/v2/video_detail?id=fyid",
+   "detail": {
+    "replay": "try{let html=request(input);print(html);html=JSON.parse(html);let node=html.data.vod_info;VOD={vod_id:node[\"vod_id\"],vod_name:node[\"vod_name\"].replace(/amp;/g,\"\"),vod_pic:node[\"vod_pic\"],type_name:node[\"vod_class\"],vod_year:node[\"vod_year\"],vod_area:node[\"vod_area\"],vod_remarks:node[\"vod_remarks\"],vod_actor:node[\"vod_actor\"],vod_director:node[\"vod_director\"],vod_content:node[\"vod_content\"].strip()};let episodes=node.vod_url_with_player;let playMap={};if(typeof play_url===\"undefined\"){var play_url=\"\"}episodes.forEach(function(ep){let source=ep[\"code\"];if(!playMap.hasOwnProperty(source)){playMap[source]=[]}playMap[source].append(ep[\"url\"])});let playFrom=[];let playList=[];Object.keys(playMap).forEach(function(key){playFrom.append(key);playList.append(playMap[key])});let vod_play_from=playFrom.join(\"$$$\");let vod_play_url=playList.join(\"$$$\");VOD[\"vod_play_from\"]=vod_play_from;VOD[\"vod_play_url\"]=vod_play_url}catch(e){log(\"获取二级详情页发生错误:\"+e.message)}"
+   }
+  },
+  {
+   "id": "6V新版-磁",
+   "title": "6V新版[磁]",
+   "host": "http://www.xb6v.com",
+   "searchUrl": "/e/search/index.php#show=title&tempid=1&tbname=article&mid=1&dopost=search&submit=&keyboard=**;post",
+   "search": {
+    "mode": "html",
+    "list": "#post_container&&li",
+    "title": "h2&&Text",
+    "pic": "img&&src",
+    "remark": ".info_date&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS = [\"道长磁力\"];\n\t\t\tlet tabs = pdfa(html, '#content&&h3:not(:contains(网盘))');\n\t\t\ttabs.forEach((it) => {\n\t\t\t\tTABS.push(pdfh(it, \"body&&Text\").replace('播放地址','道长在线').replace('（无插件 极速播放）','一').replace('（无需安装插件）','二'))\n\t\t\t});"
+   }
+  },
+  {
+   "id": "88看球",
+   "title": "88看球",
+   "host": "http://www.88kanqiu.bar",
+   "searchUrl": "",
+   "search": {
+    "mode": "html",
+    "list": ".list-group .group-game-item",
+    "title": ".d-none&&Text",
+    "pic": "img&&src",
+    "remark": ".btn&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS=['实时直播']"
+   }
+  },
+  {
+   "id": "996影视",
+   "title": "996影视",
+   "host": "https://www.cs1369.com",
+   "searchUrl": "/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".stui-vodlist__media li",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": ""
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "A8音乐",
+   "title": "A8音乐",
+   "host": "http://v.a8.com",
+   "searchUrl": "/search?t=**",
+   "search": {
+    "mode": "html",
+    "list": ".v-list-body&&.v_item",
+    "title": "img&&alt",
+    "pic": "img&&data-original",
+    "remark": ".v-time&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "AGE动漫",
+   "title": "AGE动漫",
+   "host": "https://api.agemys.org",
+   "searchUrl": "/v2/search?query=**&page=fypage",
+   "search": {
+    "mode": "json",
+    "list": "data.videos",
+    "title": "name",
+    "pic": "cover",
+    "remark": "uptodate",
+    "link": "id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/v2/detail/fyid",
+   "detail": {
+    "replay": "try {\n\t\t\tlet html = JSON.parse(request(input));\n\t\t\tlet node = html.video;\n\t\t\tlet episodes = node.playlists;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node[\"id\"],\n\t\t\t\tvod_name: node[\"name\"],\n\t\t\t\tvod_pic: node[\"cover\"],\n\t\t\t\ttype_name: node[\"tags\"],\n\t\t\t\tvod_year: node[\"year\"],\n\t\t\t\tvod_area: node[\"area\"],\n\t\t\t\tvod_remarks: node[\"uptodate\"],\n\t\t\t\tvod_actor: node[\"company\"],\n\t\t\t\tvod_director: node[\"writer\"],\n\t\t\t\tvod_content: node[\"intro_clean\"],\n\t\t\t};\n\t\t\tif (typeof play_url === \"undefined\") {\n\t\t\t\tvar play_url = \"\";\n\t\t\t}\n\t\t\tlet playFrom = [];\n\t\t\tlet playList = [];\n\t\t\tlet kplayList = [];\n\t\t\tObject.keys(episodes).forEach(function(key) {\n\t\t\t\tplayFrom.append(key);\n\t\t\t\tkplayList = episodes[key].map(function(it) {\n\t\t\t\t\t\treturn it[0] + \"$\" + play_url + urlencode(it[1] + \"|\" + key)\n\t\t\t\t\t}).join(\"#\")\n\t\t\t\tplayList.append(kplayList);\n\t\t\t});\n\t\t\tlet vod_play_from = playFrom.join(\"$$$\");\n\t\t\tlet vod_play_url = playList.join(\"$$$\");\n\t\t\tVOD[\"vod_play_from\"] = vod_play_from;\n\t\t\tVOD[\"vod_play_url\"] = vod_play_url;\n\t\t\tlog(VOD);\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "Auete",
+   "title": "Auete",
+   "host": "https://auete.site",
+   "searchUrl": "/auete2so.php?page=fypage&searchword=**",
+   "search": {
+    "mode": "html",
+    "list": ".card-body .media",
+    "title": ".text-danger&&Text",
+    "pic": "",
+    "remark": ".data&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS = [];\n\t\t\tlet tabs = pdfa(html, 'h2');\n\t\t\ttabs.forEach((it) => {\n\t\t\t\tTABS.push(pdfh(it, \"body&&Text\").split('』')[1].split('：')[0])\n\t\t\t});"
+   }
+  },
+  {
+   "id": "B站影视",
+   "title": "B站影视",
+   "host": "https://bzhanyy.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/index.php/vod/detail/id/fyid.html",
+   "detail": {
+    "title": "h1&&title;.scroll-content&&Text",
+    "img": ".poster&&img&&src",
+    "desc": ";;;.starLink&&Text;.cr3:eq(0)&&Text",
+    "content": ".detailsTxt--div&&Text",
+    "tabs": ".swiper-wrapper&&a",
+    "lists": ".content_playlist:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "cokemv",
+   "title": "cokemv",
+   "host": "https://www.cokemv.fun",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/detail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "ddys",
+   "title": "ddys",
+   "host": "https://ddys.pro",
+   "searchUrl": "/?s=**&post_type=post",
+   "search": {
+    "mode": "html",
+    "list": "#main&&article",
+    "title": ".post-title&&Text",
+    "pic": "",
+    "remark": ".published&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS=['国内(改Exo播放器)','国内2']"
+   }
+  },
+  {
+   "id": "ddys-2",
+   "title": "ddys",
+   "host": "https://ddys.pro",
+   "searchUrl": "/?s=**&post_type=post",
+   "search": {
+    "mode": "html",
+    "list": "#main&&article",
+    "title": ".post-title&&Text",
+    "pic": "",
+    "remark": ".published&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS=['国内(改Exo播放器)','国内2']"
+   }
+  },
+  {
+   "id": "DJ音乐",
+   "title": "DJ音乐",
+   "host": "https://www.djuu.com",
+   "searchUrl": "/search?musicname=**",
+   "search": {
+    "mode": "html",
+    "list": ".list_musiclist tr:gt(0)",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": ".sc_1&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "// 播放页内联 var music = {..., file:'c1/13/2026/xxx', ...}；音频直链为\n        // https://mp4.djuu.com/<file>.m4a（实测 206 audio/x-m4a）。\n        VOD = {};\n        let html = fetch(input, fetch_params);\n        let m = html.match(/file:\\s*'([^']+)'/);\n        let file = m ? m[1] : '';\n        let playUrl = file ? ('https://mp4.djuu.com/' + file + '.m4a') : input;\n        VOD.vod_play_from = '在线播放';\n        VOD.vod_play_url = '正片$' + playUrl;"
+   }
+  },
+  {
+   "id": "dydhhy",
+   "title": "dydhhy",
+   "host": "http://www.dydhhy.com",
+   "searchUrl": "/?s=**",
+   "search": {
+    "mode": "html",
+    "list": "div.clear:gt(0):has(img)",
+    "title": "img&&alt",
+    "pic": "img&&data-src",
+    "remark": "",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh;\n        pdfa = jsp.pdfa;\n        pd = jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'fieldset p a');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\nlog('xzys TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "Fun4K",
+   "title": "Fun4K",
+   "host": "https://www.fun4k.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid/",
+   "detail": null
+  },
+  {
+   "id": "i275听书",
+   "title": "i275听书",
+   "host": "https://m.ting275.com",
+   "searchUrl": "/pc/index/search.html?keyword=**&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".list-wrapper&&.item-link",
+    "title": "h2--span&&Text",
+    "pic": "img&&src",
+    "remark": ".status&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".book-title&&Text;.text:eq(0)&&Text",
+    "img": ".img&&src",
+    "desc": ".update-time&&Text;;;.text:eq(1)&&Text;.text:eq(2)&&Text",
+    "content": ".book-intro&&Text",
+    "tabs": ".operate-bar&&.total-num",
+    "lists": ".book-list:eq(#id)&&.list-item",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "if101-飞",
+   "title": "if101[飞]",
+   "host": "https://olevod.io",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/index.php/vod/detail/id/fyid.html",
+   "detail": {
+    "title": "h2&&Text;li.hl-col-xs-12--em:eq(6)&&Text",
+    "img": ".hl-lazy&&data-original",
+    "desc": "li.hl-col-xs-12:eq(1)&&Text;;;li.hl-col-xs-12--em:eq(2)&&Text;li.hl-col-xs-12--em:eq(3)&&Text",
+    "content": ".hl-content-text&&Text",
+    "tabs": ".hl-from-list&&li",
+    "lists": ".hl-plays-list:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "爱看机器人",
+   "title": "爱看机器人",
+   "host": "https://www.ikanbot.com",
+   "searchUrl": "/search?q=**&p=fypage[/search?q=**]",
+   "search": {
+    "mode": "html",
+    "list": ".col-md-8&&.media",
+    "title": "h5&&a&&Text",
+    "pic": "a&&img&&data-src",
+    "remark": ".label&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "eval(unescape(base64Decode(\"anM6CiAgICAgICAgcGRmaCA9IGpzcC5wZGZoOwogICAgICAgIGZ1bmN0aW9uIGdldFRva2VuKGh0bWwxKSB7CiAgICAgICAgICAgIGxldCBjdXJyZW50SWQgPSBwZGZoKGh0bWwxLCAnI2N1cnJlbnRfaWQmJnZhbHVlJyk7CiAgICAgICAgICAgIGxldCBlVG9rZW4gPSBwZGZoKGh0bWwxLCAnI2VfdG9rZW4mJnZhbHVlJyk7CiAgICAgICAgICAgIGlmICghY3VycmVudElkIHx8ICFlVG9rZW4pIHJldHVybiAnJzsKICAgICAgICAgICAgbGV0IGlkTGVuZ3RoID0gY3VycmVudElkLmxlbmd0aDsKICAgICAgICAgICAgbGV0IHN1YklkID0gY3VycmVudElkLnN1YnN0cmluZyhpZExlbmd0aCAtIDQsIGlkTGVuZ3RoKTsKICAgICAgICAgICAgbGV0IGtleXMgPSBbXTsKICAgICAgICAgICAgZm9yIChsZXQgaSA9IDA7IGkgPCBzdWJJZC5sZW5ndGg7IGkrKykgewogICAgICAgICAgICAgICAgbGV0IGN1ckludCA9IHBhcnNlSW50KHN1YklkW2ldKTsKICAgICAgICAgICAgICAgIGxldCBzcGxpdFBvcyA9IGN1ckludCAlIDMgKyAxOwogICAgICAgICAgICAgICAga2V5c1tpXSA9IGVUb2tlbi5zdWJzdHJpbmcoc3BsaXRQb3MsIHNwbGl0UG9zICsgOCk7CiAgICAgICAgICAgICAgICBlVG9rZW4gPSBlVG9rZW4uc3Vic3RyaW5nKHNwbGl0UG9zICsgOCwgZVRva2VuLmxlbmd0aCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGtleXMuam9pbignJyk7CiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIFZPRD17fTsKICAgICAgICAgICAgbGV0IGh0bWwxID0gcmVxdWVzdChpbnB1dCk7CiAgICAgICAgICAgIFZPRC52b2RfaWQgPSBwZGZoKGh0bWwxLCAnI2N1cnJlbnRfaWQmJnZhbHVlJyk7CiAgICAgICAgICAgIFZPRC52b2RfbmFtZSA9IHBkZmgoaHRtbDEsICdoMiYmVGV4dCcpOwogICAgICAgICAgICBWT0Qudm9kX3BpYyA9IHBkZmgoaHRtbDEsICcuaXRlbS1yb290JiZpbWcmJmRhdGEtc3JjJyk7CiAgICAgICAgICAgIFZPRC52b2RfYWN0b3IgPSBwZGZoKGh0bWwxLCAnLm1ldGE6ZXEoNCkmJlRleHQnKTsKICAgICAgICAgICAgVk9ELnZvZF9hcmVhID0gcGRmaChodG1sMSwgJy5tZXRhOmVxKDMpJiZUZXh0Jyk7CiAgICAgICAgICAgIFZPRC52b2RfeWVhciA9IHBkZmgoaHRtbDEsICcubWV0YTplcSgyKSYmVGV4dCcpOwogICAgICAgICAgICBWT0Qudm9kX3JlbWFya3MgPSAnJzsKICAgICAgICAgICAgVk9ELnZvZF9kaXJlY3RvciA9ICcnOwogICAgICAgICAgICBWT0Qudm9kX2NvbnRlbnQgPSBwZGZoKGh0bWwxLCAnI2xpbmUtdGlwcyYmVGV4dCcpOwogICAgICAgICAgICAvLyBsb2coVk9EKTsKICAgICAgICAgICAgdmFyIHZfdGtzID0gZ2V0VG9rZW4oaHRtbDEpOwogICAgICAgICAgICBsb2coJ3ZfdGtzID09PT4gJyArIHZfdGtzKTsKICAgICAgICAgICAgaW5wdXQgPSBIT1NUICsgJy9hcGkvZ2V0UmVzTj92aWRlb0lkPScgKyBpbnB1dC5zcGxpdCgnLycpLnBvcCgpICsgJyZtdHlwZT0yJnRva2VuPScrdl90a3M7CiAgICAgICAgICAgIGxldCBodG1sID0gcmVxdWVzdChpbnB1dCwgewogICAgICAgICAgICAgICAgaGVhZGVyczogewogICAgICAgICAgICAgICAgICAgICdVc2VyLUFnZW50JzonTW96aWxsYS81LjAgKGlQaG9uZTsgQ1BVIGlQaG9uZSBPUyAxM18yXzMgbGlrZSBNYWMgT1MgWCkgQXBwbGVXZWJLaXQvNjA1LjEuMTUgKEtIVE1MLCBsaWtlIEdlY2tvKSBWZXJzaW9uLzEzLjAuMyBNb2JpbGUvMTVFMTQ4IFNhZmFyaS82MDQuMScsCiAgICAgICAgICAgICAgICAgICAgJ1JlZmVyZXInOiBNWV9VUkwsCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0pOwogICAgICAgICAgICBwcmludChodG1sKTsKICAgICAgICAgICAgaHRtbCA9IEpTT04ucGFyc2UoaHRtbCk7CiAgICAgICAgICAgIGxldCBlcGlzb2RlcyA9IGh0bWwuZGF0YS5saXN0OwogICAgICAgICAgICBsZXQgcGxheU1hcCA9IHt9OwogICAgICAgICAgICBpZiAodHlwZW9mIHBsYXlfdXJsID09PSAndW5kZWZpbmVkJykgewogICAgICAgICAgICAgICAgdmFyIHBsYXlfdXJsID0gJycKICAgICAgICAgICAgfQogICAgICAgICAgICBsZXQgbWFwID0ge30KICAgICAgICAgICAgbGV0IGFyciA9IFtdCiAgICAgICAgICAgIGxldCBuYW1lID0gewogICAgICAgICAgICAgICAgJ2JmenltM3U4JzogJ+aatOmjjicsCiAgICAgICAgICAgICAgICAnMTA4MHp5ayc6ICfkvJjotKgnLAogICAgICAgICAgICAgICAgJ2t1YWlrYW4nOiAn5b+r55yLJywKICAgICAgICAgICAgICAgICdsem0zdTgnOiAn6YeP5a2QJywKICAgICAgICAgICAgICAgICdmZm0zdTgnOiAn6Z2e5YehJywKICAgICAgICAgICAgICAgICdoYWl3YWlrYW4nOiAn5rW35aSW55yLJywKICAgICAgICAgICAgICAgICdnc20zdTgnOiAn5YWJ6YCfJywKICAgICAgICAgICAgICAgICd6dWlkYW0zdTgnOiAn5pyA5aSnJywKICAgICAgICAgICAgICAgICdiam0zdTgnOiAn5YWr5oiSJywKICAgICAgICAgICAgICAgICdzbm0zdTgnOiAn57Si5bC8JywKICAgICAgICAgICAgICAgICd3b2xvbmcnOiAn5Y2n6b6ZJywKICAgICAgICAgICAgICAgICd4bG0zdTgnOiAn5paw5rWqJywKICAgICAgICAgICAgICAgICd5aG0zdTgnOiAn5qix6IqxJywKICAgICAgICAgICAgICAgICd0a20zdTgnOiAn5aSp56m6JywKICAgICAgICAgICAgICAgICdqc20zdTgnOiAn5p6B6YCfJywKICAgICAgICAgICAgICAgICd3am0zdTgnOiAn5peg5bC9JywKICAgICAgICAgICAgICAgICdzZG0zdTgnOiAn6Zeq55S1JywKICAgICAgICAgICAgICAgICdrY20zdTgnOiAn5b+r6L2mJywKICAgICAgICAgICAgICAgICdqaW55aW5nbTN1OCc6ICfph5HpubAnLAogICAgICAgICAgICAgICAgJ2ZzbTN1OCc6ICfpo57pgJ8nLAogICAgICAgICAgICAgICAgJ3RwbTN1OCc6ICfmt5jniYcnLAogICAgICAgICAgICAgICAgJ2xlbTN1OCc6ICfpsbzkuZAnLAogICAgICAgICAgICAgICAgJ2RibTN1OCc6ICfnmb7luqYnLAogICAgICAgICAgICAgICAgJ3RvbW0zdTgnOiAn55Wq6IyEJywKICAgICAgICAgICAgICAgICd1a20zdTgnOiAnVemFtycsCiAgICAgICAgICAgICAgICAnaWttM3U4JzogJ+eIseWdpCcsCiAgICAgICAgICAgICAgICAnaG56eW0zdTgnOiAn57qi54mb6LWE5rqQJywKICAgICAgICAgICAgICAgICdobm0zdTgnOiAn57qi54mbJywKICAgICAgICAgICAgICAgICc2OHp5X20zdTgnOiAnNjgnLAogICAgICAgICAgICAgICAgJ2tkbTN1OCc6ICfphbfngrknLAogICAgICAgICAgICAgICAgJ2JkeG0zdTgnOiAn5YyX5paX5pifJywKICAgICAgICAgICAgICAgICdxaG0zdTgnOiAn5aWH6JmOJywKICAgICAgICAgICAgICAgICdoaG0zdTgnOiAn6LGq5Y2OJwogICAgICAgICAgICB9OwogICAgICAgICAgICBlcGlzb2Rlcy5mb3JFYWNoKGZ1bmN0aW9uKGVwKSB7CiAgICAgICAgICAgICAgICBsZXQgZGF0YSA9IEpTT04ucGFyc2UoZXBbJ3Jlc0RhdGEnXSk7CiAgICAgICAgICAgICAgICBkYXRhLm1hcCh2YWwgPT4gewogICAgICAgICAgICAgICAgICAgIGlmKCFtYXBbdmFsLmZsYWddKXsKICAgICAgICAgICAgICAgICAgICAgICAgbWFwW3ZhbC5mbGFnXSA9IFt2YWwudXJsLnJlcGxhY2VBbGwoJyMjJywnIycpXQogICAgICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgICAgIG1hcFt2YWwuZmxhZ10ucHVzaCh2YWwudXJsLnJlcGxhY2VBbGwoJyMjJywnIycpKQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgIH0pOwogICAgICAgICAgICBmb3IgKHZhciBrZXkgaW4gbWFwKSB7CiAgICAgICAgICAgICAgICBpZiAoJ2JmenltM3U4JyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMQogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCcxMDgwenlrJyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMgogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdrdWFpa2FuJyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMwogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdsem0zdTgnID09IGtleSkgewogICAgICAgICAgICAgICAgICAgIGFyci5wdXNoKHsKICAgICAgICAgICAgICAgICAgICAgICAgZmxhZzogbmFtZVtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICB1cmw6IG1hcFtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICBzb3J0OiA0CiAgICAgICAgICAgICAgICAgICAgfSkKICAgICAgICAgICAgICAgIH0gZWxzZSBpZiAoJ2ZmbTN1OCcgPT0ga2V5KSB7CiAgICAgICAgICAgICAgICAgICAgYXJyLnB1c2goewogICAgICAgICAgICAgICAgICAgICAgICBmbGFnOiBuYW1lW2tleV0sCiAgICAgICAgICAgICAgICAgICAgICAgIHVybDogbWFwW2tleV0sCiAgICAgICAgICAgICAgICAgICAgICAgIHNvcnQ6IDUKICAgICAgICAgICAgICAgICAgICB9KQogICAgICAgICAgICAgICAgfSBlbHNlIGlmICgnc25tM3U4JyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogNgogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdxaG0zdTgnID09IGtleSkgewogICAgICAgICAgICAgICAgICAgIGFyci5wdXNoKHsKICAgICAgICAgICAgICAgICAgICAgICAgZmxhZzogbmFtZVtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICB1cmw6IG1hcFtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICBzb3J0OiA3CiAgICAgICAgICAgICAgICAgICAgfSkKICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgYXJyLnB1c2goewogICAgICAgICAgICAgICAgICAgICAgICBmbGFnOiAobmFtZVtrZXldKSA/IG5hbWVba2V5XSA6IGtleSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogOAogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgYXJyLnNvcnQoKGEsIGIpID0+IGEuc29ydCAtIGIuc29ydCk7CiAgICAgICAgICAgIGxldCBwbGF5RnJvbSA9IFtdOwogICAgICAgICAgICBsZXQgcGxheUxpc3QgPSBbXTsKICAgICAgICAgICAgYXJyLm1hcCh2YWwgPT4gewogICAgICAgICAgICAgICAgaWYgKCEvdW5kZWZpbmVkLy50ZXN0KHZhbC5mbGFnKSkgewogICAgICAgICAgICAgICAgICAgIHBsYXlGcm9tLnB1c2godmFsLmZsYWcpOwogICAgICAgICAgICAgICAgICAgIHBsYXlMaXN0LnB1c2godmFsLnVybCk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0pCiAgICAgICAgICAgIGxldCB2b2RfcGxheV9mcm9tID0gcGxheUZyb20uam9pbignJCQkJyk7CiAgICAgICAgICAgIGxldCB2b2RfcGxheV91cmwgPSBwbGF5TGlzdC5qb2luKCckJCQnKTsKICAgICAgICAgICAgVk9EWyd2b2RfcGxheV9mcm9tJ10gPSB2b2RfcGxheV9mcm9tOwogICAgICAgICAgICBWT0RbJ3ZvZF9wbGF5X3VybCddID0gdm9kX3BsYXlfdXJsOwogICAgICAgICAgICAvLyBsb2coVk9EKTsKICAgICAgICB9IGNhdGNoIChlKSB7CiAgICAgICAgICAgIGxvZygn6I635Y+W5LqM57qn6K+m5oOF6aG15Y+R55Sf6ZSZ6K+vOicgKyBlLm1lc3NhZ2UpCiAgICAgICAgfQ==\")))"
+   }
+  },
+  {
+   "id": "爱看机器人3",
+   "title": "爱看机器人3",
+   "host": "https://www.aikanbot.com",
+   "searchUrl": "/search?q=**&p=fypage[/search?q=**]",
+   "search": {
+    "mode": "html",
+    "list": ".col-md-8&&.media",
+    "title": "h5&&a&&Text",
+    "pic": "a&&img&&data-src",
+    "remark": ".label&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "eval(unescape(base64Decode(\"anM6CiAgICAgICAgcGRmaCA9IGpzcC5wZGZoOwogICAgICAgIGZ1bmN0aW9uIGdldFRva2VuKGh0bWwxKSB7CiAgICAgICAgICAgIGxldCBjdXJyZW50SWQgPSBwZGZoKGh0bWwxLCAnI2N1cnJlbnRfaWQmJnZhbHVlJyk7CiAgICAgICAgICAgIGxldCBlVG9rZW4gPSBwZGZoKGh0bWwxLCAnI2VfdG9rZW4mJnZhbHVlJyk7CiAgICAgICAgICAgIGlmICghY3VycmVudElkIHx8ICFlVG9rZW4pIHJldHVybiAnJzsKICAgICAgICAgICAgbGV0IGlkTGVuZ3RoID0gY3VycmVudElkLmxlbmd0aDsKICAgICAgICAgICAgbGV0IHN1YklkID0gY3VycmVudElkLnN1YnN0cmluZyhpZExlbmd0aCAtIDQsIGlkTGVuZ3RoKTsKICAgICAgICAgICAgbGV0IGtleXMgPSBbXTsKICAgICAgICAgICAgZm9yIChsZXQgaSA9IDA7IGkgPCBzdWJJZC5sZW5ndGg7IGkrKykgewogICAgICAgICAgICAgICAgbGV0IGN1ckludCA9IHBhcnNlSW50KHN1YklkW2ldKTsKICAgICAgICAgICAgICAgIGxldCBzcGxpdFBvcyA9IGN1ckludCAlIDMgKyAxOwogICAgICAgICAgICAgICAga2V5c1tpXSA9IGVUb2tlbi5zdWJzdHJpbmcoc3BsaXRQb3MsIHNwbGl0UG9zICsgOCk7CiAgICAgICAgICAgICAgICBlVG9rZW4gPSBlVG9rZW4uc3Vic3RyaW5nKHNwbGl0UG9zICsgOCwgZVRva2VuLmxlbmd0aCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGtleXMuam9pbignJyk7CiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIFZPRD17fTsKICAgICAgICAgICAgbGV0IGh0bWwxID0gcmVxdWVzdChpbnB1dCk7CiAgICAgICAgICAgIFZPRC52b2RfaWQgPSBwZGZoKGh0bWwxLCAnI2N1cnJlbnRfaWQmJnZhbHVlJyk7CiAgICAgICAgICAgIFZPRC52b2RfbmFtZSA9IHBkZmgoaHRtbDEsICdoMiYmVGV4dCcpOwogICAgICAgICAgICBWT0Qudm9kX3BpYyA9IHBkZmgoaHRtbDEsICcuaXRlbS1yb290JiZpbWcmJmRhdGEtc3JjJyk7CiAgICAgICAgICAgIFZPRC52b2RfYWN0b3IgPSBwZGZoKGh0bWwxLCAnLm1ldGE6ZXEoNCkmJlRleHQnKTsKICAgICAgICAgICAgVk9ELnZvZF9hcmVhID0gcGRmaChodG1sMSwgJy5tZXRhOmVxKDMpJiZUZXh0Jyk7CiAgICAgICAgICAgIFZPRC52b2RfeWVhciA9IHBkZmgoaHRtbDEsICcubWV0YTplcSgyKSYmVGV4dCcpOwogICAgICAgICAgICBWT0Qudm9kX3JlbWFya3MgPSAnJzsKICAgICAgICAgICAgVk9ELnZvZF9kaXJlY3RvciA9ICcnOwogICAgICAgICAgICBWT0Qudm9kX2NvbnRlbnQgPSBwZGZoKGh0bWwxLCAnI2xpbmUtdGlwcyYmVGV4dCcpOwogICAgICAgICAgICAvLyBsb2coVk9EKTsKICAgICAgICAgICAgdmFyIHZfdGtzID0gZ2V0VG9rZW4oaHRtbDEpOwogICAgICAgICAgICBsb2coJ3ZfdGtzID09PT4gJyArIHZfdGtzKTsKICAgICAgICAgICAgaW5wdXQgPSBIT1NUICsgJy9hcGkvZ2V0UmVzTj92aWRlb0lkPScgKyBpbnB1dC5zcGxpdCgnLycpLnBvcCgpICsgJyZtdHlwZT0yJnRva2VuPScrdl90a3M7CiAgICAgICAgICAgIGxldCBodG1sID0gcmVxdWVzdChpbnB1dCwgewogICAgICAgICAgICAgICAgaGVhZGVyczogewogICAgICAgICAgICAgICAgICAgICdVc2VyLUFnZW50JzonTW96aWxsYS81LjAgKGlQaG9uZTsgQ1BVIGlQaG9uZSBPUyAxM18yXzMgbGlrZSBNYWMgT1MgWCkgQXBwbGVXZWJLaXQvNjA1LjEuMTUgKEtIVE1MLCBsaWtlIEdlY2tvKSBWZXJzaW9uLzEzLjAuMyBNb2JpbGUvMTVFMTQ4IFNhZmFyaS82MDQuMScsCiAgICAgICAgICAgICAgICAgICAgJ1JlZmVyZXInOiBNWV9VUkwsCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0pOwogICAgICAgICAgICBwcmludChodG1sKTsKICAgICAgICAgICAgaHRtbCA9IEpTT04ucGFyc2UoaHRtbCk7CiAgICAgICAgICAgIGxldCBlcGlzb2RlcyA9IGh0bWwuZGF0YS5saXN0OwogICAgICAgICAgICBsZXQgcGxheU1hcCA9IHt9OwogICAgICAgICAgICBpZiAodHlwZW9mIHBsYXlfdXJsID09PSAndW5kZWZpbmVkJykgewogICAgICAgICAgICAgICAgdmFyIHBsYXlfdXJsID0gJycKICAgICAgICAgICAgfQogICAgICAgICAgICBsZXQgbWFwID0ge30KICAgICAgICAgICAgbGV0IGFyciA9IFtdCiAgICAgICAgICAgIGxldCBuYW1lID0gewogICAgICAgICAgICAgICAgJ2JmenltM3U4JzogJ+aatOmjjicsCiAgICAgICAgICAgICAgICAnMTA4MHp5ayc6ICfkvJjotKgnLAogICAgICAgICAgICAgICAgJ2t1YWlrYW4nOiAn5b+r55yLJywKICAgICAgICAgICAgICAgICdsem0zdTgnOiAn6YeP5a2QJywKICAgICAgICAgICAgICAgICdmZm0zdTgnOiAn6Z2e5YehJywKICAgICAgICAgICAgICAgICdoYWl3YWlrYW4nOiAn5rW35aSW55yLJywKICAgICAgICAgICAgICAgICdnc20zdTgnOiAn5YWJ6YCfJywKICAgICAgICAgICAgICAgICd6dWlkYW0zdTgnOiAn5pyA5aSnJywKICAgICAgICAgICAgICAgICdiam0zdTgnOiAn5YWr5oiSJywKICAgICAgICAgICAgICAgICdzbm0zdTgnOiAn57Si5bC8JywKICAgICAgICAgICAgICAgICd3b2xvbmcnOiAn5Y2n6b6ZJywKICAgICAgICAgICAgICAgICd4bG0zdTgnOiAn5paw5rWqJywKICAgICAgICAgICAgICAgICd5aG0zdTgnOiAn5qix6IqxJywKICAgICAgICAgICAgICAgICd0a20zdTgnOiAn5aSp56m6JywKICAgICAgICAgICAgICAgICdqc20zdTgnOiAn5p6B6YCfJywKICAgICAgICAgICAgICAgICd3am0zdTgnOiAn5peg5bC9JywKICAgICAgICAgICAgICAgICdzZG0zdTgnOiAn6Zeq55S1JywKICAgICAgICAgICAgICAgICdrY20zdTgnOiAn5b+r6L2mJywKICAgICAgICAgICAgICAgICdqaW55aW5nbTN1OCc6ICfph5HpubAnLAogICAgICAgICAgICAgICAgJ2ZzbTN1OCc6ICfpo57pgJ8nLAogICAgICAgICAgICAgICAgJ3RwbTN1OCc6ICfmt5jniYcnLAogICAgICAgICAgICAgICAgJ2xlbTN1OCc6ICfpsbzkuZAnLAogICAgICAgICAgICAgICAgJ2RibTN1OCc6ICfnmb7luqYnLAogICAgICAgICAgICAgICAgJ3RvbW0zdTgnOiAn55Wq6IyEJywKICAgICAgICAgICAgICAgICd1a20zdTgnOiAnVemFtycsCiAgICAgICAgICAgICAgICAnaWttM3U4JzogJ+eIseWdpCcsCiAgICAgICAgICAgICAgICAnaG56eW0zdTgnOiAn57qi54mb6LWE5rqQJywKICAgICAgICAgICAgICAgICdobm0zdTgnOiAn57qi54mbJywKICAgICAgICAgICAgICAgICc2OHp5X20zdTgnOiAnNjgnLAogICAgICAgICAgICAgICAgJ2tkbTN1OCc6ICfphbfngrknLAogICAgICAgICAgICAgICAgJ2JkeG0zdTgnOiAn5YyX5paX5pifJywKICAgICAgICAgICAgICAgICdxaG0zdTgnOiAn5aWH6JmOJywKICAgICAgICAgICAgICAgICdoaG0zdTgnOiAn6LGq5Y2OJwogICAgICAgICAgICB9OwogICAgICAgICAgICBlcGlzb2Rlcy5mb3JFYWNoKGZ1bmN0aW9uKGVwKSB7CiAgICAgICAgICAgICAgICBsZXQgZGF0YSA9IEpTT04ucGFyc2UoZXBbJ3Jlc0RhdGEnXSk7CiAgICAgICAgICAgICAgICBkYXRhLm1hcCh2YWwgPT4gewogICAgICAgICAgICAgICAgICAgIGlmKCFtYXBbdmFsLmZsYWddKXsKICAgICAgICAgICAgICAgICAgICAgICAgbWFwW3ZhbC5mbGFnXSA9IFt2YWwudXJsLnJlcGxhY2VBbGwoJyMjJywnIycpXQogICAgICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgICAgIG1hcFt2YWwuZmxhZ10ucHVzaCh2YWwudXJsLnJlcGxhY2VBbGwoJyMjJywnIycpKQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgIH0pOwogICAgICAgICAgICBmb3IgKHZhciBrZXkgaW4gbWFwKSB7CiAgICAgICAgICAgICAgICBpZiAoJ2JmenltM3U4JyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMQogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCcxMDgwenlrJyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMgogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdrdWFpa2FuJyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogMwogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdsem0zdTgnID09IGtleSkgewogICAgICAgICAgICAgICAgICAgIGFyci5wdXNoKHsKICAgICAgICAgICAgICAgICAgICAgICAgZmxhZzogbmFtZVtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICB1cmw6IG1hcFtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICBzb3J0OiA0CiAgICAgICAgICAgICAgICAgICAgfSkKICAgICAgICAgICAgICAgIH0gZWxzZSBpZiAoJ2ZmbTN1OCcgPT0ga2V5KSB7CiAgICAgICAgICAgICAgICAgICAgYXJyLnB1c2goewogICAgICAgICAgICAgICAgICAgICAgICBmbGFnOiBuYW1lW2tleV0sCiAgICAgICAgICAgICAgICAgICAgICAgIHVybDogbWFwW2tleV0sCiAgICAgICAgICAgICAgICAgICAgICAgIHNvcnQ6IDUKICAgICAgICAgICAgICAgICAgICB9KQogICAgICAgICAgICAgICAgfSBlbHNlIGlmICgnc25tM3U4JyA9PSBrZXkpIHsKICAgICAgICAgICAgICAgICAgICBhcnIucHVzaCh7CiAgICAgICAgICAgICAgICAgICAgICAgIGZsYWc6IG5hbWVba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogNgogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9IGVsc2UgaWYgKCdxaG0zdTgnID09IGtleSkgewogICAgICAgICAgICAgICAgICAgIGFyci5wdXNoKHsKICAgICAgICAgICAgICAgICAgICAgICAgZmxhZzogbmFtZVtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICB1cmw6IG1hcFtrZXldLAogICAgICAgICAgICAgICAgICAgICAgICBzb3J0OiA3CiAgICAgICAgICAgICAgICAgICAgfSkKICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgYXJyLnB1c2goewogICAgICAgICAgICAgICAgICAgICAgICBmbGFnOiAobmFtZVtrZXldKSA/IG5hbWVba2V5XSA6IGtleSwKICAgICAgICAgICAgICAgICAgICAgICAgdXJsOiBtYXBba2V5XSwKICAgICAgICAgICAgICAgICAgICAgICAgc29ydDogOAogICAgICAgICAgICAgICAgICAgIH0pCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgYXJyLnNvcnQoKGEsIGIpID0+IGEuc29ydCAtIGIuc29ydCk7CiAgICAgICAgICAgIGxldCBwbGF5RnJvbSA9IFtdOwogICAgICAgICAgICBsZXQgcGxheUxpc3QgPSBbXTsKICAgICAgICAgICAgYXJyLm1hcCh2YWwgPT4gewogICAgICAgICAgICAgICAgaWYgKCEvdW5kZWZpbmVkLy50ZXN0KHZhbC5mbGFnKSkgewogICAgICAgICAgICAgICAgICAgIHBsYXlGcm9tLnB1c2godmFsLmZsYWcpOwogICAgICAgICAgICAgICAgICAgIHBsYXlMaXN0LnB1c2godmFsLnVybCk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0pCiAgICAgICAgICAgIGxldCB2b2RfcGxheV9mcm9tID0gcGxheUZyb20uam9pbignJCQkJyk7CiAgICAgICAgICAgIGxldCB2b2RfcGxheV91cmwgPSBwbGF5TGlzdC5qb2luKCckJCQnKTsKICAgICAgICAgICAgVk9EWyd2b2RfcGxheV9mcm9tJ10gPSB2b2RfcGxheV9mcm9tOwogICAgICAgICAgICBWT0RbJ3ZvZF9wbGF5X3VybCddID0gdm9kX3BsYXlfdXJsOwogICAgICAgICAgICAvLyBsb2coVk9EKTsKICAgICAgICB9IGNhdGNoIChlKSB7CiAgICAgICAgICAgIGxvZygn6I635Y+W5LqM57qn6K+m5oOF6aG15Y+R55Sf6ZSZ6K+vOicgKyBlLm1lc3NhZ2UpCiAgICAgICAgfQ==\")))"
+   }
+  },
+  {
+   "id": "JangoIndex",
+   "title": "JangoIndex",
+   "host": "https://jango-index.tk",
+   "searchUrl": "/?search=**",
+   "search": {
+    "mode": "html",
+    "list": "body&&table:gt(1)",
+    "title": "audio&&title",
+    "pic": "img&&data-src",
+    "remark": "img&&title",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "LIBVIO",
+   "title": "LIBVIO",
+   "host": "https://tv.libvio.cc",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/detail/fyid.html",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[];\nlet tabsq=[];\nlet tabsm3u8=[];\nlet d = pdfa(html, 'div.stui-vodlist__head');\nd.forEach(function(it) {\n\tlet name = pdfh(it, 'h3&&Text');\n\tif (!/(猜你|喜欢|剧情|热播)/.test(name)){\n\t\tlog(\"libvio tabs name>>>>>>>>>>>>>>>\" + name);\n\t\tif (name.includes(\"夸克\")){\n\t\t\ttabsq.push(\"夸克網盤\");\n\t\t}else if (name.includes(\"阿里\")){\n\t\t\ttabsq.push(\"阿里雲盤\");\n\t\t}else{\n\t\t\ttabsm3u8.push(name);\n\t\t}\n\t}\n});\nif (tabsq.length==1){\n\tTABS=TABS.concat(tabsq);\n}else{\n\tlet tmpIndex=1;\n\ttabsq.forEach(function(it){\n\t\tTABS.push(it+tmpIndex);\n\t\ttmpIndex++;\n\t});\n}\nTABS=TABS.concat(tabsm3u8);\nlog('libvio TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "美剧迷-磁",
+   "title": "美剧迷[磁]",
+   "host": "http://127.0.0.1:10078",
+   "searchUrl": "/p/0/s/https://www.meijumi.net/?s=**",
+   "search": {
+    "mode": "html",
+    "list": "ul.search-page article",
+    "title": "h2&&Text",
+    "pic": "a img&&src",
+    "remark": "div.entry-content span:eq(1)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet playGroups = [];\nlet d = pdfa(html, 'article div.single-content&&p:has(>a)');\nd.forEach(function(it) {\n\tlet playObj = {\"ali\":{},\"quark\":{},\"magnet\":{}};\n\tlet playUrls = pdfa(it, 'a');\n\tlet title=\"\";\n\tplayUrls.forEach(function(playUrl) {\n\t\tlet purl = pdfh(playUrl, 'a&&href');\n\t\tif (true || title === \"\"){\n\t\t\ttitle = pdfh(playUrl, 'a&&Text');\n\t\t}\n\t\tif (purl.startsWith(\"magnet\")){\n\t\t\tlet magfn = title;\n\t\t\ttry {\n\t\t\t\tmagfn = purl.match(/(^|&)dn=([^&]*)(&|$)/)[2];\n\t\t\t}catch(e){\n\t\t\t\tmagfn = title;\n\t\t\t}\n\t\t\tlet resolution = \"unknown\";\n\t\t\ttry {\n\t\t\t\tresolution = magfn.match(/(1080|720|2160|4k|4K)/)[1];\n\t\t\t}catch(e){\n\t\t\t\tresolution = \"unknown\";\n\t\t\t}\n\t\t\tmagfn = resolution + \".\" + magfn;\n\t\t\tlog(\"tabs magnet filename>>>>>>>>>>>\" + magfn);\n\t\t\tplayObj[\"magnet\"][purl]=magfn;\n\t        }else if (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\t\tplayObj[\"ali\"][purl]=title;\n\t\t}else if (purl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\t\tplayObj[\"quark\"][purl]=title;\n\t\t}\n\t});\n\tplayGroups.push(playObj);\n\n});\nLISTS.push(playGroups);\nlet groupIndex = 1;\nlet haveDelay = false;\nplayGroups.forEach(function (it) {\n\tlet magCount = Object.keys(it[\"magnet\"]).length;\n\tlet aliCount = Object.keys(it[\"ali\"]).length;\n\tlet quarkCount = Object.keys(it[\"quark\"]).length;\n\tlet haveMag = false;\n\tif (magCount==0 && aliCount!==1 && quarkCount!==1 ){\n\n\t}else{\n\t\tif (magCount>0){\n\t\t\tTABS.push(\"磁力\" + groupIndex);\n\t\t\thaveMag = true;\n\t\t\thaveDelay = true;\n\t\t}\n\t\tif (aliCount === 1){\n\t\t\tif (false && !haveMag && !haveDelay){\n\t\t\t\thaveDelay = true;\n\t\t\t\tTABS.push(\"選擇右側綫路\");\n\t\t\t}\n\t\t\tTABS.push(\"阿里雲盤\" + groupIndex);\n\t\t}\n\t\tif (quarkCount === 1){\n\t\t\tif (false && !haveMag && !haveDelay){\n\t\t\t\thaveDelay = true;\n\t\t\t\tTABS.push(\"選擇右側綫路\");\n\t\t\t}\n\t\t\tTABS.push(\"夸克網盤\" + groupIndex);\n\t\t}\n\t\tgroupIndex = groupIndex + 1;\n\t}\n});\nlog('meijumi TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "NT动漫",
+   "title": "NT动漫",
+   "host": "http://www.ntdm8.com",
+   "searchUrl": "/search/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": ".blockcontent1&&.blockdif2",
+    "title": "img&&alt",
+    "pic": "img&&src",
+    "remark": ".newname&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h4&&Text;.detail_imform_value:eq(6)&&Text",
+    "img": ".poster&&src",
+    "desc": ".detail_imform_kv:eq(0)&&Text;.detail_imform_value:eq(5)&&Text;.detail_imform_value:eq(2)&&Text;.detail_imform_kv:eq(0)&&Text;.detail_imform_kv:eq(3)&&Text",
+    "content": ".detail_imform_desc_pre&&Text",
+    "tabs": "#menu0&&li",
+    "lists": ".movurl:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "RRDY網",
+   "title": "RRDY網",
+   "host": "https://www.rrdynb.com",
+   "searchUrl": "/plus/search.php?q=**&pagesize=10&submit=",
+   "search": {
+    "mode": "html",
+    "list": "li:has(img)",
+    "title": "h2&&Text",
+    "pic": "img&&data-original",
+    "remark": ".tags&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh;\n        pdfa = jsp.pdfa;\n        pd = jsp.pd;\n        TABS = []\n        let d = pdfa(html, 'span a');\n        let tabsa = [];\n        let tabsq = [];\n        let tabsm = false;\n        let tabse = false;\n        d.forEach(function(it) {\n            let burl = pdfh(it, 'a&&href');\n\t    if (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n                tabsa.push(\"阿里雲盤\");\n            } else if (burl.startsWith(\"https://pan.quark.cn/s/\")) {\n                tabsq.push(\"夸克網盤\");\n            } else if (burl.startsWith(\"magnet\")) {\n                tabsm = true;\n            } else if (burl.startsWith(\"ed2k\")) {\n                tabse = true;\n            }\n        });\n        if (tabsm === true) {\n            TABS.push(\"磁力\");\n        }\n        if (tabse === true) {\n            TABS.push(\"電驢\");\n        }\n        let tmpIndex;\n        tmpIndex = 1;\n        tabsa.forEach(function(it) {\n            TABS.push(it + tmpIndex);\n            tmpIndex = tmpIndex + 1;\n        });\n        tmpIndex = 1;\n        tabsq.forEach(function(it) {\n            TABS.push(it + tmpIndex);\n            tmpIndex = tmpIndex + 1;\n        });\n        log('alyps TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "TVB云播",
+   "title": "TVB云播",
+   "host": "http://www.viptv01.com",
+   "searchUrl": "/vod/search.html?wd=**&submit=",
+   "search": {
+    "mode": "html",
+    "list": "ul.myui-vodlist__media li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".tag&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.data:eq(0) a:eq(0)&&Text",
+    "img": ".lazyload&&data-original",
+    "desc": ";.data:eq(0) a:eq(2)&&Text;.data:eq(0) a:eq(1)&&Text;.data:eq(2)&&Text;.data:eq(3)&&Text",
+    "content": ".text-collapse span&&Text",
+    "tabs": ".myui-panel__head h3",
+    "lists": ".myui-content__list:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "voflix",
+   "title": "voflix",
+   "host": "https://www.voflix.me",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/detail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "两个BT",
+   "title": "两个BT",
+   "host": "https://www.bttwo.vip",
+   "searchUrl": "/xssearch?q=**&f=_all&p=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".bt_img li",
+    "title": ".lazy&&alt",
+    "pic": ".thumb.lazy&&data-original",
+    "remark": ".jidi span&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.moviedteail_list&&li:eq(0)&&Text",
+    "img": ".dyimg.fl img&&src",
+    "desc": ".moviedteail_list&&li:eq(9)&&Text;;;.moviedteail_list&&li:eq(7)&&Text;.moviedteail_list&&li:eq(5)&&Text",
+    "content": ".yp_context&&p:eq(0)&&Text",
+    "tabs": ".ypxingq_t:eq(1) span",
+    "lists": ".paly_list_btn:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "中國人",
+   "title": "中國人",
+   "host": "https://chinaqtv.co",
+   "searchUrl": "/vodsearch/.html?wd=**",
+   "search": {
+    "mode": "html",
+    "list": ".content&&div.drama",
+    "title": ".title&&Text",
+    "pic": ".imgcover&&style",
+    "remark": "p&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".title&&Text",
+    "content": "pre&&Text",
+    "tabs": ".items&&b",
+    "lists": "body&&.items:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "中国人线上看",
+   "title": "中国人线上看",
+   "host": "https://chinaqtv.co",
+   "searchUrl": "/vodsearch/.html?wd=**",
+   "search": {
+    "mode": "html",
+    "list": ".content&&div.drama",
+    "title": ".title&&Text",
+    "pic": ".imgcover&&style",
+    "remark": "p&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".title&&Text",
+    "content": "pre&&Text",
+    "tabs": "div.title:contains(片源)",
+    "tab_text": "body&&Text",
+    "lists": "div.episode.sizing&&ul:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "乐鱼影视",
+   "title": "乐鱼影视",
+   "host": "https://www.yu992.com",
+   "searchUrl": "/lyso/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".search",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": ".list&&span:eq(1)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.detailinfo&&p--span:eq(0)&&Text",
+    "img": ".detailpic&&img&&src",
+    "desc": ".detailinfo&&p:eq(7)&&Text;;;.detailinfo&&p--span:eq(2)&&Text;.detailinfo&&p--span:eq(1)&&Text",
+    "content": ".tjuqing&&Text",
+    "tabs": ".downtitle:eq(1)&&li",
+    "lists": ".videolist:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "免费看",
+   "title": "免费看",
+   "host": "https://qzy998-1.ysgq.xyz",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".ec-search li",
+    "title": "a&&title",
+    "pic": ".eclazy&&data-original",
+    "remark": ".pack-prb&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.item-director--span&&Text",
+    "img": ".g-playicon&&img&&src",
+    "desc": ".s-top-info-title span&&Text;;;.item-type--span&&Text;.item-actor--span:eq(2)&&Text",
+    "content": ".ec-palytcji span&&Text",
+    "tabs": ".swiper-wrapper .channelname",
+    "tab_text": "body--i&&Text",
+    "lists": ".content_playlist:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "兔小贝",
+   "title": "兔小贝",
+   "host": "https://www.tuxiaobei.com",
+   "searchUrl": "/search/index?key=**",
+   "search": {
+    "mode": "html",
+    "list": ".list-con&&.items",
+    "title": ".text&&Text",
+    "pic": "mip-img&&src",
+    "remark": ".time&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/play/fyid",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "兰花影院",
+   "title": "兰花影院",
+   "host": "https://www.lanhuatv.com",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".vodlist.clearfix&&li",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".pic_text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h2.title&&Text;.data--span:eq(0)&&Text",
+    "img": ".content_thumb .lazyload&&data-original",
+    "desc": ".data:eq(1)&&Text;;;.data--span:eq(2)&&Text;.data--span:eq(3)&&Text",
+    "content": ".full_text--a&&Text",
+    "tabs": "#NumTab a",
+    "tab_text": "body--i&&Text",
+    "lists": ".playlist_full:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "农民影视",
+   "title": "农民影视",
+   "host": "https://vip.wwgz.cn:5200",
+   "searchUrl": "/index.php?m=vod-search&wd=**",
+   "search": {
+    "mode": "html",
+    "list": ".ulPicTxt.clearfix li",
+    "title": ".sTit&&Text",
+    "pic": "img&&data-src",
+    "remark": ".sDes:eq(1)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".title&&Text;.type-title&&Text",
+    "img": ".page-hd&&img&&src",
+    "desc": ".desc_item:eq(3)&&Text;.desc_item:eq(4)--span&&Text;;.desc_item:eq(1)--span&&Text;.desc_item:eq(2)--span&&Text",
+    "content": ".detail-con p&&Text",
+    "tabs": ".hd li",
+    "lists": ".numList:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "剧迷su",
+   "title": "剧迷su",
+   "host": "https://gimy.su",
+   "searchUrl": "/vodsearch/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": "#content&&div.details-info-min",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".hidden-lg&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;li.col-xs-12--span:eq(1)&&Text",
+    "img": ".video-pic:eq(0)&&style",
+    "desc": "li.col-xs-12:eq(0)&&Text;;;li.col-md-12--span:eq(1)&&Text;li.col-md-6--span:eq(2)&&Text",
+    "content": ".details-content-all&&Text",
+    "tabs": "a.gico",
+    "lists": "ul.fade:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "动漫岛",
+   "title": "动漫岛",
+   "host": "http://www.dmand5.com",
+   "searchUrl": "/search-pg-fypage-wd-**.html",
+   "search": {
+    "mode": "html",
+    "list": ".list3_cn_box .cn_box2",
+    "title": "a&&title",
+    "pic": ".list_pic&&src",
+    "remark": ".list_20 li:eq(1) span&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.o_r_contact&&li:eq(0)&&Text",
+    "img": ".o_big_img_bg_b img&&src",
+    "desc": ".o_r_contact&&li:eq(6)&&Text;.o_r_contact&&li:eq(5)&&Text;.o_r_contact&&li:eq(3)&&Text;.o_r_contact&&li:eq(2)&&Text;.o_r_contact&&li:eq(1)&&Text",
+    "content": ".des_box&&Text",
+    "tabs": ".from-tabs&&label",
+    "lists": ".mn_list_li_movie:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "华乐影院",
+   "title": "华乐影院",
+   "host": "https://www.huale.org",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "博看听书",
+   "title": "博看听书",
+   "host": "https://api.bookan.com.cn",
+   "searchUrl": "https://es.bookan.com.cn/api/v3/voice/book?instanceId=25304&keyword=**&pageNum=fypage&limitNum=20",
+   "search": {
+    "mode": "json",
+    "list": "data.list",
+    "title": "name",
+    "pic": "cover",
+    "remark": "extra.author",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voice/album/units?album_id=fyid&page=1&num=200&order=1",
+   "detail": {
+    "replay": "let d = [];\n        VOD = {\n            vod_url: input,\n            vod_name: \"\",\n            vod_actor: \"\",\n            vod_year: \"\",\n            vod_director: \"\"\n        };\n        let playlists = [];\n        let data = JSON.parse(request(input)).data;\n        VOD.vod_name = data.list[0].id;\n        VOD.vod_actor = \"▶️创建于\" + data.list[0].created_at;\n        VOD.vod_year = data.list[0].created_at.split(\"-\")[0];\n        VOD.vod_director = \"▶️更新于\" + data.list[0].updated_at;\n        let total = data.total;\n        playlists = data.list;\n        if (total > 200) {\n            for (let i = 2; i < total / 200 + 1; i++) {\n                let listUrl = input.split(\"&\")[0] + \"&page=\" + i + \"&num=200&order=1\";\n                let data = JSON.parse(request(listUrl)).data;\n                playlists = playlists.concat(data.list)\n            }\n        }\n        playlists.forEach(function(it) {\n            d.push({\n                title: it.title,\n                url: it.file\n            })\n        });\n        VOD.vod_play_from = \"bookan\";\n        VOD.vod_play_url = d.map(function(it) {\n            return it.title + \"$\" + it.url\n        }).join(\"#\");"
+   }
+  },
+  {
+   "id": "哔嘀影视",
+   "title": "哔嘀影视",
+   "host": "https://www.bdys10.com",
+   "searchUrl": "/search/**/fypage",
+   "search": {
+    "mode": "html",
+    "list": ".row-cards .row-0",
+    "title": ".d-inline-block&&title",
+    "pic": "img&&src",
+    "remark": ".d-inline-block&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h2&&Text;.mt-1&&Text",
+    "img": ".col-md-auto img&&src",
+    "desc": ";;;.mb-md-2:eq(3)&&Text;.mb-md-2:eq(1)&&Text",
+    "content": "#synopsis .card-body&&Text",
+    "tabs": ".card-header:eq(1) h3",
+    "lists": "#play-list:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "啦啦DJ",
+   "title": "啦啦DJ",
+   "host": "http://www.laladj.com",
+   "searchUrl": "/search?search=**&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".list_musiclist&&.sbg",
+    "title": ".t1&&Text",
+    "pic": "img&&src",
+    "remark": ".sc_2:eq(0)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "在线之家",
+   "title": "在线之家",
+   "host": "https://www.zxzja.com",
+   "searchUrl": "",
+   "search": {
+    "mode": "html",
+    "list": "ul.stui-vodlist&&li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic-text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "多瑙影视",
+   "title": "多瑙影视",
+   "host": "https://www.duonaovod.com",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": "li.searchlist_item",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".pic_text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h2&&Text;.data:eq(0)&&Text",
+    "img": ".lazyload&&data-original",
+    "desc": ".data:eq(1)&&Text;;;.data--span:eq(2)&&Text;.data--span:eq(3)&&Text",
+    "content": ".full_text--a&&Text",
+    "tabs": ".play_source_tab--i&&a",
+    "lists": "div.playlist_full:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "大师兄影视",
+   "title": "大师兄影视",
+   "host": "https://dsxys.pro",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/v/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "大米星球",
+   "title": "大米星球",
+   "host": "https://www.dmxq.vip",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "天天视频-飞",
+   "title": "天天视频[飞]",
+   "host": "http://www.ttsp.tv",
+   "searchUrl": "/vodsearch/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": "body .searchlist_item",
+    "title": "a&&title",
+    "pic": ".vodlist_thumb.lazyload&&data-original",
+    "remark": ".pic_text.text_right&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.data--span:eq(1)&&Text",
+    "img": ".lazyload&&data-original",
+    "desc": ".data:eq(2)&&Text;;;.data--span:eq(3)&&Text;.data--span:eq(4)&&Text",
+    "content": ".full_text&&span&&Text",
+    "tabs": ".play_source_tab a--i",
+    "lists": ".content_playlist:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "奇珍异兽-官",
+   "title": "奇珍异兽[官]",
+   "host": "https://www.iqiyi.com",
+   "searchUrl": "https://search.video.iqiyi.com/o?if=html5&key=**&pageNum=fypage&pos=1&pageSize=24&site=iqiyi",
+   "search": {
+    "mode": "json",
+    "list": ".data.docinfos",
+    "title": ".albumDocInfo.albumTitle",
+    "pic": ".albumDocInfo.albumVImage",
+    "remark": ".albumDocInfo.channel",
+    "link": ".albumDocInfo.albumId"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "https://pcw-api.iqiyi.com/video/video/videoinfowithuser/fyid?agent_type=1&authcookie=&subkey=fyid&subscribe=1",
+   "detail": {
+    "replay": "let d=[];let html=request(input);let json=JSON.parse(html).data;VOD={vod_id:\"\",vod_url:input,vod_name:\"\",type_name:\"\",vod_actor:\"\",vod_year:\"\",vod_director:\"\",vod_area:\"\",vod_content:\"\",vod_remarks:\"\",vod_pic:\"\"};VOD.vod_name=json.name;try{if(json.latestOrder){VOD.vod_remarks=\"类型: \"+(json.categories[0].name||\"\")+\"\\t\"+(json.categories[1].name||\"\")+\"\\t\"+(json.categories[2].name||\"\")+\"\\t\"+\"评分：\"+(json.score||\"\")+\"\\n更新至：第\"+json.latestOrder+\"集(期)/共\"+json.videoCount+\"集(期)\"}else{VOD.vod_remarks=\"类型: \"+(json.categories[0].name||\"\")+\"\\t\"+(json.categories[1].name||\"\")+\"\\t\"+(json.categories[2].name||\"\")+\"\\t\"+\"评分：\"+(json.score||\"\")+json.period}}catch(e){VOD.vod_remarks=json.subtitle}VOD.vod_area=(json.focus||\"\")+\"\\n资费：\"+(json.payMark===1?\"VIP\":\"免费\")+\"\\n地区：\"+(json.areas||\"\");let vsize=\"579_772\";try{vsize=json.imageSize[12]}catch(e){}VOD.vod_pic=json.imageUrl.replace(\".jpg\",\"_\"+vsize+\".jpg?caplist=jpg,webp\");VOD.type_name=json.categories.map(function(it){return it.name}).join(\",\");if(json.people.main_charactor){let vod_actors=[];json.people.main_charactor.forEach(function(it){vod_actors.push(it.name)});VOD.vod_actor=vod_actors.join(\",\")}VOD.vod_content=json.description;let playlists=[];if(json.channelId===1){playlists=[{playUrl:json.playUrl,imageUrl:json.imageUrl,shortTitle:json.shortTitle,focus:json.focus,period:json.period}]}else{if(json.channelId===6){let qs=json.period.split(\"-\")[0];let listUrl=\"https://pcw-api.iqiyi.com/album/source/svlistinfo?cid=6&sourceid=\"+json.albumId+\"&timelist=\"+qs;let playData=JSON.parse(request(listUrl)).data[qs];playData.forEach(function(it){playlists.push({playUrl:it.playUrl,imageUrl:it.imageUrl,shortTitle:it.shortTitle,focus:it.focus,period:it.period})})}else{let listUrl=\"https://pcw-api.iqiyi.com/albums/album/avlistinfo?aid=\"+json.albumId+\"&size=200&page=1\";let data=JSON.parse(request(listUrl)).data;let total=data.total;playlists=data.epsodelist;if(total>200){for(let i=2;i<total/200+1;i++){let listUrl=\"https://pcw-api.iqiyi.com/albums/album/avlistinfo?aid=\"+json.albumId+\"&size=200&page=\"+i;let data=JSON.parse(request(listUrl)).data;playlists=playlists.concat(data.epsodelist)}}}}playlists.forEach(function(it){d.push({title:it.shortTitle||\"第\"+it.order+\"集\",desc:it.subtitle||it.focus||it.period,img:it.imageUrl.replace(\".jpg\",\"_480_270.jpg?caplist=jpg,webp\"),url:it.playUrl})});VOD.vod_play_from=\"qiyi\";VOD.vod_play_url=d.map(function(it){return it.title+\"$\"+it.url}).join(\"#\");"
+   }
+  },
+  {
+   "id": "奇米动漫",
+   "title": "奇米动漫",
+   "host": "http://www.qimiqimi.net",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/detail/fyid.html",
+   "detail": {
+    "title": "h1&&Text;dl.fn-left:eq(3)&&Text",
+    "img": ".detail-pic&&img&&src",
+    "desc": "dl.fn-left:eq(2)&&Text;;;.nyzhuy--dt&&Text;.fn-right:eq(0)--dt&&Text",
+    "content": ".tjuqing&&Text",
+    "tabs": ".down-title h2",
+    "lists": ".video_list:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "奈飞中文",
+   "title": "奈飞中文",
+   "host": "https://www.naifei.art",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "好趣网",
+   "title": "好趣网",
+   "host": "http://tv.haoqu99.com",
+   "searchUrl": "/e/sch/index.php?page=fypage&keyboard=**&sear=1",
+   "search": {
+    "mode": "html",
+    "list": "div.list-box.J-medal&&li",
+    "title": "a&&Text",
+    "pic": "",
+    "remark": "",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "GBK",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS=['播放源']"
+   }
+  },
+  {
+   "id": "子子影视",
+   "title": "子子影视",
+   "host": "https://www.ziziys.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/vdetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "孜然影视",
+   "title": "孜然影视",
+   "host": "https://zrys1.top",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".shoutu-vodlist li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.tag&&Text",
+    "img": ".shadow&&img&&data-original",
+    "desc": ".data:eq(2)&&Text;;;.data--span:eq(0)&&Text;.data--span:eq(1)&&Text",
+    "content": ".desc--span&&Text",
+    "tabs": ".panel-hd:eq(1) h3",
+    "lists": ".shoutu-playlist:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "小狗影院",
+   "title": "小狗影院",
+   "host": "https://pupvod.com",
+   "searchUrl": "/pupsearch/**ppppppppppfypageppp.html",
+   "search": {
+    "mode": "html",
+    "list": ".myui-vodlist li",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".tag&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "小白菜电影",
+   "title": "小白菜电影",
+   "host": "https://www.xbcdy.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "尘落影视",
+   "title": "尘落影视",
+   "host": "https://www.chenluo.wang",
+   "searchUrl": "/?c=search&cl=**&sort=addtime&order=desc&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".movie-item-in",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": ".qtag&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1--span&&Text;tr:eq(2)&&a&&Text",
+    "img": ".img-thumbnail&&src",
+    "desc": "tr:eq(6)&&a&&Text;;;#casts&&Text;tr:eq(0)&&a&&Text",
+    "content": "#txtjs&&Text",
+    "tabs": "#tvTabs li",
+    "lists": ".tv-js-list:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "干饭影视",
+   "title": "干饭影视",
+   "host": "https://gfys.top",
+   "searchUrl": "/vodsearch/**-------------.html",
+   "search": {
+    "mode": "html",
+    "list": ".ewave-vodlist__media&&li",
+    "title": ".lazyload&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": "",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.data--span:eq(0)&&Text",
+    "img": ".lazyload&&data-original",
+    "desc": ".data:eq(3)&&Text;;;.data--span:eq(1)&&Text;.data--span:eq(2)&&Text",
+    "content": ".desc--a&&Text",
+    "tabs": ".nav-tabs&&li",
+    "lists": ".ewave-content__playlist:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "广播迷FM",
+   "title": "广播迷FM",
+   "host": "http://www.guangbomi.com",
+   "searchUrl": "/index.php?m=search&c=index&a=init&siteid=1&typeid=54&q=**&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": "body .ax-item-block",
+    "title": ".ax-title&&Text",
+    "pic": ".ax-img&&style",
+    "remark": ".ax-color-des:eq(1)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "gbk",
+   "detailUrl": "",
+   "detail": {
+    "replay": "let url = jsp.pd(html,'#play&&iframe&&src');log('重定向到:'+url);html = request(url)"
+   }
+  },
+  {
+   "id": "异世界动漫",
+   "title": "异世界动漫",
+   "host": "https://www.lldm.net",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": "li.searchlist_item",
+    "title": ".lazyload&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic_text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS = [];\n            let tabs = pdfa(html, '#NumTab&&a');\n            tabs.forEach((it) => {\n                TABS.push(pdfh(it, 'a&&alt'))\n            });"
+   }
+  },
+  {
+   "id": "徕米TV",
+   "title": "徕米TV",
+   "host": "https://www.laimi.me",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "快看",
+   "title": "快看",
+   "host": "https://www.kuaikanys.net",
+   "searchUrl": "/vodsearch/-------------.html?wd=**&submit=",
+   "search": {
+    "mode": "html",
+    "list": ".show&&ul&&li",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": ".score&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.info&&ul&&p&&Text",
+    "img": "img&&src",
+    "desc": ";;;.info ul li:eq(0)&&Text;.info ul li:eq(1)&&Text;.info&&ul&&p:eq(3)&&Text",
+    "content": ".text&&Text",
+    "tabs": ".play&&span",
+    "lists": ".playlist&&ul:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "思古影视",
+   "title": "思古影视",
+   "host": "https://xxmsrj.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/index.php/vod/detail/id/fyid.html",
+   "detail": {
+    "title": "h1&&Text;li.hidden-sm--span:eq(0)&&Text",
+    "img": ".detail-img&&img&&data-original",
+    "desc": "li.hidden-sm:eq(2)&&Text;;;li.col-xs-12--span:eq(0)&&Text;li.hidden-xs--span:eq(1)&&Text",
+    "content": ".detail-intro-text&&Text",
+    "tabs": ".tab-box&&li",
+    "lists": ".ewave-tab-content:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "怡萱动漫",
+   "title": "怡萱动漫",
+   "host": "https://acgfans.org/pub.html",
+   "searchUrl": "/search.html?keyword=**&PageNo=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".dhnew li",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": "p:eq(3)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.dhxx p:eq(4)&&Text",
+    "img": ".anime-img&&img&&src",
+    "desc": ".info1-left li:eq(1)&&Text;.dhxx p:eq(3)&&Text;.dhxx p:eq(2)&&Text;.info1-left li:eq(0)&&Text;.info1-left li:eq(2)&&Text",
+    "content": ".info2--strong&&Text",
+    "tabs": ".ol-select li",
+    "lists": ".ol-content:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "悠久影院",
+   "title": "悠久影院",
+   "host": "https://m.7caa.com",
+   "searchUrl": "/search/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": "ul.stui-vodlist&&li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic-text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "我爱跟剧",
+   "title": "我爱跟剧",
+   "host": "http://fabu.timiys.vip",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/video/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "抓饭体育",
+   "title": "抓饭体育",
+   "host": "https://www.zhuafantiyu.co",
+   "searchUrl": "/sports-user/user/search/query-data?keyword=**&searchType=cname",
+   "search": {
+    "mode": "json",
+    "list": "data.channelList",
+    "title": "*",
+    "pic": "*",
+    "remark": "onlinescore",
+    "link": "id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "https://m.zhuafantiyu.co/fyid",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "时光影视",
+   "title": "时光影视",
+   "host": "https://www.shigys.com",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/index.php/vod/detail/id/fyid.html",
+   "detail": {
+    "title": "h1&&Text;.module-info-tag&&Text",
+    "img": ".ls-is-cached&&data-original",
+    "desc": ".module-info-item-content:eq(3)&&Text;;;.module-info-item-content:eq(1)&&Text;.module-info-item-content:eq(0)&&Text",
+    "content": ".module-info-introduction-content&&Text",
+    "tabs": "#y-playList&&.module-tab-item",
+    "lists": ".module-play-list-content:eq(#id)&&a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "曲奇动漫",
+   "title": "曲奇动漫",
+   "host": "https://www.quqim.net",
+   "searchUrl": "/s_all?ex=fypage&kw=**",
+   "search": {
+    "mode": "html",
+    "list": ".lpic&&li",
+    "title": "img&&alt",
+    "pic": "img&&src",
+    "remark": ".red&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.sinfo&&span--label:eq(2)&&Text",
+    "img": ".thumb&&img&&src",
+    "desc": ".score&&Text;.sinfo&&span--label:eq(0)&&Text;.sinfo&&span--label:eq(1)&&Text;.sinfo&&p:eq(0)&&Text;.sinfo&&p:eq(1)&&Text",
+    "content": ".info&&Text",
+    "tabs": "#menu0&&li",
+    "lists": ".movurl:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "有声小说吧",
+   "title": "有声小说吧",
+   "host": "http://m.ysxs8.vip",
+   "searchUrl": "/search.asp?page=fypage&searchword=**&searchtype=-1",
+   "search": {
+    "mode": "html",
+    "list": ".book-ol&&li",
+    "title": "h4&&Text",
+    "pic": "img&&data-original",
+    "remark": ".book-meta&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.book-cell .book-rand-a:eq(0)&&a&&Text",
+    "img": ".book img&&src",
+    "desc": ";;;.book-rand-a:eq(2)&&Text;.book-des p&&Text",
+    "content": ".book-des--p&&Text",
+    "tabs": ".playlist-top&&h2",
+    "lists": "#playlist ul li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "有声绘本网",
+   "title": "有声绘本网",
+   "host": "https://www.youshenghuiben.com",
+   "searchUrl": "/search.php?&q=**&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": "article.excerpt-tw",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": "time&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "欧乐影院-飞",
+   "title": "欧乐影院[飞]",
+   "host": "https://www.olevod.com",
+   "searchUrl": "/index.php/vod/search/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": ".vodlist li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic_text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".hd_tit&&Text;.data--span:eq(0)&&Text",
+    "img": ".lazyload&&data-original",
+    "desc": ".fn-left&&Text;;;.data--span:eq(2)&&Text;.data--span:eq(3)&&Text",
+    "content": ".context span&&Text",
+    "tabs": ".play_source_tab&&.active",
+    "tab_text": "body--i&&Text",
+    "lists": ".content_playlist:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "武享吧",
+   "title": "武享吧",
+   "host": "https://www.hula8.net",
+   "searchUrl": "/page/fypage/?s=**",
+   "search": {
+    "mode": "html",
+    "list": ".site-main&&article",
+    "title": "img&&alt",
+    "pic": "img&&data-original",
+    "remark": ".entry-meta&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "TABS=['道长在线']"
+   }
+  },
+  {
+   "id": "海兔影院",
+   "title": "海兔影院",
+   "host": "https://www.haitu.tv",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/vod/detail/id/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "清风DJ",
+   "title": "清风DJ",
+   "host": "https://www.vvvdj.com",
+   "searchUrl": "/search/so?key=**&cid=0&list=2&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".isgood_list",
+    "title": "a&&title",
+    "pic": "img&&src",
+    "remark": ".sc_1&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "热播之家",
+   "title": "热播之家",
+   "host": "https://rebozj.pro",
+   "searchUrl": "/search/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": ".stui-vodlist li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic-text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "热播库",
+   "title": "热播库",
+   "host": "https://www.reboku.cc",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/v/fyid.html",
+   "detail": {
+    "title": "h1--span&&Text;.main-ui-meta&&div--span:eq(4)&&Text",
+    "img": ".img&&img&&src",
+    "desc": ".otherbox&&em&&Text;;;.main-ui-meta&&div--span:eq(3)&&Text;.main-ui-meta&&div--span:eq(2)&&Text",
+    "content": ".sqjj_a--span&&Text",
+    "tabs": ".py-tabs&&li",
+    "lists": ".player:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "爱上你听书网",
+   "title": "爱上你听书网",
+   "host": "https://www.230ts.net",
+   "searchUrl": "/search.html?searchtype=name&searchword=**&page=fypage",
+   "search": {
+    "mode": "html",
+    "list": "ul.list-works&&li",
+    "title": ".list-book-dt--span&&Text",
+    "pic": ".lazy&&data-original",
+    "remark": ".book-author:eq(2)&&a&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".book-cover&&alt;.book-info&&dd--span:eq(1)&&Text",
+    "img": ".book-cover&&src",
+    "desc": ".book-info&&dd:eq(4)&&Text;;;.book-info&&dd--span:eq(3)&&Text;.book-info&&dd--span:eq(2)&&Text",
+    "content": ".book-des&&Text",
+    "tabs": ".playlist-top&&h2",
+    "lists": "#playlist:eq(#id)&&li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "爱弹幕",
+   "title": "爱弹幕",
+   "host": "https://anime.girigirilove.com",
+   "searchUrl": "/search/**----------fypage---/",
+   "search": {
+    "mode": "html",
+    "list": ".row-right&&.search-box",
+    "title": ".thumb-txt&&Text",
+    "pic": ".lazy&&data-src",
+    "remark": ".public-list-prb&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "爱看影院",
+   "title": "爱看影院",
+   "host": "https://ikyy.app",
+   "searchUrl": "/index.php/ajax/suggest?mid=1&wd=**&limit=50",
+   "search": {
+    "mode": "json",
+    "list": "list",
+    "title": "name",
+    "pic": "pic",
+    "remark": "",
+    "link": "id"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "/v_detail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "爱看机器人-2",
+   "title": "爱看机器人",
+   "host": "https://www.ikanbot.com",
+   "searchUrl": "/search?q=**",
+   "search": {
+    "mode": "html",
+    "list": ".col-md-8&&.media",
+    "title": "h5&&a&&Text",
+    "pic": "a&&img&&data-src",
+    "remark": ".label&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "try {\n    VOD={};\n\tlet html1 = request(input);\n\tpdfh = jsp.pdfh;\n\tVOD.vod_id = pdfh(html1, \"#current_id&&value\");\n\tVOD.vod_name = pdfh(html1, \"h2&&Text\");\n\t// VOD.vod_pic = pdfh(html1, \".item-root&&img&&src\");\n\tVOD.vod_pic = pdfh(html1, \".item-root&&img&&data-src\");\n\t// VOD.vod_actor = pdfh(html1, \".celebrity&&Text\");\n\tVOD.vod_actor = pdfh(html1, \".meta:eq(4)&&Text\");\n\t// VOD.vod_area = pdfh(html1, \".country&&Text\");\n\tVOD.vod_area = pdfh(html1, \".meta:eq(3)&&Text\");\n\t// VOD.vod_year = pdfh(html1, \".year&&Text\");\n\tVOD.vod_year = pdfh(html1, \".meta:eq(2)&&Text\");\n\tVOD.vod_remarks = \"\";\n\tVOD.vod_director = \"\";\n\tVOD.vod_content = \"\";\n\tlog(VOD);\n\tvar v_tks = '';\n\t// let script = pdfa(html1,'script').find(it=>it.includes('v_tks+=')).replace(/<script>|<\\/script>/g,'');\n    // print(script);\n    // eval(script);\n\t// print('v_tks:'+v_tks);\n\tinput = \"https://www.ikanbot.com/api/getResN?videoId=\" + input.split(\"/\").pop() + \"&mtype=2\"+\"&token=\"+v_tks;\n\t// let html = request(input,{headers: {'User-Agent':'PC_UA','Referer': input}});\n\t// let html = request(input,{headers: {'User-Agent':'MOBILE_UA','Referer': input}});\n\tlet html = request(input, {\n        headers: {\n            'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1',\n            'Referer': input,\n        }\n    });\n\tprint(html);\n\thtml = JSON.parse(html);\n\tlet episodes = html.data.list;\n\tlet playMap = {};\n\tif (typeof play_url === \"undefined\") {\n\t\tvar play_url = \"\"\n\t}\n\tepisodes.forEach(function(ep) {\n\t\tlet playurls = JSON.parse(ep[\"resData\"]);\n\t\tplayurls.forEach(function(playurl) {\n\t\t\tlet source = playurl[\"flag\"];\n\t\t\tif (!playMap.hasOwnProperty(source)) {\n\t\t\t\tplayMap[source] = []\n\t\t\t}\n\t\t\tplayMap[source].push(playurl[\"url\"].replaceAll('##','#'))\n\t\t})\n\t});\n\tlet playFrom = [];\n\tlet playList = [];\n\tObject.keys(playMap).forEach(function(key) {\n\t\tplayFrom.append(key);\n\t\tplayList.append(playMap[key])\n\t});\n\tlet vod_play_from = playFrom.join(\"$$$\");\n\tlet vod_play_url = playList.join(\"$$$\");\n\tVOD[\"vod_play_from\"] = vod_play_from;\n\tVOD[\"vod_play_url\"] = vod_play_url;\n\tlog(VOD);\n} catch (e) {\n\tlog(\"获取二级详情页发生错误:\" + e.message)\n}"
+   }
+  },
+  {
+   "id": "爱车MV",
+   "title": "爱车MV",
+   "host": "https://www.ichemv.com",
+   "searchUrl": "/search.php?key=**&pages=fypage",
+   "search": {
+    "mode": "html",
+    "list": ".sp_list&&li",
+    "title": "a&&title",
+    "pic": "img&&data-src",
+    "remark": ".singer&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  },
+  {
+   "id": "爱迪影视",
+   "title": "爱迪影视",
+   "host": "https://adys.tv",
+   "searchUrl": "/vsearch/**----------fypage---.html",
+   "search": {
+    "mode": "html",
+    "list": ".vodlist.clearfix li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-background-image",
+    "remark": ".xszxj&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;li.data--span:eq(0)&&Text",
+    "img": ".bgi.lazyload&&data-background-image",
+    "desc": "li.data:eq(4)&&Text;;;li.data--span:eq(3)&&Text;li.data--span:eq(2)&&Text",
+    "content": ".full_text&&span&&Text",
+    "tabs": ".play_source_tab--i&&a",
+    "lists": ".content_playlist.list_scroll:eq(#id) li",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "皮皮鸭",
+   "title": "皮皮鸭",
+   "host": "https://www.ppydy.com",
+   "searchUrl": "",
+   "search": {
+    "mode": "html",
+    "list": ".public-list-box",
+    "title": "a&&title",
+    "pic": ".lazy&&data-original",
+    "remark": ".hide&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/voddetail/fyid.html",
+   "detail": null
+  },
+  {
+   "id": "相声随身听",
+   "title": "相声随身听",
+   "host": "https://www.xsmp3.com",
+   "searchUrl": "/so/**_fypage.html",
+   "search": {
+    "mode": "html",
+    "list": "#post_list_box&&li",
+    "title": "h2&&Text",
+    "pic": "img&&src",
+    "remark": ".f_r&&span:eq(3)&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "var VideoListJson;VideoListJson=eval(html.split(\"audio: \")[1].split(\"})\")[0]);let list1=[];VideoListJson.forEach(function(it){list1.push(it.name.strip()+\"$https:\"+it.url)});LISTS=[list1];"
+   }
+  },
+  {
+   "id": "看了么",
+   "title": "看了么",
+   "host": "https://www.ksksl.com",
+   "searchUrl": "/ch/page/fypage/wd/**.html",
+   "search": {
+    "mode": "html",
+    "list": "ul.dx-list li",
+    "title": "a&&title",
+    "pic": "a&&data-original",
+    "remark": ".vod_remarks&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1--span&&Text;",
+    "img": ".picHover&&img&&src",
+    "desc": ";;;.video-info-item:eq(0)&&Text;.item-tags&&Text",
+    "content": ".vod_content&&Text",
+    "tabs": ".play-title h2",
+    "lists": ".play_li.fn-clear:eq(#id) a",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "看韩剧",
+   "title": "看韩剧",
+   "host": "https://cc.kan.cc",
+   "searchUrl": "/search.html?page=fypage&searchword=**&submit=submit",
+   "search": {
+    "mode": "html",
+    "list": ".myui-vodlist__media.clearfix li",
+    "title": "a&&title",
+    "pic": ".lazyload&&data-original",
+    "remark": ".pic-text&&Text",
+    "link": "a&&href"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": "h1&&Text;.data--span:eq(5)&&Text",
+    "desc": ".data:eq(4)&&Text;;;.data--span:eq(3)&&Text;.data--span:eq(2)&&Text",
+    "lists": ".myui-content__list:eq(#id) li:not(:matches(APP秒播))",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "短视频",
+   "title": "短视频",
+   "host": "http://www.sharenice.net",
+   "searchUrl": "",
+   "search": {
+    "mode": "html",
+    "list": ".item-box&&ul&&li",
+    "title": "a&&title",
+    "pic": "img&&data-original",
+    "remark": "",
+    "link": "a&&href"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "sniff": true
+   }
+  }
+ ]
+}

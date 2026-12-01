@@ -1,7 +1,21 @@
 name: vod-cloud
 
-# 云端聚合层：每日巡检源池 → 自动提交 → 自动部署
+# 云端聚合层：巡检源池 → 测试门禁 → 部署 → 线上验证
 # 关键：Actions 跑在境外 IP，能访问本机直连被限的采集源
+#
+# ── 三层架构 ──
+#   CMS 层  ：苹果CMS 采集站（sources.json）→ 分类/首页/搜索/详情齐全
+#   drpy 层 ：drpy2 规则转译的声明式/重放适配器 → 长尾站点，搜索精度高
+#   合并    ：两轮降级链 + 多样性分配 + 三级内容过滤 + 熔断冷却 + 快照兜底
+#
+# ── 作业依赖（强制门禁）──
+#   test       ：单元 + 集成测试全绿才允许往下走 —— 对应「先本地验证再部署」纪律
+#   check      ：CMS 源池巡检（含源级成人判定，成人源不进池）
+#   drpy-probe ：drpy 适配器探测（境外 IP 才准，本地严重低估）
+#   deploy     ：部署到 Cloudflare（缺密钥时优雅跳过）
+#   verify     ：线上探测 + 成人内容零泄漏断言
+#
+# 注意：drpy 脚本（约 2.4MB）不上云，只有转译产物（约 86KB）进仓库。
 
 "on":
   schedule:
@@ -18,9 +32,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: 源池巡检
+  # ───────────────────────── 测试门禁 ─────────────────────────
+  test:
+    name: 测试门禁
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 安装依赖
+        working-directory: vod-worker
+        run: npm install --no-audit --no-fund
+
+      - name: 单元测试（选择器语义 / 双引擎一致性 / 内容过滤 / 缓存层）
+        working-directory: vod-worker
+        run: npm run test:unit
+
+      - name: 集成测试（端到端：分类/首页/搜索/详情）
+        working-directory: vod-worker
+        run: npm run test:integration
+
+  # ───────────────────────── CMS 源池巡检 ─────────────────────────
+  check:
+    name: CMS 源池巡检
+    runs-on: ubuntu-latest
+    needs: [test]
     outputs:
       sources_json: ${{ steps.probe.outputs.sources_json }}
     steps:
@@ -30,12 +69,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 探测全网候选源池（境外 IP）
+      - name: 巡检候选源池（含源级成人判定）
         id: probe
         working-directory: vod-worker
         run: |
-          python probe_pool.py --pool _raw/pool.json --out pool_probed.json --probe 战狼2 --timeout 15 --max-ms 8000 --workers 12
-          python build_sources.py --probed pool_probed.json --out sources.json || echo "build_sources 失败，保留旧源池"
+          # 判定规则：alive + 非成人源 + 搜索有命中 + 响应够快
+          # 成人判定：分类表成人/擦边占比 > 25% → 整源拉黑，不进启用池
+          python check_sources.py --probe 战狼2,庆余年,流浪地球 --timeout 15 --max-ms 6000 --workers 8
           echo "sources_json=$(python -c 'import json;print(json.dumps(json.load(open("sources.json"))))')" >> $GITHUB_OUTPUT
 
       - name: 提交巡检结果
@@ -43,12 +83,47 @@ jobs:
         continue-on-error: true
         with:
           commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          file_pattern: "vod-worker/sources.json vod-worker/pool_probed.json"
+          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md"
 
+  # ───────────────────────── drpy 适配器探测 ─────────────────────────
+  drpy-probe:
+    name: drpy 适配器探测（境外）
+    runs-on: ubuntu-latest
+    needs: [test]
+    outputs:
+      drpy_enabled: ${{ steps.probe.outputs.drpy_enabled }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 探测 drpy 适配器（多关键词）
+        id: probe
+        working-directory: vod-worker
+        run: |
+          # 关键：Actions 跑在境外 IP，本地探测会严重低估可达源数
+          # 多关键词任一命中即算有搜索能力；产出带 hits 权重的启用清单
+          # （Worker 端按权重择优，受 50 子请求硬限制约束）
+          node probe-drpy-cloud.mjs --kw 战狼2,庆余年,流浪地球,三体 --conc 8 --timeout 12000 --min 1 || \
+            echo "drpy 探测失败，保留旧清单"
+          echo "drpy_enabled=$(node -e 'const fs=require("fs");console.log(fs.readFileSync("drpy_enabled.json","utf8").replace(/\n/g,""))' 2>/dev/null || echo '[]')" >> $GITHUB_OUTPUT
+
+      - name: 提交探测结果
+        uses: stefanzweifel/git-auto-commit-action@v5
+        continue-on-error: true
+        with:
+          commit_message: "chore(vod): drpy 探测更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          file_pattern: "vod-worker/drpy_enabled.json vod-worker/drpy_pool.json"
+
+  # ───────────────────────── 部署 ─────────────────────────
   deploy:
     name: 部署到 Cloudflare
-    needs: check
+    needs: [test, check, drpy-probe]
     runs-on: ubuntu-latest
+    outputs:
+      deployed: ${{ steps.haskey.outputs.ok }}
     # 注意：job 级 if 不能引用 secrets（GitHub 上下文限制），
     # 改为在 step 级用 env 判断，缺失密钥时优雅跳过
     steps:
@@ -71,15 +146,26 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # 源清单与 drpy 启用清单通过环境变量传入。
+          # 为什么不能直接内插到命令行：JSON 自带双引号，内插进
+          # --var "X:${{ ... }}" 会被 shell 拆成多个参数，源清单直接损坏。
+          # 走 env 后由 shell 做变量展开，不会二次解析内容，参数完整。
+          SOURCES_JSON: ${{ needs.check.outputs.sources_json }}
+          DRPY_ENABLED: ${{ needs.drpy-probe.outputs.drpy_enabled }}
         run: |
+          # bundle 已在构建期注入 drpy-layer.mjs（Base64），无需运行时注入
           npx --yes wrangler@3 deploy \
             --name vod-cloud \
-            --var "SOURCES_JSON:${{ needs.check.outputs.sources_json }}"
+            --var "SOURCES_JSON:$SOURCES_JSON" \
+            --var "DRPY_ENABLED:$DRPY_ENABLED"
 
+  # ───────────────────────── 部署后验证 ─────────────────────────
   verify:
     name: 部署后验证
-    needs: deploy
+    needs: [deploy]
     runs-on: ubuntu-latest
+    # 未实际部署（缺密钥）时跳过，避免把「没部署」误报成「部署失败」
+    if: needs.deploy.result == 'success' && needs.deploy.outputs.deployed == 'true'
     steps:
       - name: 探测线上接口
         env:
@@ -88,28 +174,56 @@ jobs:
           URL="https://vod-cloud.${CF_SUB:-workers}.dev"
           for i in 1 2 3; do
             echo "--- 第 $i 次探测 ---"
-            curl -s -m 25 "$URL/health" | head -c 1200
+            echo "[health]"
+            curl -s -m 25 "$URL/health" | head -c 1500
             echo
-            curl -s -m 25 "$URL/api.php/provide/vod/?wd=%E6%9D%80%E7%A0%B4%E7%8B%BC" | head -c 600
+            echo "[search 杀破狼]"
+            curl -s -m 25 "$URL/api.php/provide/vod/?wd=%E6%9D%80%E7%A0%B4%E7%8B%BC" | head -c 1200
+            echo
+            echo "[search 三体]"
+            curl -s -m 25 "$URL/api.php/provide/vod/?wd=%E4%B8%89%E4%BD%93" | head -c 800
             echo
             sleep 5
           done
 
-  probe-overseas:
-    name: 境外源池探测
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: 探测（境外 IP）
-        working-directory: vod-worker
+      - name: 校验搜索结果质量
+        env:
+          CF_SUB: ${{ secrets.CLOUDFLARE_SUBDOMAIN }}
         run: |
-          python probe_pool.py --pool _raw/pool.json --out pool_probed_overseas.json --probe 战狼2 --timeout 15 --max-ms 8000 --workers 12
-      - name: 上传报告
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: pool-probed-overseas
-          path: vod-worker/pool_probed_overseas.json
+          URL="https://vod-cloud.${CF_SUB:-workers}.dev"
+          curl -s -m 25 "$URL/api.php/provide/vod/?wd=%E6%9D%80%E7%A0%B4%E7%8B%BC" > /tmp/s.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/s.json'))
+          lst = d.get('list') or []
+          meta = d.get('_meta') or {}
+          print(f"结果 {len(lst)} 条")
+          print(f"meta {json.dumps(meta, ensure_ascii=False)}")
+          assert d.get('code') == 1, "code != 1"
+          assert len(lst) > 0, "无结果"
+          # 成人内容零泄漏底线
+          bad = ['色情','无码','有码','三级','av','AV','少妇','熟女','萝莉','御姐','偷拍','制服','乱伦']
+          hits = [x.get('vod_name','') for x in lst
+                  if any(b in str(x.get('vod_name','')) for b in bad)]
+          assert not hits, f"成人内容泄漏: {hits[:3]}"
+          # 精确匹配底线：前 5 条里至少 1 条标题包含关键词
+          assert any('杀破狼' in str(x.get('vod_name','')) for x in lst[:5]), \
+              f"前 5 条无精确匹配: {[x.get('vod_name') for x in lst[:5]]}"
+          print("✓ 质量底线通过（无成人内容 + 精确匹配命中）")
+          for x in lst[:5]:
+              print("  -", x.get('vod_name'), "|", x.get('_source'))
+          PY
+
+      - name: 校验缓存层生效（CF Cache API 键合法性回归）
+        env:
+          CF_SUB: ${{ secrets.CLOUDFLARE_SUBDOMAIN }}
+        run: |
+          # 同一个关键词连打两次：第二次应命中缓存（明显更快）
+          URL="https://vod-cloud.${CF_SUB:-workers}.dev"
+          for i in 1 2; do
+            T0=$(date +%s%3N)
+            curl -s -m 25 -o /dev/null "$URL/api.php/provide/vod/?wd=%E6%9D%80%E7%A0%B4%E7%8B%BC"
+            T1=$(date +%s%3N)
+            echo "第 $i 次耗时 $((T1-T0)) ms"
+          done
+          echo "提示：第二次显著更快说明缓存生效；若两次都慢请检查 Cache API 键是否为合法 URL"
