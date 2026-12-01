@@ -1,73 +1,73 @@
 # 源池巡检报告
 
-- 巡检时间：2026-12-01 07:54:45
+- 巡检时间：2026-12-01 08:04:13
 - 探针词：杀破狼/庆余年/流浪地球
-- 候选源：401　启用：53　本机网络故障待复核：36
+- 候选源：401　启用：55　本机网络故障待复核：33
 
 ## 启用源
 
-- **非凡影视**　672ms　分类 31　条目 99368　搜索命中 8
-- **非凡www**　1056ms　分类 31　条目 99368　搜索命中 8
-- **非凡采集**　678ms　分类 31　条目 99368　搜索命中 8
-- **百度资源**　215ms　分类 54　条目 49885　搜索命中 7
-- **极速资源**　111ms　分类 48　条目 118104　搜索命中 8
-- **360资源**　1092ms　分类 51　条目 76208　搜索命中 3
-- **魔都资源**　575ms　分类 42　条目 92710　搜索命中 8
-- **光速资源**　82ms　分类 44　条目 119773　搜索命中 8
-- **金鹰资源**　76ms　分类 44　条目 119743　搜索命中 8
-- **最大资源**　94ms　分类 59　条目 126562　搜索命中 20
-- **无尽资源**　85ms　分类 63　条目 126387　搜索命中 9
-- **无尽备用**　76ms　分类 63　条目 126387　搜索命中 9
-- **无尽主域**　80ms　分类 63　条目 126387　搜索命中 9
-- **红牛资源**　115ms　分类 44　条目 119180　搜索命中 8
-- **豪华资源**　82ms　分类 48　条目 118863　搜索命中 8
-- **爱奇艺**　1363ms　分类 43　条目 71738　搜索命中 9
-- **爱奇艺www**　1193ms　分类 43　条目 71738　搜索命中 9
-- **猫眼资源**　652ms　分类 53　条目 34743　搜索命中 6
-- **金鹰点播**　180ms　分类 44　条目 119758　搜索命中 8
-- **电影天堂**　277ms　分类 32　条目 85379　搜索命中 7
-- **暴风资源**　2526ms　分类 49　条目 174353　搜索命中 20
-- **暴風资源**　277ms　分类 49　条目 174353　搜索命中 20
-- **量子采集**　1022ms　分类 40　条目 166369　搜索命中 20
-- **新浪资源**　63ms　分类 48　条目 119804　搜索命中 8
-- **速博资源**　80ms　分类 44　条目 119696　搜索命中 8
-- **如意资源**　745ms　分类 39　条目 91174　搜索命中 6
-- **如意采集**　1299ms　分类 39　条目 91174　搜索命中 6
-- **魔都采集**　245ms　分类 42　条目 92710　搜索命中 8
-- **则奇资源**　1701ms　分类 48　条目 45909　搜索命中 4
-- **量子m3u8**　797ms　分类 40　条目 166360　搜索命中 20
-- **极速m3u8**　27ms　分类 48　条目 118104　搜索命中 8
-- **U酷m3u8**　191ms　分类 29　条目 61099　搜索命中 5
-- **魔都m3u8**　319ms　分类 42　条目 92704　搜索命中 8
-- **光速m3u8**　30ms　分类 44　条目 119773　搜索命中 8
-- **红牛m3u8**　162ms　分类 44　条目 119180　搜索命中 8
-- **360m3u8**　920ms　分类 51　条目 76208　搜索命中 3
-- **非凡采集2**　952ms　分类 31　条目 99368　搜索命中 8
-- **速博m3u8**　492ms　分类 44　条目 119696　搜索命中 8
-- **如意m3u8**　978ms　分类 39　条目 91174　搜索命中 6
-- **非凡5.tv**　158ms　分类 31　条目 99368　搜索命中 8
-- **api.ukuapi88.com**　75ms　分类 29　条目 61483　搜索命中 5
-- **lzizy1.com**　1465ms　分类 40　条目 166369　搜索命中 20
-- **www.hongniuzy3.com**　225ms　分类 44　条目 119180　搜索命中 8
-- **zuidazy.me**　200ms　分类 59　条目 126562　搜索命中 20
-- **by.bfzyapi.com**　379ms　分类 49　条目 174353　搜索命中 20
-- **cj.lzcaiji.com**　815ms　分类 40　条目 166369　搜索命中 20
-- **ikunzyapi.com**　148ms　分类 53　条目 67885　搜索命中 6
-- **lovedan.net**　740ms　分类 70　条目 191386　搜索命中 12
-- **app.bfzyapi.com**　282ms　分类 49　条目 174353　搜索命中 20
-- **caiji.dyttzyapi.com**　862ms　分类 32　条目 85379　搜索命中 7
-- **ffzy1.tv**　97ms　分类 31　条目 99368　搜索命中 8
-- **m3u8.apiyhzy.com**　414ms　分类 33　条目 106140　搜索命中 -1
-- **www.moduzy.com**　783ms　分类 42　条目 92710　搜索命中 8
+- **非凡影视**　227ms　分类 31　条目 99368　搜索命中 8
+- **非凡www**　1153ms　分类 31　条目 99368　搜索命中 8
+- **非凡采集**　1247ms　分类 31　条目 99368　搜索命中 8
+- **百度资源**　266ms　分类 54　条目 49885　搜索命中 7
+- **极速资源**　116ms　分类 48　条目 118104　搜索命中 8
+- **360资源**　903ms　分类 51　条目 76208　搜索命中 3
+- **魔都资源**　473ms　分类 42　条目 92710　搜索命中 8
+- **光速资源**　158ms　分类 44　条目 119773　搜索命中 8
+- **金鹰资源**　79ms　分类 44　条目 119743　搜索命中 8
+- **最大资源**　87ms　分类 59　条目 126562　搜索命中 20
+- **无尽资源**　239ms　分类 63　条目 126387　搜索命中 9
+- **无尽备用**　218ms　分类 63　条目 126387　搜索命中 9
+- **无尽主域**　287ms　分类 63　条目 126387　搜索命中 9
+- **红牛资源**　166ms　分类 44　条目 119180　搜索命中 8
+- **豪华资源**　314ms　分类 48　条目 118863　搜索命中 8
+- **爱奇艺**　2009ms　分类 43　条目 71738　搜索命中 9
+- **爱奇艺www**　2201ms　分类 43　条目 71738　搜索命中 9
+- **猫眼资源**　1587ms　分类 53　条目 34743　搜索命中 6
+- **猫眼主域**　914ms　分类 53　条目 34743　搜索命中 6
+- **金鹰点播**　321ms　分类 44　条目 119758　搜索命中 8
+- **电影天堂**　354ms　分类 32　条目 85379　搜索命中 7
+- **暴风资源**　1068ms　分类 49　条目 174355　搜索命中 20
+- **暴風资源**　667ms　分类 49　条目 174355　搜索命中 20
+- **量子资源**　5525ms　分类 40　条目 166369　搜索命中 20
+- **量子采集**　1352ms　分类 40　条目 166369　搜索命中 20
+- **新浪资源**　215ms　分类 48　条目 119804　搜索命中 8
+- **速博资源**　950ms　分类 44　条目 119696　搜索命中 8
+- **如意资源**　888ms　分类 39　条目 91174　搜索命中 6
+- **如意采集**　1627ms　分类 39　条目 91174　搜索命中 6
+- **魔都采集**　758ms　分类 42　条目 92710　搜索命中 8
+- **则奇资源**　2008ms　分类 48　条目 45909　搜索命中 4
+- **量子m3u8**　938ms　分类 40　条目 166360　搜索命中 20
+- **极速m3u8**　66ms　分类 48　条目 118104　搜索命中 8
+- **U酷m3u8**　449ms　分类 29　条目 61099　搜索命中 5
+- **魔都m3u8**　489ms　分类 42　条目 92704　搜索命中 8
+- **光速m3u8**　110ms　分类 44　条目 119773　搜索命中 8
+- **红牛m3u8**　129ms　分类 44　条目 119180　搜索命中 8
+- **360m3u8**　1102ms　分类 51　条目 76208　搜索命中 3
+- **非凡采集2**　946ms　分类 31　条目 99368　搜索命中 8
+- **速博m3u8**　806ms　分类 44　条目 119696　搜索命中 8
+- **如意m3u8**　1056ms　分类 39　条目 91174　搜索命中 6
+- **非凡5.tv**　245ms　分类 31　条目 99368　搜索命中 8
+- **api.ukuapi88.com**　354ms　分类 29　条目 61483　搜索命中 5
+- **lzizy1.com**　1017ms　分类 40　条目 166369　搜索命中 20
+- **www.hongniuzy3.com**　259ms　分类 44　条目 119180　搜索命中 8
+- **zuidazy.me**　237ms　分类 59　条目 126562　搜索命中 20
+- **by.bfzyapi.com**　406ms　分类 49　条目 174355　搜索命中 20
+- **cj.lzcaiji.com**　970ms　分类 40　条目 166369　搜索命中 20
+- **ikunzyapi.com**　188ms　分类 53　条目 67886　搜索命中 6
+- **lovedan.net**　1345ms　分类 70　条目 191396　搜索命中 12
+- **app.bfzyapi.com**　718ms　分类 49　条目 174355　搜索命中 20
+- **caiji.dyttzyapi.com**　265ms　分类 32　条目 85379　搜索命中 7
+- **ffzy1.tv**　155ms　分类 31　条目 99368　搜索命中 8
+- **m3u8.apiyhzy.com**　321ms　分类 33　条目 106140　搜索命中 -1
+- **www.moduzy.com**　1273ms　分类 42　条目 92710　搜索命中 8
 
 ## 未启用源
 
 - 茅台资源　搜索无命中
 - CK资源　搜索无命中
-- 猫眼主域　响应 8417ms 超过 6000ms
 - 天天资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - 天涯备用　搜索无命中；/ 搜索:返回非 JSON
-- 量子资源　本机网络故障，非源失效（需境外节点复核）
 - 闪电资源　搜索无命中；/ 搜索:返回非 JSON
 - KK资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - 奇虎资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
@@ -80,9 +80,9 @@
 - 金蝉资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - 思瓦资源　本机网络故障，非源失效（需境外节点复核）
 - Ueasy资源　接口不可用；搜索无命中；返回非 JSON
-- 乐播资源　成人源（分类表 76% 为成人分类）；搜索无命中；响应 10485ms 超过 6000ms
+- 乐播资源　接口不可用；搜索无命中；HTTP 525
 - 酷豆资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
-- 菲菲资源　接口不可用；搜索无命中；HTTP 401
+- 菲菲资源　接口不可用；搜索无命中；返回非 JSON
 - 2K资源　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - 番茄资源　接口不可用；搜索无命中；URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert
 - 黑木耳　接口不可用；搜索无命中；返回非 JSON
@@ -97,7 +97,7 @@
 - 快车资源　接口不可用；搜索无命中；返回非 JSON
 - 天空m3u8　接口不可用；搜索无命中；返回非 JSON
 - 家园资源　接口不可用；搜索无命中；返回非 JSON
-- 奶香 naixxzy　成人源（分类表 51% 为成人分类）；搜索无命中；响应 12460ms 超过 6000ms
+- 奶香 naixxzy　成人源（分类表 51% 为成人分类）；搜索无命中；响应 12529ms 超过 6000ms
 - 8天 8day　接口不可用；搜索无命中；返回非 JSON
 - 橘猫 to-long　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - 小草 caoliuzyw　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
@@ -139,7 +139,7 @@
 - 997.yuanmajs.cn　本机网络故障，非源失效（需境外节点复核）
 - api.saosezy.icu　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - api.seyavod.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
-- api.souavzy.vip　成人源（分类表 53% 为成人分类）；搜索无命中
+- api.souavzy.vip　成人源（分类表 53% 为成人分类）；搜索无命中；响应 11495ms 超过 6000ms
 - api.sszyapi.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - api.taoseapi.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - api.tomcaiji.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
@@ -195,7 +195,7 @@
 - haopianapi.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - hdmys1.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - haowywz.com　接口不可用；搜索无命中；返回非 JSON
-- hsckzy888.com　接口不可用；搜索无命中；HTTP 523
+- hsckzy888.com　成人源（分类表 43% 为成人分类）；搜索无命中
 - i.ledu8.cn　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - api.wwzy.tv　接口不可用；搜索无命中；返回非 JSON
 - iqyi.xiaohuangrentv.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
@@ -328,7 +328,7 @@
 - yinlong.tv　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - yinliub.cn　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - ys.kudian6.com　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
-- yutuzy3.com　本机网络故障，非源失效（需境外节点复核）
+- yutuzy3.com　成人源（分类表 72% 为成人分类）；搜索无命中；响应 6235ms 超过 6000ms
 - zhuiju8.vip　接口不可用；搜索无命中；URLError: <urlopen error [Errno -5] No address associated with hostnam
 - zl.devclh.top　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
 - zpsps.com　接口不可用；搜索无命中；返回非 JSON
@@ -344,7 +344,7 @@
 - www.prinevillesda.org　本机网络故障，非源失效（需境外节点复核）
 - www.siguyy.com　本机网络故障，非源失效（需境外节点复核）
 - www.siguyy.net　接口不可用；搜索无命中；URLError: <urlopen error [Errno -2] Name or service not known>
-- xingba111.com　成人源（分类表 64% 为成人分类）；搜索无命中；响应 6385ms 超过 6000ms
+- xingba111.com　成人源（分类表 64% 为成人分类）；搜索无命中
 - wwzy.tv　接口不可用；搜索无命中；返回非 JSON
 - xsd.sdzyapi.com　搜索无命中；/ 搜索:返回非 JSON
 - 204240.top:8899　本机网络故障，非源失效（需境外节点复核）
@@ -390,7 +390,7 @@
 - www.77hanju.com　接口不可用；搜索无命中；返回非 JSON
 - www.bominzy.com　接口不可用；搜索无命中；HTTP 404
 - www.d8bi.cn　接口不可用；搜索无命中；HTTP 403
-- www.cjt521.com　本机网络故障，非源失效（需境外节点复核）
+- www.cjt521.com　接口不可用；搜索无命中；返回非 JSON
 - www.ah121.com　本机网络故障，非源失效（需境外节点复核）
 - www.bajiezy.xyz　接口不可用；搜索无命中；返回非 JSON
 - www.gnpt.net　接口不可用；搜索无命中；返回非 JSON
@@ -399,14 +399,14 @@
 - www.qilinzyz.com　接口不可用；搜索无命中；返回非 JSON
 - www.shuangcenmaoyi.com　接口不可用；搜索无命中；HTTP 403
 - www.olevod.tv　接口不可用；搜索无命中；HTTP 404
-- www.vp1127.com　接口不可用；搜索无命中；返回非 JSON
+- www.vp1127.com　接口不可用；搜索无命中；HTTP 401
 - www.ttky8.com　接口不可用；搜索无命中；HTTP 401
 - www.zhuiju8.vip　接口不可用；搜索无命中；HTTP 404
 - www.tvyb02.com　接口不可用；搜索无命中；返回非 JSON
 - www.zwcoco.com　接口不可用；搜索无命中；HTTP 403
 - ys.58g8.com　本机网络故障，非源失效（需境外节点复核）
 - xydm.baicai.buzz　接口不可用；搜索无命中；返回非 JSON
-- zy.hikan.xyz　接口不可用；搜索无命中；返回非 JSON
+- zy.hikan.xyz　接口不可用；搜索无命中；HTTP 401
 - zy.xiaomaomi.cc　接口不可用；搜索无命中；HTTP 404
 - zzdj.cc　接口不可用；搜索无命中；返回非 JSON
 - www.seacms.org　本机网络故障，非源失效（需境外节点复核）
@@ -415,7 +415,6 @@
 
 本机代理链路故障导致不可测，不代表源失效。GitHub Actions 境外节点可正常访问。
 
-- 量子资源　https://lzzyapi.com/api.php/provide/vod/　本机网络故障（非源失效）: TimeoutError: The read operation timed out
 - 394影视　https://www.394tv.com/api.php/provide/vod/　本机网络故障（非源失效）: URLError: <urlopen error [Errno 104] Connection reset by peer>
 - 思瓦资源　https://www.siwazyw.tv/api.php/provide/vod/　本机网络故障（非源失效）: URLError: <urlopen error [Errno 111] Connection refused>
 - 华为资源　https://hw8.live/api.php/provide/vod/　本机网络故障（非源失效）: URLError: <urlopen error timed out>
@@ -442,12 +441,10 @@
 - www.dmzyu.com　https://www.dmzyu.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
 - www.haituu.tv　https://www.haituu.tv/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
 - www.xxibaozyw.com　https://www.xxibaozyw.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error [Errno 104] Connection reset by peer>
-- yutuzy3.com　https://yutuzy3.com/api.php/provide/vod　本机网络故障（非源失效）: TimeoutError: The read operation timed out
 - www.prinevillesda.org　https://www.prinevillesda.org/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error _ssl.c:994: The handshake operation timed out
 - www.siguyy.com　https://www.siguyy.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
 - 204240.top:8899　http://204240.top:8899/api.php/provide/vod　本机网络故障（非源失效）: ConnectionResetError: [Errno 104] Connection reset by peer
 - v.ini0.com　https://v.ini0.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
-- www.cjt521.com　https://www.cjt521.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
 - www.ah121.com　https://www.ah121.com/api.php/provide/vod　本机网络故障（非源失效）: RemoteDisconnected: Remote end closed connection without response
 - ys.58g8.com　http://ys.58g8.com/api.php/provide/vod　本机网络故障（非源失效）: URLError: <urlopen error timed out>
 - www.seacms.org　http://www.seacms.org/api.php/provide/vod　本机网络故障（非源失效）: TimeoutError: The read operation timed out

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 07:29:38",
+  "generated_at": "2026-12-01 08:04:30",
   "sources_total": 55,
   "measured": 54,
   "unmeasured": 1,
@@ -84,7 +84,7 @@
         "https://apibfzy.com/api.php/provide/vod/"
       ],
       "classes": 49,
-      "total": 174353
+      "total": 174355
     },
     {
       "names": [
@@ -168,7 +168,7 @@
         "https://api.ukuapi88.com/api.php/provide/vod"
       ],
       "classes": 29,
-      "total": 61091
+      "total": 61099
     },
     {
       "names": [
@@ -226,7 +226,7 @@
         "https://ikunzyapi.com/api.php/provide/vod"
       ],
       "classes": 53,
-      "total": 67885
+      "total": 67886
     },
     {
       "names": [
@@ -236,7 +236,7 @@
         "https://lovedan.net/api.php/provide/vod"
       ],
       "classes": 70,
-      "total": 191386
+      "total": 191396
     },
     {
       "names": [
