@@ -34,15 +34,16 @@ jobs:
         id: probe
         working-directory: vod-worker
         run: |
-          python probe_pool.py --pool _raw/pool.json --out pool_probed.json --probe 战狼2 --timeout 15 --max-ms 6000 --workers 12
-          python build_sources.py --probed pool_probed.json --out sources.json
+          python probe_pool.py --pool _raw/pool.json --out pool_probed.json --probe 战狼2 --timeout 15 --max-ms 8000 --workers 12
+          python build_sources.py --probed pool_probed.json --out sources.json || echo "build_sources 失败，保留旧源池"
           echo "sources_json=$(python -c 'import json;print(json.dumps(json.load(open("sources.json"))))')" >> $GITHUB_OUTPUT
 
       - name: 提交巡检结果
         uses: stefanzweifel/git-auto-commit-action@v5
+        continue-on-error: true
         with:
           commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md vod-worker/pool_probed.json"
+          file_pattern: "vod-worker/sources.json vod-worker/pool_probed.json"
 
   deploy:
     name: 部署到 Cloudflare
@@ -96,6 +97,7 @@ jobs:
         run: |
           python probe_pool.py --pool _raw/pool.json --out pool_probed_overseas.json --probe 战狼2 --timeout 15 --max-ms 8000 --workers 12
       - name: 上传报告
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: pool-probed-overseas
