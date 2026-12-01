@@ -153,9 +153,11 @@ console.log(`✓ 远端 main → ${commit.sha}`);
 // ── 7. 把远端对象写回本地，保证本地/远端 SHA 一致 ──
 // commit 对象字节：tree/parent/author/committer + 空行 + message
 // 时区偏移沿用本机实际偏移（%ai 已带 +0800），message 不额外补换行。
-const tsMatch = authorDateGit.match(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) ([+-]\d{4})$/);
-const epoch = Math.floor(Date.parse(tsMatch[1].replace(' ', 'T') + 'Z') / 1000);
-const offset = tsMatch[2];
+// 注意 epoch 必须带偏移一起解析：本地墙钟时间 11:29+0800 对应
+// UTC 03:29，若把墙钟当 UTC 解析会整体偏移 8 小时，SHA 必然对不上。
+const tsMatch = authorDateGit.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) ([+-]\d{4})$/);
+const epoch = Math.floor(Date.parse(`${tsMatch[1]}T${tsMatch[2]}${tsMatch[3].slice(0, 3)}:${tsMatch[3].slice(3)}`) / 1000);
+const offset = tsMatch[3];
 const body = `tree ${tree.sha}\nparent ${remoteSha}\n`
   + `author ${authorName} <${authorEmail}> ${epoch} ${offset}\n`
   + `committer ${authorName} <${authorEmail}> ${epoch} ${offset}\n\n`
