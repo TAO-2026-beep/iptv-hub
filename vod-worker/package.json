@@ -10,7 +10,9 @@
     "test:integration": "node test.mjs",
     "build:adapters": "node build-adapters.mjs",
     "probe:drpy": "node probe-drpy-cloud.mjs",
-    "build:dist": "node build-dist.mjs"
+    "build:dist": "node build-dist.mjs",
+    "crawl:github": "node crawl-github-sources.mjs",
+    "cluster:content": "python cluster_content.py"
   },
   "dependencies": {
     "cheerio": "1.2.0",

@@ -183,6 +183,31 @@ console.log('\n=== drpy2 引擎全局量补齐（2026-12-01） ===');
   ok('沙箱对象字面量已闭合', /const sandbox = \{[\s\S]*?\n  \};/.test(RS));
 }
 
+console.log('\n=== drpy2 全局量第二轮补齐（MY_PAGE/post/getTime/KEY） ===');
+{
+  const RS = readFileSync(new URL('./src/drpy-search-replay.mjs', import.meta.url), 'utf8');
+  for (const n of ['MY_PAGE', 'MY_CATE', 'MY_URL', 'post', 'getTime']) {
+    ok(`沙箱提供 ${n}`, new RegExp('sandbox\\.' + n + '\\s*=').test(RS));
+  }
+  // KEY 必须传真实搜索词（之前传空串 → 片段请求错 URL → 源被判失败）
+  ok('KEY 取 ctx.KEY 或回退 wd（不再传空串）',
+    /sandbox\.KEY = ctx\.KEY \|\| wd \|\| ''/.test(RS));
+  ok('KEY 不再是纯空串赋值', !/sandbox\.KEY = ctx\.KEY \|\| '';/.test(RS));
+
+  // 行为验证：片段读 KEY 应拿到探针词
+  const jspMod = await import('./src/drpy-layer.mjs');
+  const r = runSearchReplay(
+    `d.push({vod_name: KEY + '|' + MY_PAGE, vod_id: '1'});`,
+    { input: '', pool: {}, HOST: 'https://x.com', wd: '杀破狼', jsp: jspMod.jsp, record: false },
+  );
+  ok('片段读 KEY 拿到真实关键词',
+    r.ok && r.list.length === 1 && String(r.list[0].vod_name).includes('杀破狼'),
+    JSON.stringify(r.list));
+  ok('片段读 MY_PAGE 拿到 1',
+    r.ok && r.list.length === 1 && String(r.list[0].vod_name).endsWith('|1'),
+    JSON.stringify(r.list));
+}
+
 console.log(`\n=== 结果：PASS ${pass} / FAIL ${fail} ===`);
 if (failures.length) {
   console.log('失败项：');

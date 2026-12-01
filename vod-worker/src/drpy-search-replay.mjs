@@ -283,30 +283,59 @@ export function runSearchReplay(code, ctx) {
     //   getHeaders        —— 取请求头
     //   MOBILE_UA         —— drpy2 的 UA 占位符（headers:{"User-Agent":"MOBILE_UA"}）
     //   RULE_CK           —— 存储 cookie 的键（setItem(RULE_CK, cookie)）
+  // ── drpy2 引擎全局量补齐（2026-12-01 实测：缺任一个都是 "xxx is not defined"）──
+  //
+  // 证据：CI 境外探测 138 个适配器，两轮失败分布里
+  //   第一轮：rule_fetch_params 6 / KEY 6 / rule / getHeaders / MOBILE_UA 各 1
+  //   第二轮：MY_PAGE 3 / post 2 / getTime 1
+  // → 共 18+ 个源纯粹因为缺这些全局量而失败，不是源失效。
+  //
+  // 语义（查 drpy2.mjs 与真实源确认，不是猜）：
+  //   rule_fetch_params —— 请求参数对象 {headers, withHeaders, redirect}
+  //                        源里典型用法：rule_fetch_params.headers.Cookie
+  //   fetch_params      —— 同上，片段里另一种叫法
+  //   KEY               —— 搜索关键词（片段里 `k=' + encodeURIComponent(KEY)`）
+  //   RKEY              —— 加密 key
+  //   rule              —— 规则对象（片段里读 rule.xxx）
+  //   MY_PAGE           —— 当前页码（drpy2 引擎赋值 cateObj.pg）
+  //   MY_CATE / MY_URL  —— 当前分类 / 当前 URL
+  //   getHeaders        —— 取请求头
+  //   MOBILE_UA         —— drpy2 的 UA 占位符（headers:{"User-Agent":"MOBILE_UA"}）
+  //   RULE_CK           —— 存储 cookie 的键（setItem(RULE_CK, cookie)）
+  //   post              —— POST 请求（片段里提交搜索表单）
+  //   getTime           —— 通用工具（拼时间戳/签名）
   const UA_MOBILE = 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
   const UA_DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
   const defaultHeaders = { 'User-Agent': UA_MOBILE };
   const ruleFetchParams = {
-      headers: { ...defaultHeaders },
-      withHeaders: true,
-      redirect: 0,
-      timeout: 15000,
-    };
-    sandbox.rule_fetch_params = ruleFetchParams;
-    sandbox.fetch_params = ruleFetchParams;
-    sandbox.rule = { ...(ctx.rule || {}) };
-    sandbox.KEY = ctx.KEY || '';
-    sandbox.RKEY = ctx.RKEY || ctx.KEY || '';
-    sandbox.getHeaders = () => ({ ...defaultHeaders });
-    sandbox.MOBILE_UA = UA_MOBILE;
-    sandbox.PC_UA = UA_DESKTOP;
-    sandbox.USER_AGENT = UA_MOBILE;
-    sandbox.RULE_CK = 'RULE_CK';
-    // setItem/getItem：drpy2 的键值存储（片段用它存 cookie 等）
-    const store = new Map();
-    sandbox.setItem = (k, v) => { store.set(String(k), v); return v; };
-    sandbox.getItem = (k) => (store.has(String(k)) ? store.get(String(k)) : '');
-    sandbox.removeItem = (k) => { store.delete(String(k)); };
+    headers: { ...defaultHeaders },
+    withHeaders: true,
+    redirect: 0,
+    timeout: 15000,
+  };
+  // 键值存储（drpy2 的 setItem/getItem）
+  const store = new Map();
+
+  sandbox.rule_fetch_params = ruleFetchParams;
+  sandbox.fetch_params = ruleFetchParams;
+  sandbox.rule = { ...(ctx.rule || {}) };
+  // KEY 是搜索关键词 —— 之前传空串，片段拿不到关键词就请求了错的 URL
+  sandbox.KEY = ctx.KEY || wd || '';
+  sandbox.RKEY = ctx.RKEY || sandbox.KEY;
+  sandbox.MY_PAGE = Number(ctx.MY_PAGE || 1);
+  sandbox.MY_CATE = ctx.MY_CATE || '';
+  sandbox.MY_URL = ctx.MY_URL || '';
+  sandbox.getHeaders = () => ({ ...defaultHeaders });
+  sandbox.MOBILE_UA = UA_MOBILE;
+  sandbox.PC_UA = UA_DESKTOP;
+  sandbox.USER_AGENT = UA_MOBILE;
+  sandbox.RULE_CK = 'RULE_CK';
+  sandbox.post = (url) => safeFetch(url);
+  sandbox.postWithTimeout = sandbox.post;
+  sandbox.getTime = () => Date.now();
+  sandbox.setItem = (k, v) => { store.set(String(k), v); return v; };
+  sandbox.getItem = (k) => (store.has(String(k)) ? store.get(String(k)) : '');
+  sandbox.removeItem = (k) => { store.delete(String(k)); };
 
   const names = Object.keys(sandbox);
   const vals = names.map((k) => sandbox[k]);
