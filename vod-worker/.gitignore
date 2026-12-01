@@ -11,3 +11,7 @@ _tmp_*
 
 # Cloudflare 部署凭证（含密钥，禁止入库）
 .env
+
+# 转译语料（本地资产，体积大不入库；仅 _muban.json 入库）
+/_assets/*
+!/_assets/_muban.json
