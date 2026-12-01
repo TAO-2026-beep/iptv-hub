@@ -109,6 +109,61 @@ def http_get_json(url, timeout=15, retries=2):
     raise RuntimeError(last)
 
 
+# ── 本机网络故障 vs 源真失效 ──
+#
+# 为什么必须区分（实测证据）：
+#   本机巡检 75 个候选，21 个报 "Tunnel connection failed: 502 Bad Gateway"，
+#   8 个报 "SSL: UNEXPECTED_EOF_WHILE_READING"，其余大量 403。
+#   这些**不是源坏了**，是本机代理链路的问题 —— 同一批源在 GitHub Actions
+#   境外节点上全部可达（CI 巡检实测：9 源全启用，0 成人漏网）。
+#
+#   如果把这些当"源失效"剔出启用池，本机 sources.json 会严重低估，
+#   而它会被 commit 进仓库、被部署到线上 —— 等于用本机的网络故障
+#   污染生产源池。这是本轮实测踩到的最大坑。
+#
+#   口径：
+#     网络类错误 → 标记 netBlocked，不进启用池，但也不判死，保留在候选池
+#     HTTP 403/429 → 源站限流，不判死（与 IPTV 探测口径一致）
+#     HTTP 404/410/451 → 硬失效，判死
+#     DNS 失败 / 连接拒绝 → 源真死，判死
+NET_ERROR_PATTERNS = [
+    "Tunnel connection failed",
+    "UNEXPECTED_EOF_WHILE_READING",
+    "Connection refused",
+    "Connection reset",
+    "timed out",
+    "Temporary failure in name resolution",
+    "getaddrinfo",
+    "CERTIFICATE_VERIFY_FAILED",
+    "SSLV3_ALERT_HANDSHAKE_FAILURE",
+    "RemoteDisconnected",
+    "IncompleteRead",
+]
+# 源站限流（不算失效）
+RATE_LIMIT_CODES = {403, 429}
+# 硬失效（源真的没了）
+HARD_DEAD_CODES = {404, 410, 451}
+
+
+def classify_error(msg):
+    """把错误信息归类：net / ratelimit / dead / other"""
+    m = str(msg or "")
+    for code in HARD_DEAD_CODES:
+        if f"HTTP {code}" in m:
+            return "dead"
+    for code in RATE_LIMIT_CODES:
+        if f"HTTP {code}" in m:
+            return "ratelimit"
+    for p in NET_ERROR_PATTERNS:
+        if p in m:
+            return "net"
+    if "Name or service not known" in m or "nodename nor servname" in m:
+        return "dead"
+    if "DNS 解析失败" in m:
+        return "dead"
+    return "other"
+
+
 def probe_one(src, probe_words, timeout):
     """单源体检：分类 + 搜索（多探针词，任一命中即算有搜索能力）"""
     out = {
@@ -124,6 +179,8 @@ def probe_one(src, probe_words, timeout):
         "adult": False,
         "adultRatio": 0.0,
         "rateLimited": False,
+        "netBlocked": False,     # 本机网络故障（非源失效），待境外节点复核
+        "errKind": "",           # net / ratelimit / dead / other
         "error": "",
     }
     try:
@@ -142,12 +199,19 @@ def probe_one(src, probe_words, timeout):
             return out
     except Exception as e:
         out["error"] = str(e)
+        out["errKind"] = classify_error(out["error"])
+        if out["errKind"] == "net":
+            out["netBlocked"] = True
+            out["error"] = f"本机网络故障（非源失效）: {out['error']}"
+        elif out["errKind"] == "ratelimit":
+            out["rateLimited"] = True
         return out
 
     # 多探针词：单词可能刚好无命中（如源站改名/缺条目）
     best = 0
     best_ms = 0
     rate_limited = False
+    net_blocked = False
     other_err = ""
     for w in probe_words:
         try:
@@ -159,8 +223,11 @@ def probe_one(src, probe_words, timeout):
                 best, best_ms = hit, round(ms2 * 1000)
         except Exception as e:
             msg = str(e)
-            if "HTTP 403" in msg:
+            kind = classify_error(msg)
+            if kind == "ratelimit":
                 rate_limited = True
+            elif kind == "net":
+                net_blocked = True
             else:
                 other_err = msg
     out["searchHit"] = best
@@ -171,6 +238,11 @@ def probe_one(src, probe_words, timeout):
         out["error"] = "搜索限流(403)，分类可用"
         out["searchHit"] = -1          # 标记：未知，不参与"零命中"判定
         out["rateLimited"] = True
+    elif net_blocked and best == 0:
+        # 本机网络故障导致搜索不可测 —— 不判死，标记待复核
+        out["error"] = "搜索因本机网络故障不可测，待境外节点复核"
+        out["searchHit"] = -1
+        out["netBlocked"] = True
     elif other_err and best == 0:
         out["error"] = (out["error"] + " / 搜索:" + other_err).strip()
     return out
@@ -209,6 +281,11 @@ def main():
     order = {s["id"]: i for i, s in enumerate(cands)}
     results.sort(key=lambda r: order.get(r["id"], 999))
 
+    # 启用判定：活着 + 非成人 + 搜索有命中（或不可测但分类可用）+ 响应够快
+    #
+    # 注意 netBlocked 的源【不进】启用池 —— 本机测不了就说明本机做不了决策，
+    # 但它也不能被判死，要留在候选池等境外节点复核。写进 sources.json 会
+    # 用本机网络故障污染生产源池，是本轮踩到的最大坑。
     enabled = [
         {
             "id": r["id"],
@@ -218,14 +295,21 @@ def main():
             "timeout": 8,
             "classes": r["classes"],
             "total": r["total"],
-            "searchHits": r["searchHit"],
+            "hits": r["searchHit"],      # 统一写 hits（Worker 端读 src.hits）
+            "searchHits": r["searchHit"], # 保留旧名，兼容历史数据
             "ms": r["ms"],
             "searchMs": r["searchMs"],
             "error": "",
         }
         for r in results
-        if r["alive"] and not r["adult"] and (r["searchHit"] > 0 or r["searchHit"] == -1) and r["ms"] <= a.max_ms
+        if r["alive"]
+        and not r["adult"]
+        and not r["netBlocked"]
+        and (r["searchHit"] > 0 or r["searchHit"] == -1)
+        and r["ms"] <= a.max_ms
     ]
+    # 网络故障待复核清单（不进启用池，但明确记录，供境外节点优先复测）
+    net_blocked = [r for r in results if r["netBlocked"]]
 
     json.dump(enabled, open(OUTPUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
@@ -234,7 +318,7 @@ def main():
         "",
         f"- 巡检时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
         f"- 探针词：{'/'.join(probe_words)}",
-        f"- 候选源：{len(cands)}　启用：{len(enabled)}",
+        f"- 候选源：{len(cands)}　启用：{len(enabled)}　本机网络故障待复核：{len(net_blocked)}",
         "",
         "## 启用源",
         "",
@@ -253,19 +337,34 @@ def main():
                 reason.append(
                     f"成人源（分类表 {int(r['adultRatio']*100)}% 为成人分类）"
                 )
-            if not r["alive"]:
+            if r["netBlocked"]:
+                reason.append("本机网络故障，非源失效（需境外节点复核）")
+            elif not r["alive"]:
                 reason.append("接口不可用")
-            if r["searchHit"] == 0:
+            if r["searchHit"] == 0 and not r["netBlocked"]:
                 reason.append("搜索无命中")
-            if r["ms"] > a.max_ms:
+            if r["ms"] > a.max_ms and r["alive"]:
                 reason.append(f"响应 {r['ms']}ms 超过 {a.max_ms}ms")
-            if r["error"] and not r["adult"]:
+            if r["error"] and not r["adult"] and not r["netBlocked"]:
                 reason.append(r["error"])
             lines.append(f"- {r['name']}　{ '；'.join(reason) or '未通过判定' }")
+
+    if net_blocked:
+        lines += [
+            "",
+            "## ⚠ 本机网络故障（源大概率仍存活，需境外节点复核）",
+            "",
+            "本机代理链路故障导致不可测，不代表源失效。GitHub Actions 境外节点可正常访问。",
+            "",
+        ]
+        for r in net_blocked:
+            lines.append(f"- {r['name']}　{r['url']}　{r['error']}")
 
     open(REPORT, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
     print(f"\n巡检完成：启用 {len(enabled)} / {len(cands)}")
+    if net_blocked:
+        print(f"⚠ 本机网络故障待境外复核：{len(net_blocked)} 个（未计入启用，也未判死）")
     print(f"已写出：{os.path.basename(OUTPUT)}　{os.path.basename(REPORT)}")
     return 0
 

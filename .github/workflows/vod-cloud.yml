@@ -82,8 +82,36 @@ jobs:
         run: |
           # 判定规则：alive + 非成人源 + 搜索有命中 + 响应够快
           # 成人判定：分类表成人/擦边占比 > 25% → 整源拉黑，不进启用池
-          python check_sources.py --probe 战狼2,庆余年,流浪地球 --timeout 15 --max-ms 6000 --workers 8
+          #
+          # 探针词用 3 个（而非 1 个）：单词可能刚好在源站无命中，
+          # 多词任一命中即算有搜索能力 → 避免误杀活源
+          python check_sources.py --probe 杀破狼,庆余年,流浪地球 --timeout 15 --max-ms 6000 --workers 8
           echo "sources_json=$(python -c 'import json;print(json.dumps(json.load(open("sources.json"))))')" >> $GITHUB_OUTPUT
+
+      - name: 统计搜索通道数（对标饭太硬的核心指标）
+        working-directory: vod-worker
+        run: |
+          python3 - <<'PY'
+          import json, collections
+          S = json.load(open('sources.json'))
+          # 后端指纹 = 分类数 + 条目数（同一采集库的多域名会命中同一指纹）
+          g = collections.defaultdict(list)
+          for s in S:
+              g[(s.get('classes',0), s.get('total',0))].append(s['name'])
+          ch = len(g)
+          print(f"启用源 {len(S)} 个 → 独立搜索通道 {ch} 个（去重省 {len(S)-ch}）")
+          for k,v in sorted(g.items(), key=lambda x:-len(x[1])):
+              if len(v) > 1:
+                  print(f"  同后端 x{len(v)}: {' | '.join(v)}")
+          # 目标：独立通道数落在 25~32（对标饭太硬 searchable=1 区间）
+          if ch < 25:
+              print(f"::warning::独立搜索通道仅 {ch} 个，低于对标目标 25~32")
+          else:
+              print(f"✓ 独立搜索通道 {ch} 个，落在对标区间 25~32")
+          # 底线：成人源零容忍
+          assert not any('成人' in str(s.get('name','')) for s in S), "成人源混入启用池"
+          print("✓ 成人源零混入")
+          PY
 
       - name: 提交巡检结果
         uses: stefanzweifel/git-auto-commit-action@v5

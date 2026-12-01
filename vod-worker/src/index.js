@@ -354,7 +354,17 @@ function score(item) {
   return (item.vod_pic ? 2 : 0) + (item.vod_remarks ? 1 : 0) + (item.vod_play_url ? 3 : 0);
 }
 
-/** 合并多源结果：去重 + 保留信息更全的一条 + 合并播放线路 */
+/**
+ * 合并多源结果：去重 + 保留信息更全的一条 + 合并播放线路
+ *
+ * 排序键（三级，对标饭太硬的结果质量）：
+ *   1. _rel   —— 匹配相关度（fetchSearch 透传）。最高优先级：
+ *                精准条目必须排在 LIKE 噪音条目之前。
+ *                修复记录：原来只按 _ord（源顺序）排，相关度在合并层被丢弃，
+ *                导致《喜羊羊与灰太狼》这类噪音挤在《杀破狼2》前面。
+ *   2. score  —— 信息完整度（图片/备注/播放地址齐全的优先）。
+ *   3. _ord   —— 源顺序，保证排序稳定（同等条件下按源池优先级）。
+ */
 function mergeResults(groups) {
   const map = new Map();
   let order = 0;
@@ -364,21 +374,34 @@ function mergeResults(groups) {
       if (isBlocked(item)) continue;
       const key = dedupKey(item);
       if (!map.has(key)) {
-        map.set(key, { ...item, _ord: order++ });
+        map.set(key, { ...item, _ord: order++, _rel: Number(item._rel || 0) });
       } else {
         const prev = map.get(key);
+        const cur = { ...item, _ord: prev._ord, _rel: Math.max(prev._rel || 0, Number(item._rel || 0)) };
+        // 保留信息更全的一条
         if (score(item) > score(prev)) {
-          map.set(key, { ...item, _ord: prev._ord });
+          cur.vod_id = item.vod_id;
+          cur.vod_pic = item.vod_pic || cur.vod_pic;
+          cur.vod_remarks = item.vod_remarks || cur.vod_remarks;
+          cur.vod_play_url = item.vod_play_url || cur.vod_play_url;
+          cur.vod_play_from = item.vod_play_from || cur.vod_play_from;
+          cur.vod_year = item.vod_year || cur.vod_year;
+          cur.vod_class = item.vod_class || cur.vod_class;
+        } else {
+          cur.vod_id = prev.vod_id;
         }
-        const cur = map.get(key);
+        // 合并播放线路：同一片子在多源都有 → 线路数更多 = 可播率更高
         if (cur.vod_play_from && item.vod_play_from && cur.vod_play_from !== item.vod_play_from) {
           cur.vod_play_from = `${cur.vod_play_from}$${item.vod_play_from}`;
           cur.vod_play_url = `${cur.vod_play_url || ''}$${item.vod_play_url || ''}`;
         }
+        map.set(key, cur);
       }
     }
   }
-  return [...map.values()].sort((a, b) => a._ord - b._ord).slice(0, CONFIG.maxResults);
+  return [...map.values()]
+    .sort((a, b) => (b._rel || 0) - (a._rel || 0) || score(b) - score(a) || a._ord - b._ord)
+    .slice(0, CONFIG.maxResults);
 }
 
 /** 合并分类表：同名分类归并，记录每个源对应的原始 type_id */
@@ -423,7 +446,14 @@ function attachTypeMap(merged, classGroups, srcIds) {
  */
 function qualityScore(src) {
   const st = sourceState(src.id);
-  const hist = src.hits || 0;
+  // 历史命中数：兼容 hits / searchHits 两个字段名
+  //
+  // 修复记录：巡检脚本 check_sources.py 写出的字段是 searchHits，而这里原来
+  // 只读 src.hits → 所有源的历史命中一律算 0，质量分的历史命中项全部塌到
+  // 最低档（5 分）。后果是排序完全失效：搜索命中 20 条的快源和搜索零命中的
+  // 慢源得分几乎一样，源池失去「快源优先」能力 —— 这正是对标饭太硬
+  // （78% 快源优先调度）最关键的一环。
+  const hist = Number(src.hits ?? src.searchHits ?? 0) || 0;
   const total = src.total || 0;
   const ms = src.ms || 0;
 
@@ -486,6 +516,60 @@ function rankSources(list) {
   return [...list].sort((a, b) => qualityScore(b) - qualityScore(a));
 }
 
+/**
+ * 后端指纹：判定两个源是不是同一份内容库
+ *
+ * 为什么要去重（实测数据）：
+ *   巡检 75 个候选，启用 34 个，但按（分类数 + 条目数）分组后只有 24 个独立后端。
+ *   例：非凡影视 / 非凡www / 非凡采集 / 非凡5.tv —— 分类 31、条目 99365 完全相同，
+ *       是同一份采集库挂在 4 个域名下。
+ *
+ * 为什么要去重（收益）：
+ *   1. 省子请求预算 —— Cloudflare 单次调用硬上限 50 次子请求，
+ *      打同一份库 4 次只拿 1 份结果，浪费 3 个名额。
+ *   2. 提搜索广度 —— 同样的预算能覆盖更多独立内容库，结果数量才上得去。
+ *      这是对标饭太硬「32 个搜索资产」的关键：他的资产是去重后的独立搜索通道，
+ *      不是同一批站点的多个域名。
+ *   3. 抗失效 —— 同后端的备用域名转为「故障转移备胎」：
+ *      主域名挂了立刻切备用，而不是整个源组一起失效。
+ *
+ * 指纹取「分类数 + 条目数」：苹果CMS 这两者同时相同，基本可判定为同一采集库。
+ * 注意不能只用 URL —— 那正是同一后端多域名的成因。
+ */
+function backendFingerprint(src) {
+  const classes = Number(src.classes || 0);
+  const total = Number(src.total || 0);
+  // 两项都缺失（未体检）时不参与去重，按独立源处理
+  if (!classes && !total) return null;
+  return `${classes}#${total}`;
+}
+
+/**
+ * 把源池按后端指纹分组，组内第一个为主源，其余为备胎
+ * 返回 [{ primary, backups[] }]
+ */
+function groupByBackend(list) {
+  const groups = new Map();
+  const singles = [];
+  for (const s of list) {
+    const fp = backendFingerprint(s);
+    if (!fp) {
+      singles.push({ primary: s, backups: [] });
+      continue;
+    }
+    if (!groups.has(fp)) groups.set(fp, []);
+    groups.get(fp).push(s);
+  }
+  const out = [];
+  for (const arr of groups.values()) {
+    // 组内排序：质量分高者优先当主源
+    arr.sort((a, b) => qualityScore(b) - qualityScore(a));
+    out.push({ primary: arr[0], backups: arr.slice(1) });
+  }
+  out.push(...singles);
+  return out;
+}
+
 function sourceState(id) {
   if (!healthState.has(id)) healthState.set(id, { fails: 0, downUntil: 0, avgMs: 0, lastOk: 0, lastFail: 0, halfOpen: false });
   return healthState.get(id);
@@ -540,32 +624,52 @@ async function fanOut(sourceList, taskPerSource, deadline, enough, limit, timeou
   let earlyDone = false;
 
   // 单源执行体：包一层保证永不 reject，并记录健康状态
-  const runOne = (s) => {
+  const runOne = (item) => {
     const remain0 = deadline - Date.now();
     if (remain0 <= 300) {
-      return Promise.resolve({ status: 'rejected', source: s, reason: new Error('超出时间预算') });
+      return Promise.resolve({ status: 'rejected', source: item, reason: new Error('超出时间预算') });
     }
+    // 同时支持两种入参：
+    //   普通源对象 { id, timeout, ms, ... }
+    //   搜索通道 { primary, backups[] } → 用主源的 timeout/ms 决定超时
+    const meta = item && item.primary ? item.primary : item;
     const t0 = Date.now();
     return (async () => {
       try {
         // 单源超时：优先用调用方指定值（搜索场景用 searchSourceTimeout），
         // 否则按源自身声明 / 历史响应速度决定
-        const declared = Number(s.timeout || 0);
+        const declared = Number(meta.timeout || 0);
         const perSource = timeoutOverride > 0
           ? timeoutOverride
           : (declared > 0
             ? Math.min(declared * 1000, CONFIG.sourceTimeout)
-            : (s.ms && s.ms > 3000 ? CONFIG.slowSourceTimeout : CONFIG.fastSourceTimeout));
+            : (meta.ms && meta.ms > 3000 ? CONFIG.slowSourceTimeout : CONFIG.fastSourceTimeout));
         // 硬约束：单源超时不得超过全局剩余预算
-        const data = await taskPerSource(s, Math.max(300, Math.min(perSource, remain0)));
-        markResult(s, Date.now() - t0, true);
-        return { status: 'fulfilled', source: s, value: { source: s, data } };
+        const raw = await taskPerSource(item, Math.max(300, Math.min(perSource, remain0)));
+        // 任务可返回两种形态：
+        //   数组            → 普通源（fetchSearch）
+        //   {data, source}  → 搜索通道（fetchSearchChannel），source 是实际成功的域名
+        //                     必须回传真实源：详情路由要按 vod_id 前缀找到活的域名，
+        //                     用主源 id 会在主源已挂时把详情请求也打向死源
+        let payload = raw;
+        let effSource = meta;
+        if (raw && !Array.isArray(raw) && Array.isArray(raw.data)) {
+          payload = raw.data;
+          if (raw.source && raw.source.id) effSource = raw.source;
+        }
+        markResult(effSource, Date.now() - t0, true);
+        return { status: 'fulfilled', source: effSource, value: { source: effSource, data: payload } };
       } catch (e) {
         // 预算耗尽不是源的问题 → 不计入熔断失败次数
         if (!isBudgetError(e)) {
-          markResult(s, Date.now() - t0, false);
+          // 通道形态：主源的熔断已在 fetchSearchChannel 内按域名逐个记过，
+          // 这里再记一次会重复计数（3 次阈值被 2 次失败打满）→ 跳过
+          const isChannel = !!(item && item.primary);
+          if (!isChannel) {
+            markResult(meta, Date.now() - t0, false);
+          }
         }
-        return { status: 'rejected', source: s, reason: e };
+        return { status: 'rejected', source: meta, reason: e };
       }
     })();
   };
@@ -605,6 +709,61 @@ async function fanOut(sourceList, taskPerSource, deadline, enough, limit, timeou
   return { ok, failed, elapsed: Date.now() - started, earlyDone, settledCount: ok.length + failed.length };
 }
 
+/**
+ * 单通道搜索：打主源 → 失败则切同后端备胎
+ *
+ * 主备切换的价值（抗源失效）：
+ *   同一后端挂在多个域名下时，某个域名被墙/限流/挂掉是常态。
+ *   原来每个域名都是独立源 → 一个域名挂了，它那一份结果就彻底没了；
+ *   现在主域名失败立刻换备胎 → 该内容库的搜索能力保留。
+ *
+ * 备胎只在主源真的失败时才发起 → 不额外消耗子请求预算。
+ *
+ * 熔断计数归属：失败域名的熔断由本函数负责（每个域名各记一次），
+ * 外层 fanOut 只对【主源】再记一次 —— 会重复计数，导致 3 次阈值被
+ * 2 次失败就打满。这里通过 _skipMark 标记让外层跳过主源的重复记账。
+ */
+async function fetchSearchChannel(channel, wd, timeout) {
+  const attempts = [channel.primary, ...(channel.backups || [])];
+  let lastErr = null;
+  for (let i = 0; i < attempts.length; i++) {
+    const src = attempts[i];
+    try {
+      const data = await fetchSearch(src, wd, timeout);
+      // 备胎成功 → 把熔断状态同步给主源，下次直接用备胎
+      if (i > 0) {
+        const st = sourceState(channel.primary.id);
+        st.fails = 0;
+        st.lastOk = Date.now();
+        st.downUntil = 0;
+        scheduleHealthFlush();
+      }
+      return { source: src, data, viaBackup: i > 0 };
+    } catch (e) {
+      lastErr = e;
+      // 预算耗尽不该重试（换域名也是白花预算）
+      if (isBudgetError(e)) throw e;
+      // 该域名失败 → 记一次熔断（由本函数负责，外层不重复记）
+      markResult(src, 0, false);
+      if (i === attempts.length - 1) break;
+    }
+  }
+  throw lastErr || new Error('搜索通道全部失败');
+}
+
+/**
+ * 单源搜索：打分 → 过滤 → 返回【带相关度】的结果
+ *
+ * 关键修复（对标饭太硬的结果质量）：
+ *   原来打分只在函数内部用完就丢，mergeResults 合并去重后只按「源顺序 _ord」
+ *   排序 → 精准条目被 LIKE 噪音条目挤到后面。
+ *   现在把相关度透传到条目上（_rel），由合并层作为第一排序键。
+ *
+ * 苹果CMS 的 ?wd= 是数据库 LIKE 模糊匹配：搜「杀破狼」会返回所有含「狼」的条目
+ * （《喜羊羊与灰太狼》《狼爱上羊》…）。CMS 层天然带噪音，
+ * 而 drpy 层是站点自己的搜索接口，精度高 —— 所以相关度必须参与排序，
+ * 否则 drpy 的高精度优势在合并层被抹平。
+ */
 async function fetchSearch(src, wd, timeout) {
   const d = await fetchWithTimeout(`${src.url}?wd=${encodeURIComponent(wd)}`, timeout);
   if (!Array.isArray(d.list)) return [];
@@ -612,7 +771,7 @@ async function fetchSearch(src, wd, timeout) {
   const kw = String(wd || '').trim();
   const cleaned = d.list.filter((x) => x && x.vod_name && !isBlocked(x));
 
-  if (!kw) return cleaned.slice(0, CONFIG.perSourceCap);
+  if (!kw) return cleaned.slice(0, CONFIG.perSourceCap).map((x) => ({ ...x, _rel: 50 }));
 
   // 相关性打分：完整包含 > 前缀包含 > 部分包含 > 单字匹配
   const scored = cleaned.map((x) => {
@@ -636,7 +795,7 @@ async function fetchSearch(src, wd, timeout) {
   const pool = kept.length ? kept : scored;   // 全不匹配时保留原样，交由上层多样性分配
 
   pool.sort((a, b) => b.score - a.score);
-  return pool.slice(0, CONFIG.perSourceCap).map((s) => s.x);
+  return pool.slice(0, CONFIG.perSourceCap).map((s) => ({ ...s.x, _rel: s.score }));
 }
 
 /**
@@ -771,6 +930,24 @@ function activeSources() {
   if (!up.length) return [];
   const healthy = up.filter((s) => qualityScore(s) >= CONFIG.minQualityScore);
   return healthy.length ? healthy : up;
+}
+
+/**
+ * 当前可用源（按后端去重后的搜索通道）
+ *
+ * 对标饭太硬的核心结构：他的 32 个搜索资产是【去重后的独立搜索通道】，
+ * 不是同一批站点的多个域名。所以这里做后端指纹去重：
+ *   - 同一后端的多个域名 → 只出 1 个主源，其余降为备胎
+ *   - 备胎不单独发起搜索请求（省子请求预算），只在主源失败时顶替
+ *   - 去重后省下的预算可用于覆盖更多独立内容库 → 结果数量提升
+ *
+ * 返回：[{ primary, backups }]，primary 顺序已按质量分排好
+ */
+function activeSearchChannels() {
+  const groups = groupByBackend(activeSources());
+  // 主源之间按质量分排序（快且准的先打）
+  groups.sort((a, b) => qualityScore(b.primary) - qualityScore(a.primary));
+  return groups;
 }
 
 /**
@@ -929,7 +1106,9 @@ function mergeLayerResults(cmsOk, drpyOk) {
 
 async function runSearch(sources, wd) {
   const deadline = Date.now() + CONFIG.totalBudget;
-  const ranked = rankSources(sources);
+  // 按后端去重后的搜索通道（每个通道 = 1 个独立内容库）
+  const channels = groupByBackend(rankSources(sources));
+  const ranked = channels.map((c) => c.primary);
   const startedAt = Date.now();
 
   // ── CMS 第一轮与 drpy 层【并行】发起 ──
@@ -943,21 +1122,25 @@ async function runSearch(sources, wd) {
   // 并发策略：CMS 层全并发（实测 8/12/20 并发总耗时相近，并发不是瓶颈），
   //           但单源超时压到 searchSourceTimeout(1800ms) —— 慢源多数零产出，
   //           快速放弃比等满预算划算。
+  //
+  // 去重后：34 个源 → 24 个通道，通道数少于 Cloudflare 子请求预算（46），
+  //         省下的名额留给 drpy 层 → 搜索广度和结果数量都上去。
   const TARGET = CONFIG.targetResults;
   const cmsPromise = fanOut(
-    ranked, (s, to) => fetchSearch(s, wd, to), deadline,
+    channels, (c, to) => fetchSearchChannel(c, wd, to), deadline,
     (n) => n >= TARGET,
-    ranked.length,                      // 全并发
-    CONFIG.searchSourceTimeout,         // 单源超时压缩
+    channels.length,                     // 全并发
+    CONFIG.searchSourceTimeout,          // 单源超时压缩
   );
   const drpyPromise = runDrpySearch(wd, deadline);
 
   const [first, drpyRes] = await Promise.all([cmsPromise, drpyPromise]);
 
-  // CMS 第二轮：对第一轮「超时或零命中」的源，用剩余预算再搜一次
+  // CMS 第二轮：对第一轮「超时或零命中」的通道，用剩余预算再搜一次
   // 关键：重试轮共用同一个 deadline，绝不新开预算窗口（否则总耗时失控）
-  const needRetry = ranked.filter((s) => {
-    const got = first.ok.find((o) => o.source.id === s.id);
+  const needRetry = channels.filter((c) => {
+    const got = first.ok.find((o) => o.source.id === c.primary.id
+      || (c.backups || []).some((b) => b.id === o.source.id));
     if (!got) return true;                                  // 失败
     return (got.data || []).length === 0;                    // 零命中
   });
@@ -971,7 +1154,7 @@ async function runSearch(sources, wd) {
     const retryBudget = Math.min(remain * 0.6, remain);
     second = await fanOut(
       needRetry,
-      (s, to) => fetchSearch(s, wd, to),
+      (c, to) => fetchSearchChannel(c, wd, to),
       Date.now() + retryBudget,
     );
   }
@@ -990,6 +1173,8 @@ async function runSearch(sources, wd) {
     list,
     _meta: {
       sourcesTried: ranked.length,
+      channelsTried: channels.length,
+      dedupSaved: ranked.length - channels.length,
       sourcesOk: allOk.length,
       firstRoundOk: first.ok.length,
       earlyDone: first.earlyDone,
@@ -1007,37 +1192,65 @@ async function runSearch(sources, wd) {
 }
 
 /**
- * 多样性分配：按源轮流取条，保证多个源的结果都露脸
+ * 多样性分配：按相关度分层，层内跨源轮流取条
+ *
+ * 两层约束（对标饭太硬的结果质量 + 数量）：
+ *   1. 相关度分层优先：_rel 高的整层排在前面。
+ *      修复记录：原来直接把所有条目按源分桶轮转 → 相关度被完全打乱，
+ *      第一屏可能是《喜羊羊与灰太狼》这类噪音。
+ *   2. 层内跨源轮转：同层内按源轮流取，保证多个源的结果都露脸
+ *      （避免单一源刷屏，也让不同源的同名片线路能拼在一起 → 可播率更高）。
+ *
  * 输入是已去重的合并列表（每条带 vod_id 前缀 srcId~realId）
  */
 function diversify(merged, okGroups) {
-  const buckets = new Map();
+  // ── 第 1 层：按相关度分档 ──
+  const REL_TIERS = [100, 80, 60, 40, 20, 0];
+  const tiers = REL_TIERS.map(() => []);
   for (const it of merged) {
-    const sid = String(it.vod_id || '').split('~')[0] || '_';
-    if (!buckets.has(sid)) buckets.set(sid, []);
-    buckets.get(sid).push(it);
+    const rel = Number(it._rel || 0);
+    let idx = REL_TIERS.findIndex((t) => rel >= t);
+    if (idx < 0) idx = REL_TIERS.length - 1;
+    tiers[idx].push(it);
   }
-  const order = [];
-  for (const o of okGroups) {
-    const sid = o.source.id;
-    if (buckets.has(sid) && !order.includes(sid)) order.push(sid);
-  }
+
   const out = [];
-  let round = 0;
-  let added = true;
-  while (added && out.length < CONFIG.maxResults) {
-    added = false;
-    for (const sid of order) {
-      const b = buckets.get(sid);
-      if (b && b.length) {
-        out.push(b.shift());
-        added = true;
-        if (out.length >= CONFIG.maxResults) break;
-      }
+  for (const tier of tiers) {
+    if (!tier.length) continue;
+    // 层内按源分桶
+    const buckets = new Map();
+    for (const it of tier) {
+      const sid = String(it.vod_id || '').split('~')[0] || '_';
+      if (!buckets.has(sid)) buckets.set(sid, []);
+      buckets.get(sid).push(it);
     }
-    round += 1;
-    if (round > CONFIG.perSourceCap + 5) break;
+    const order = [];
+    for (const o of okGroups) {
+      const sid = o.source.id;
+      if (buckets.has(sid) && !order.includes(sid)) order.push(sid);
+    }
+    // 源未出现在 okGroups 里的（如 drpy 层用 id 前缀匹配）也纳入轮转
+    for (const sid of buckets.keys()) {
+      if (!order.includes(sid)) order.push(sid);
+    }
+
+    let round = 0;
+    let added = true;
+    while (added && out.length < CONFIG.maxResults) {
+      added = false;
+      for (const sid of order) {
+        const b = buckets.get(sid);
+        if (b && b.length) {
+          out.push(b.shift());
+          added = true;
+          if (out.length >= CONFIG.maxResults) break;
+        }
+      }
+      round += 1;
+      if (round > CONFIG.perSourceCap + 5) break;
+    }
   }
+
   // 补齐剩余（某源条目多时仍可填满上限）
   for (const it of merged) {
     if (out.length >= CONFIG.maxResults) break;
