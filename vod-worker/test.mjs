@@ -129,26 +129,41 @@ if (s2.ms > s1.ms) bad('第二次请求未命中缓存');
 else ok(`缓存生效，快 ${(s1.ms / Math.max(s2.ms, 1)).toFixed(1)} 倍`);
 
 console.log('\n[5] 详情（按源路由回源）');
-const first = s1.data.list.find((x) => String(x.vod_id).includes('~'));
-if (!first) bad('搜索结果中没有带源标识的条目');
-else {
-  const d = await hit('/api.php/provide/vod/?ac=detail&ids=' + encodeURIComponent(first.vod_id));
-  if (d.data.code !== 1 || !d.data.list.length) bad(`详情失败 code=${d.data.code}`);
-  else {
-    const v = d.data.list[0];
-    ok(`HTTP 200，耗时 ${d.ms}ms，影片：${v.vod_name}`);
-    ok(`线路：${v.vod_play_from}`);
-    const plays = String(v.vod_play_url || '').split('#').filter(Boolean);
-    ok(`播放条目 ${plays.length} 个`);
-    console.log(`        首个播放地址：${plays[0] ? plays[0].slice(0, 90) : '(空)'}`);
-    if (!v.vod_play_url) bad('无播放地址');
-  }
+// 韧性：逐条尝试，最多 5 条 ——
+// 原因（2026-12-01 CI 实测踩坑）：只试第一条时，若该条恰好落在某个
+// 刚失效的源上（源会随时死），详情就返回 code=0 → 门禁假红。
+// 源抖动是常态，测试必须容忍，不能拿它当回归信号。
+const candidates = s1.data.list.filter((x) => String(x.vod_id).includes('~')).slice(0, 5);
+let detailOk = false;
+let detailErr = '';
+let d = null;
+let first = null;
+for (const c of candidates) {
+  const r = await hit('/api.php/provide/vod/?ac=detail&ids=' + encodeURIComponent(c.vod_id));
+  if (r.data.code === 1 && r.data.list.length) { d = r; first = c; detailOk = true; break; }
+  detailErr = `code=${r.data.code}`;
+}
+if (!candidates.length) bad('搜索结果中没有带源标识的条目');
+else if (!detailOk) {
+  bad(`详情失败 ${detailErr}（已尝试 ${candidates.length} 条，可能源抖动）`);
+} else {
+  const v = d.data.list[0];
+  ok(`HTTP 200，耗时 ${d.ms}ms，影片：${v.vod_name}`);
+  ok(`线路：${v.vod_play_from}`);
+  const plays = String(v.vod_play_url || '').split('#').filter(Boolean);
+  ok(`播放条目 ${plays.length} 个`);
+  console.log(`        首个播放地址：${plays[0] ? plays[0].slice(0, 90) : '(空)'}`);
+  if (!v.vod_play_url) bad('无播放地址');
 }
 
 console.log('\n[6] 分类列表 ?ac=list&t=1&pg=1');
 const l1 = await hit('/api.php/provide/vod/?ac=list&t=1&pg=1');
 if (l1.data.code !== 1) bad(`code=${l1.data.code}`);
-else {
+else if (!l1.data.list.length) {
+  // 分类列表空 = 静默失败（CI 实测出现过 0 条但 code=1）
+  // 只查 code 会漏掉，必须同时断言有内容
+  bad('分类列表为空（code=1 但无内容，属静默失败）');
+} else {
   ok(`HTTP 200，耗时 ${l1.ms}ms，返回 ${l1.data.list.length} 条`);
   console.log(`        样例：${l1.data.list.slice(0, 5).map((x) => x.vod_name).join(' / ')}`);
 }
