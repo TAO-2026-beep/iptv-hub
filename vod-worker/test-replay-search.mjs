@@ -186,7 +186,7 @@ console.log('\n=== drpy2 引擎全局量补齐（2026-12-01） ===');
 console.log('\n=== drpy2 全局量第二轮补齐（MY_PAGE/post/getTime/KEY） ===');
 {
   const RS = readFileSync(new URL('./src/drpy-search-replay.mjs', import.meta.url), 'utf8');
-  for (const n of ['MY_PAGE', 'MY_CATE', 'MY_URL', 'post', 'getTime']) {
+  for (const n of ['MY_PAGE', 'MY_CATE', 'MY_URL', 'post', 'posturl', 'getTime']) {
     ok(`沙箱提供 ${n}`, new RegExp('sandbox\\.' + n + '\\s*=').test(RS));
   }
   // KEY 必须传真实搜索词（之前传空串 → 片段请求错 URL → 源被判失败）

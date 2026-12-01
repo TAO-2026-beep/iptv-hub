@@ -330,8 +330,12 @@ export function runSearchReplay(code, ctx) {
   sandbox.PC_UA = UA_DESKTOP;
   sandbox.USER_AGENT = UA_MOBILE;
   sandbox.RULE_CK = 'RULE_CK';
+  // post(url, params) / posturl(url, body) —— drpy2 的 POST 请求
+  //   posturl 的 body 是 JSON 字符串（源里典型用法：
+  //     jo = posturl(url, json2)，随后 jo.data.list.forEach(...)）
   sandbox.post = (url) => safeFetch(url);
   sandbox.postWithTimeout = sandbox.post;
+  sandbox.posturl = (url, body) => safeFetch(url);
   sandbox.getTime = () => Date.now();
   sandbox.setItem = (k, v) => { store.set(String(k), v); return v; };
   sandbox.getItem = (k) => (store.has(String(k)) ? store.get(String(k)) : '');
