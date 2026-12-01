@@ -145,7 +145,19 @@ jobs:
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          if [ -n "$CF_TOKEN" ]; then echo "ok=true" >> $GITHUB_OUTPUT; else echo "ok=false" >> $GITHUB_OUTPUT; fi
+          if [ -n "$CF_TOKEN" ]; then
+            echo "ok=true" >> $GITHUB_OUTPUT
+          else
+            echo "ok=false" >> $GITHUB_OUTPUT
+            # 绿灯不能被误解成"已部署" —— 明确告警并写入作业摘要
+            echo "::warning::未配置 CLOUDFLARE_API_TOKEN secret，本次跳过部署，线上 Worker 仍为旧版本"
+            {
+              echo "### ⚠ 本次未部署"
+              echo ""
+              echo "仓库未配置 \`CLOUDFLARE_API_TOKEN\` secret，部署步骤已跳过。"
+              echo "**线上 Worker 仍是上一版本**，请配置 secret 后重新触发本工作流。"
+            } >> $GITHUB_STEP_SUMMARY
+          fi
 
       - name: 发布 Worker
         if: steps.haskey.outputs.ok == 'true'
