@@ -1,0 +1,22 @@
+# 统一行尾，避免 Windows 提交把 LF 转成 CRLF
+#
+# 后果说明：Git Bash 仓库里 core.autocrlf=true，.sh 脚本被转成 CRLF 后
+# 推到 GitHub，Ubuntu runner 上执行会报
+#   /bin/bash^M: command not found
+# 直接导致 CI 的部署/巡检步骤失败。
+#
+# 规则：文本文件一律以 LF 入库，工作区保持 LF。
+
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.bat text eol=crlf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.example text eol=lf

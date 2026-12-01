@@ -3,9 +3,11 @@ node_modules/
 
 # wrangler 本地状态与构建产物
 .wrangler/
-dist/
 
 # 日志与临时文件
 *.log
 .DS_Store
 _tmp_*
+
+# Cloudflare 部署凭证（含密钥，禁止入库）
+.env

@@ -1,11 +1,14 @@
 # 依赖目录（由 npm install 生成，不入库）
 node_modules/
 
-# wrangler 本地状态与构建产物
+# wrangler 本地状态与构建产物（只忽略仓库根的 dist —— vod-worker/dist 是要发布的单文件产物）
 .wrangler/
-dist/
+/dist/
 
 # 日志与临时文件
 *.log
 .DS_Store
 _tmp_*
+
+# Cloudflare 部署凭证（含密钥，禁止入库）
+.env
