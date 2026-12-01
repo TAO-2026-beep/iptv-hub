@@ -1,17 +1,18 @@
 {
- "generatedAt": "2026-12-01T02:48:05.712Z",
- "count": 92,
+ "generatedAt": "2026-12-01T04:13:36.098Z",
+ "count": 138,
  "stats": {
   "total": 176,
   "evalFail": 0,
   "excluded": 5,
   "noHost": 0,
   "noSearch": 33,
-  "jsFragment": 46,
+  "jsFragment": 0,
+  "jsReplay": 46,
   "jsonMode": 29,
   "htmlMode": 63,
-  "withDetail": 69,
-  "fromTemplate": 26
+  "withDetail": 113,
+  "fromTemplate": 28
  },
  "adapters": [
   {
@@ -109,6 +110,27 @@
    }
   },
   {
+   "id": "4KHDR-磁",
+   "title": "4KHDR[磁]",
+   "host": "https://www.4khdr.cn",
+   "searchUrl": "/search.php#searchsubmit=yes&srchtxt=**;post",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nif (rule_fetch_params.headers.Cookie.startsWith(\"http\")){\n\trule_fetch_params.headers.Cookie=fetch(rule_fetch_params.headers.Cookie);\n\tlet cookie = rule_fetch_params.headers.Cookie;\n\tsetItem(RULE_CK, cookie);\n};\nlog('4khdr search cookie>>>>>>>>>>>>>>>' + rule_fetch_params.headers.Cookie);\nlet new_host= HOST + '/search.php';\nlet new_html=request(new_host);\nlet formhash = pdfh(new_html, 'input[name=\"formhash\"]&&value');\nlog(\"4khdr formhash>>>>>>>>>>>>>>>\" + formhash);\nlet params = 'formhash=' + formhash + '&searchsubmit=yes&srchtxt=' + encodeURIComponent(KEY);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlet postData = {\n    body: params\n};\nObject.assign(_fetch_params, postData);\nlog(\"4khdr search postData>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = post( HOST + '/search.php?mod=forum', _fetch_params)\n//log(\"4khdr search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\nlet dlist = pdfa(search_html, 'div#threadlist ul li');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'h3&&Text');\n\tif (searchObj.quick === true){\n\t\tif (title.includes(KEY)){\n\t\t\ttitle = KEY;\n\t\t}\n\t}\n\tlet img = \"\";\n\tlet content = pdfh(it, 'p:eq(2)&&Text');\n\tlet desc = pdfh(it, 'p:eq(3)&&Text');\n\tlet url = pd(it, 'a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t})\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'div.pcb table.t_table a');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\nlog('4khdr TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
    "id": "4K剧院",
    "title": "4K剧院",
    "host": "https://4k4k.live",
@@ -161,6 +183,27 @@
    "encoding": "",
    "detailUrl": "/voddetail/fyid.html",
    "detail": null
+  },
+  {
+   "id": "555电影-V2",
+   "title": "555电影[V2]",
+   "host": "https://www.555dyy.top",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
   },
   {
    "id": "58动漫",
@@ -248,6 +291,27 @@
    }
   },
   {
+   "id": "高清MP4吧",
+   "title": "高清MP4吧",
+   "host": "https://www.97tvs.com",
+   "searchUrl": "/?s=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nlet search_html = request(input)\n//log(\"97tvs search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\nlet dlist = pdfa(search_html, 'div.mainleft ul#post_container li');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'div.thumbnail img&&alt').replace( /(<([^>]+)>)/ig, '');\n\tif (title.includes(KEY)){\n\t\tif (searchObj.quick === true){\n\t\t\ttitle = KEY;\n\t\t}\n\t\tlet img = pd(it, 'div.thumbnail img&&src', HOST);\n\t\tlet content = pdfh(it, 'div.article div.entry_post&&Text');\n\t\tlet desc = pdfh(it, 'div.info&&span.info_date&&Text');\n\t\tlet url = pd(it, 'div.thumbnail&&a&&href', HOST);\n\t\td.push({\n\t\t\ttitle:title,\n\t\t\timg:img,\n\t\t\tcontent:content,\n\t\t\tdesc:desc,\n\t\t\turl:url\n\t\t\t});\n\t}\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'div#post_content p');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nlet tabm3u8 = [];\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntabm3u8.forEach(function(it){\n\tTABS.push(it);\n});\nlog('97tvs TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
    "id": "996影视",
    "title": "996影视",
    "host": "https://www.cs1369.com",
@@ -303,6 +367,48 @@
    "detailUrl": "/v2/detail/fyid",
    "detail": {
     "replay": "try {\n\t\t\tlet html = JSON.parse(request(input));\n\t\t\tlet node = html.video;\n\t\t\tlet episodes = node.playlists;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node[\"id\"],\n\t\t\t\tvod_name: node[\"name\"],\n\t\t\t\tvod_pic: node[\"cover\"],\n\t\t\t\ttype_name: node[\"tags\"],\n\t\t\t\tvod_year: node[\"year\"],\n\t\t\t\tvod_area: node[\"area\"],\n\t\t\t\tvod_remarks: node[\"uptodate\"],\n\t\t\t\tvod_actor: node[\"company\"],\n\t\t\t\tvod_director: node[\"writer\"],\n\t\t\t\tvod_content: node[\"intro_clean\"],\n\t\t\t};\n\t\t\tif (typeof play_url === \"undefined\") {\n\t\t\t\tvar play_url = \"\";\n\t\t\t}\n\t\t\tlet playFrom = [];\n\t\t\tlet playList = [];\n\t\t\tlet kplayList = [];\n\t\t\tObject.keys(episodes).forEach(function(key) {\n\t\t\t\tplayFrom.append(key);\n\t\t\t\tkplayList = episodes[key].map(function(it) {\n\t\t\t\t\t\treturn it[0] + \"$\" + play_url + urlencode(it[1] + \"|\" + key)\n\t\t\t\t\t}).join(\"#\")\n\t\t\t\tplayList.append(kplayList);\n\t\t\t});\n\t\t\tlet vod_play_from = playFrom.join(\"$$$\");\n\t\t\tlet vod_play_url = playList.join(\"$$$\");\n\t\t\tVOD[\"vod_play_from\"] = vod_play_from;\n\t\t\tVOD[\"vod_play_url\"] = vod_play_url;\n\t\t\tlog(VOD);\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "爱盘搜-夸",
+   "title": "爱盘搜[夸]",
+   "host": "https://aipanso.com",
+   "searchUrl": "/search?page=fypage&s=1&t=-1&k=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\n\nlog(\"aipanso enter search >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\" + KEY);\nlet withHeaders = {\n    withHeaders: true\n};\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nObject.assign(_fetch_params, withHeaders);\n\nlog('aipanso search params >>>>>>>>>>>>>>>>>>>>>' + JSON.stringify(_fetch_params));\nlet new_html=request(rule.homeUrl + 'search?page=' + MY_PAGE + '&s=1&t=-1&k=' + encodeURIComponent(KEY) , _fetch_params);\n//log('aipanso search new_html >>>>>>>>>>>>>>>>>>>>>' + new_html);\nlet json=JSON.parse(new_html);\nlet setCk=Object.keys(json).find(it=>it.toLowerCase()===\"set-cookie\");\nlet cookie=\"\";\nif (typeof setCk !== \"undefined\"){\n\tlet d=[];\n\tfor(const key in json[setCk]){\n\t\tif (typeof json[setCk][key] === \"string\"){\n\t\t\tlog(\"aipanso header setCk key>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\" + json[setCk][key] + \" \" + (typeof json[setCk][key]));\n\t\t\td.push(json[setCk][key].split(\";\")[0]);\n\t\t}\n\t}\n\tcookie=d.join(\";\");\n\tsetItem(RULE_CK, cookie);\n\tfetch_params.headers.Cookie=cookie;\n\trule_fetch_params.headers.Cookie=cookie;\n}\nlog('aipanso search cookie >>>>>>>>>>>>>>>>>>>>>' + cookie);\n//log('aipanso search body >>>>>>>>>>>>>>>>>>>>>' + json['body'].substring(4096));\n\nnew_html = json['body'];\n\nlet d=[];\nlet dlist = pdfa(new_html, 'van-row:has(>a[href^=\"/s/\"])');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'van-card template&&Text');\n\tif (title.includes(KEY)){\n\t\tif (searchObj.quick === true){\n\t\t\ttitle = KEY;\n\t\t}\n\t\tlet img = pd(it, 'van-card&&thumb', HOST);\n\t\tlet content = pdfh(it, 'van-card template:eq(1)&&Text');\n\t\tlet desc = pdfh(it, 'van-card template:eq(1)&&Text');\n\t\tlet url = pd(it, 'a&&href', HOST);\n\t\td.push({\n\t\t\ttitle:title,\n\t\t\timg:img,\n\t\t\tcontent:content,\n\t\t\tdesc:desc,\n\t\t\turl:url\n\t\t\t})\n\t}\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nTABS.push(\"夸克網盤\");\nlog('meijumi TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "Anime1动畫",
+   "title": "Anime1动畫",
+   "host": "https://anime1.me",
+   "searchUrl": "/page/fypage?s=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n\t\tfunction stripHtmlTag(src) {\n\t\t\treturn src.replace(/<\\/?[^>]+(>|$)/g, '').replace(/&.{1,5};/g, '').replace(/\\s{2,}/g, ' ');\n\t\t}\n\t\tvar timestamp = new Date().getTime();\n\t\tvar json = request('https://d1zquzjgwo9yb.cloudfront.net/?_=' + timestamp);\n\t\tvar list = JSON.parse(json);\n\t\tvar wd = input.split('=')[1];\n\t\tlet playKeys = Object.values(list).filter(function(x) {\n\t\t\treturn x[1].includes(wd);\n\t\t});\n\t\tlog(playKeys);\n\t\tplayKeys.forEach(function(it) {\n\t\t\td.push({\n\t\t\t\ttitle: stripHtmlTag(it[1]),\n\t\t\t\timg: 'https://sta.anicdn.com/playerImg/8.jpg',\n\t\t\t\tdesc: it[2],\n\t\t\t\turl: it[0],\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/?cat=fyid",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh; pdfa = jsp.pdfa; pd = jsp.pd;\n\t\tvar html = request(input);\n\t\tvar timestamp = new Date().getTime();\n\t\tvar json = request('https://d1zquzjgwo9yb.cloudfront.net/?_=' + timestamp);\n\t\tvar list = JSON.parse(json);\n\t\tvar vid = input.split('=')[1];\n\t\tlet playKeys = Object.values(list).find(function(x) {\n\t\t\treturn x[0] === parseInt(vid);\n\t\t});\n\t\tVOD = {\n\t\t\tvod_pic: 'https://sta.anicdn.com/playerImg/8.jpg',\n\t\t\tvod_id: playKeys[0],\n\t\t\tvod_name: playKeys[1],\n\t\t\tvod_content: playKeys[2],\n\t\t\tvod_year: playKeys[3],\n\t\t\ttype_name: playKeys[4],\n\t\t\tvod_actor: playKeys[5],\n\t\t};\n\t\tvar pageurl = pd(html, '.cat-links&&a&&href');\n\t\tvar pagenum = 1;\n\t\tlet vod_tab_list = [];\n\t\tlet vlist = [];\n\t\tfor (let p = 1; p < parseInt(pagenum) + 1; p++) {\n\t\t\tlet phtml = request(pageurl + '/page/' + pagenum);\n\t\t\tlet new_vod_list = [];\n\t\t\tlet vodList = [];\n\t\t\tvodList = pdfa(phtml, '.site-main&&article');\n\t\t\tfor (let i = 0; i < vodList.length; i++) {\n\t\t\t\tlet it = vodList[i];\n\t\t\t\tlet ptitle = pdfh(it, '.entry-title&&Text').replace(/\\[(.*)\\]/, '$1');\n\t\t\t\tlet purl = pd(it, '.video-js&&data-apireq');\n\t\t\t\tnew_vod_list.push(ptitle + '$' + purl);\n\t\t\t}\n\t\t\tvlist = vlist.concat(new_vod_list);\n\t\t\ttry {\n\t\t\t\tpagenum = pd(phtml, '.nav-previous&&a&&href').split('/page/')[1];\n\t\t\t} catch(e) {}\n\t\t}\n\t\tlet vlist2 = vlist.reverse().join(\"#\");\n\t\tvod_tab_list.push(vlist2);\n\t\tVOD.vod_play_from = '道长在线';\n\t\tVOD.vod_play_url = vod_tab_list.join(\"$$$\");"
    }
   },
   {
@@ -369,6 +475,27 @@
    "encoding": "",
    "detailUrl": "/detail/fyid.html",
    "detail": null
+  },
+  {
+   "id": "COKEMV-V2",
+   "title": "COKEMV[V2]",
+   "host": "https://cokemv.co/xgapp.php/v2",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
   },
   {
    "id": "ddys",
@@ -451,6 +578,27 @@
    }
   },
   {
+   "id": "电影港-磁",
+   "title": "电影港[磁]",
+   "host": "https://www.dygang.tv",
+   "searchUrl": "/e/search/index123.php#tempid=1&tbname=article&keyborad=**&show=title%2Csmalltext&Submit=%CB%D1%CB%F7;post",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nlet params = 'tempid=1&tbname=article&keyboard=' + KEY + '&show=title%2Csmalltext&Submit=%CB%D1%CB%F7';\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlet postData = {\n    method: \"POST\",\n    body: params\n};\ndelete(_fetch_params.headers['Content-Type']);\nObject.assign(_fetch_params, postData);\nlog(\"dygang search postData>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = request( HOST + '/e/search/index123.php', _fetch_params, true);\n//log(\"dygang search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\nlet dlist = pdfa(search_html, 'table.border1');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'img&&alt');\n\tif (searchObj.quick === true){\n\t\tif (false && title.includes(KEY)){\n\t\t\ttitle = KEY;\n\t\t}\n\t}\n\tlet img = pd(it, 'img&&src', HOST);\n\tlet content = pdfh(it, 'img&&alt');\n\tlet desc = pdfh(it, 'img&&alt');\n\tlet url = pd(it, 'a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t})\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "gb2312",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, '#dede_content table tbody tr');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nlet tabm3u8 = [];\nd.forEach(function(it) {\n\tlet burl = pd(it, 'a&&href',HOST);\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\"){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (false){\nd = pdfa(html, 'div:has(>div#post_content) div.widget:has(>h3)');\nd.forEach(function(it) {\n\ttabm3u8.push(pdfh(it, 'h3&&Text'));\n});\n}\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntabm3u8.forEach(function(it){\n\tTABS.push(it);\n});\nlog('dygang TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
    "id": "Fun4K",
    "title": "Fun4K",
    "host": "https://www.fun4k.com",
@@ -467,6 +615,27 @@
    "encoding": "",
    "detailUrl": "/voddetail/fyid/",
    "detail": null
+  },
+  {
+   "id": "趣盘搜-夸",
+   "title": "趣盘搜[夸]",
+   "host": "https://v.funletu.com",
+   "searchUrl": "json:/search#{\"style\":\"get\",\"datasrc\":\"search\",\"query\":{\"id\":\"\",\"datetime\":\"\",\"commonid\":1,\"parmid\":\"\",\"fileid\":\"\",\"reportid\":\"\",\"validid\":\"\",\"searchtext\":\"**\"},\"page\":{\"pageSize\":10,\"pageIndex\":1},\"order\":{\"prop\":\"id\",\"order\":\"desc\"},\"message\":\"请求资源列表数据\"};postjson",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let postJson = {\n\tstyle:\"get\",\n\tdatasrc:\"search\",\n\tquery:{\n\t\tid:\"\",\n\t\tdatetime:\"\",\n\t\tcommonid:1,\n\t\tparmid:\"\",\n\t\tfileid:\"\",\n\t\treportid:\"\",\n\t\tvalidid:\"\",\n\t\tsearchtext: KEY\n\t},\n\tpage:{ pageSize:20, pageIndex: MY_PAGE },\n\torder:{prop:\"id\",order:\"desc\"},\n\tmessage:\"请求资源列表数据\"\n};\nlet postData = {\n    method: \"POST\",\n    body: postJson\n};\nlog(\"funletu search postData1>>>>>>>>>>>>>>>\" + JSON.stringify(postData));\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nObject.assign(_fetch_params, postData);\nlog(\"funletu search postData>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet new_html=post(rule.homeUrl + 'search', _fetch_params);\n//log(\"funletu search result>>>>>>>>>>>>>>>\" + new_html);\nlet json=JSON.parse(new_html);\nlet d=[]\nfor(const it in json[\"data\"]){\n\tif (json.data.hasOwnProperty(it)){\n\t\tlog(\"funletu search it>>>>>>>>>>>>>>>\" + JSON.stringify(json.data[it]));\n\t\tif (json.data[it].valid === 0){\t\t\n\t\t\td.push({\n\t\t\t\ttitle:json.data[it].title,\n\t\t\t\timg:'',\n\t\t\t\tcontent:json.data[it].updatetime,\n\t\t\t\tdesc:json.data[it].updatetime,\n\t\t\t\turl:'push://'+json.data[it].url.split(\"?\")[0]\n\t\t\t\t});\n\t\t}\n\t}\n}\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "VOD.vod_play_from = \"夸克網盤\";\nVOD.vod_remarks = detailUrl;\nVOD.vod_actor = \"沒有二級，只有一級鏈接直接推送播放\";\nVOD.vod_content = MY_URL;\nVOD.vod_play_url = \"夸克網盤$\" + detailUrl;"
+   }
   },
   {
    "id": "i275听书",
@@ -583,6 +752,90 @@
    }
   },
   {
+   "id": "极影网-磁",
+   "title": "极影网[磁]",
+   "host": "https://www.jiyingw.net",
+   "searchUrl": "/?s=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nif (rule_fetch_params.headers.Cookie.startsWith(\"http\")){\n\trule_fetch_params.headers.Cookie=fetch(rule_fetch_params.headers.Cookie);\n\tlet cookie = rule_fetch_params.headers.Cookie;\n\tsetItem(RULE_CK, cookie);\n};\nlog('jiyingw search cookie>>>>>>>>>>>>>>>' + rule_fetch_params.headers.Cookie);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlet search_html=request(rule.homeUrl + '?s=' + encodeURIComponent(KEY), _fetch_params);\nlet d=[];\nlet dlist = pdfa(search_html, 'h2');\nlog(\"jiyingw dlist.length>>>>>>>\"+dlist.length);\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'a&&title');\n\t//if (searchObj.quick === true){\n\t//\ttitle = KEY;\n\t//}\n\tlet img = '';\n\tlet content = title;\n\tlet desc = title;\n\tlet url = pd(it, 'a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t})\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nlet d = pdfa(html, '#post_content p a');\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nd = pdfa(html, 'div#down p.down-list3 a');\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\nlog('jiyingw TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "JustLive",
+   "title": "JustLive",
+   "host": "http://live.yj1211.work",
+   "searchUrl": "/api/live/search?platform=all&keyWords=**&isLive=0",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        var html = JSON.parse(request(input)).data;\n        html.forEach(it => {\n            d.push({\n                title: it.roomName,\n                 desc: '👁' + it.online + '  🆙' + it.ownerName,\n                pic_url: it.roomPic,\n                url: it.platForm + '|' + it.roomId\n            });\n        })\n        setResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "fyid",
+   "detail": {
+    "replay": "try {\n            if (typeof play_url === \"undefined\") {\n                var play_url = \"\"\n            }\n            let platform = input.split(\"|\")[0].replace(HOST+'/','');\n            let roomId = input.split(\"|\")[1];\n            let link = HOST + '/api/live/getRoomInfo?uid=&platform=' + platform + '&roomId=' + roomId;\n            var jo = JSON.parse(request(link)).data;\n            VOD = {\n                vod_id: jo.roomId,\n                vod_name: jo.roomName,\n                vod_pic: jo.roomPic,\n                type_name: jo.platForm.replace(\"huya\", \"虎牙\").replace(\"douyu\", \"斗鱼\").replace(\"cc\", \"网易CC\").replace(\"bilibili\", \"哔哩哔哩\").replace(\"douyin\", \"抖音\") + \".\" + jo.categoryName,\n                vod_director: '🆙 ' + jo.ownerName,\n                vod_content: \"🏷分区：\" + jo.platForm.replace(\"huya\", \"虎牙\").replace(\"douyu\", \"斗鱼\").replace(\"cc\", \"网易CC\").replace(\"bilibili\", \"哔哩哔哩\").replace(\"douyin\", \"抖音\") + \"·\" + jo.categoryName + \" 🏷UP主：\" + jo.ownerName + \" 🏷人气：\" + jo.online + (jo.isLive === 1 ? \" 🏷状态：正在直播\" : \"状态：未开播\")\n            };\n            let episodes = JSON.parse(request(\"http://live.yj1211.work/api/live/getRealUrlMultiSource?platform=\" + jo.platForm + \"&roomId=\" + jo.roomId)).data; //多线路\n            if (Object.keys(episodes).length !== 0) {\n                let playFrom = [];\n                let playList = [];\n                let kplayList = [];\n                Object.keys(episodes).forEach(function(key) {\n                    playFrom.append(key);\n                    kplayList = episodes[key].map(function(it) {\n                        let title = it.qualityName;\n                        let playUrl = it.playUrl\n                        // return title + \"$\" + play_url + urlencode(playUrl)\n                        return title + \"$\" + play_url + urlencode(playUrl + \"|\" + jo.platForm + \"|\" + jo.roomId)\n                    }).join(\"#\")\n                    playList.append(kplayList);\n                });\n                let vod_play_from = playFrom.join(\"$$$\");\n                let vod_play_url = playList.join(\"$$$\");\n                VOD[\"vod_play_from\"] = vod_play_from;\n                VOD[\"vod_play_url\"] = vod_play_url;\n            } else {\n                var d = [];\n                episodes = JSON.parse(request(\"http://live.yj1211.work/api/live/getRealUrl?platform=\" + jo.platForm + \"&roomId=\" + jo.roomId)).data; //单线路\n                var name = {\n                    \"OD\": \"原画\",\n                    \"FD\": \"流畅\",\n                    \"LD\": \"标清\",\n                    \"SD\": \"高清\",\n                    \"HD\": \"超清\",\n                    \"2K\": \"2K\",\n                    \"4K\": \"4K\",\n                    \"FHD\": \"全高清\",\n                    \"XLD\": \"极速\",\n                    \"SQ\": \"普通音质\",\n                    \"HQ\": \"高音质\"\n                };\n                Object.keys(episodes).forEach(function(key) {\n                    if (!/ayyuid|to/.test(key)) {\n                        d.push({\n                            title: name[key],\n                            url: episodes[key]\n                        })\n                    }\n                });\n                d.push(\n                    {\n                        title: \"解析1\",\n                        url: 'http://epg.cdn.loc.cc/' + jo.platForm +'/' + jo.roomId\n                    },\n                    {\n                        title: \"解析2\",\n                        url: \"https://www.aois.eu.org/live/\" + jo.platForm + \"/\" + jo.roomId\n                    },\n                    {\n                        title: \"解析3\",\n                        url: \"https://www.goodiptv.club/\" + jo.platForm + \"/\" + jo.roomId\n                    },\n                    // {\n                    //     title: \"解析4\",\n                    //     url: \"http://maomao.kandiantv.cn/\" + jo.platForm + \"1.php?id=\" + jo.roomId\n                    // },\n                    {\n                        title: \"解析5\",\n                        url: \"http://43.138.170.29:35455/\" + jo.platForm + \"/\" + jo.roomId\n                    },\n                    {\n                        title: \"解析6\",\n                        url: \"http://8.210.232.168/php/\" + jo.platForm + \".php?id=\" + jo.roomId\n                    }\n                );\n                if (/huya/.test(jo.platForm)) {\n                    d.push(\n                        {\n                            title: \"虎牙解析\",\n                            url: \"http://cfss.cc/cdn/hy/\" + jo.roomId + \".flv\"\n                        }\n                    );\n                }\n                VOD[\"vod_play_from\"] = \"选择画质\";\n                VOD[\"vod_play_url\"] = d.map(function(it) {\n                    return it.title + \"$\" + play_url + urlencode(it.url + \"|\" + jo.platForm + \"|\" + jo.roomId)\n                }).join(\"#\");\n                setResult(d);\n            }\n        } catch (e) {\n            log(\"获取二级详情页发生错误:\" + e.message);\n        }"
+   }
+  },
+  {
+   "id": "KOK影院",
+   "title": "KOK影院",
+   "host": "https://www.pzjzyy.com",
+   "searchUrl": "/kokso/page/fypage/wd/**.html",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        pdfh = jsp.pdfh;pdfa = jsp.pdfa;pd = jsp.pd;\n        var html = request(input, {\n            withHeaders: true\n        });\n        let json = JSON.parse(html);\n        let setCk = Object.keys(json).find(it => it.toLowerCase() === \"set-cookie\");\n        let cookie = setCk ? json[setCk].split(\";\")[0] : \"\";\n        fetch_params.headers.Cookie = cookie;\n        html = JSON.parse(html).body;\n        if (/检测中/.test(html)) {\n            html = request(input + \"?btwaf\" + html.match(/btwaf(.*?)\"/)[1], fetch_params)\n        }\n        let list = pdfa(html, \".movie-list-body.flex&&.vod-search-list\");\n        list.forEach(it => {\n            d.push({\n                title: pdfh(it, \".movie-title&&title\"),\n                desc: pdfh(it, \".meta:eq(0)&&Text\"),\n                pic_url: pd(it, \".movie-post-lazyload&&data-original\"),\n                url: pd(it, \"a&&href\")\n            })\n        });\n        setResult(d)"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh;pdfa = jsp.pdfa;pd = jsp.pd;\n        VOD = {};\n        var html = request(input, {\n            withHeaders: true\n        });\n        let json = JSON.parse(html);\n        let setCk = Object.keys(json).find((it) => it.toLowerCase() === \"set-cookie\");\n        let cookie = setCk ? json[setCk].split(\";\")[0] : \"\";\n        fetch_params.headers.Cookie = cookie;\n        html = JSON.parse(html).body;\n        if (/检测中/.test(html)) {\n            html = request(input + \"?btwaf\" + html.match(/btwaf(.*?)\"/)[1], fetch_params)\n        }\n        VOD.vod_name = pdfh(html, \"h1&&Text\");\n        VOD.type_name = pdfh(html, \".scroll-content&&a:eq(1)&&Text\");\n        VOD.vod_pic = pd(html, \".poster&&img&&src\");\n        VOD.vod_remarks = pdfh(html, \".cr3:eq(0)&&Text\");\n        VOD.vod_year = pdfh(html, \".scroll-content&&a:eq(2)&&Text\");\n        VOD.vod_area = pdfh(html, \".scroll-content&&a:eq(0)&&Text\");\n        VOD.vod_actor = pdfh(html, \".cr3.starLink&&Text\").replace(\"演员：\", \"\");\n        VOD.vod_director = pdfh(html, \".play-select:eq(2)&&p:eq(4)&&Text\").replace(\"导演:\", \"\");\n        VOD.vod_content = pdfh(html, \".detailsTxt&&Text\");\n        let playFrom = [];\n        let vod_tab_list = [];\n        let tabs = pdfa(html, \"body .swiper-wrapper&&a\");\n        tabs.forEach((it) => {\n            playFrom.push(pdfh(it, \"a&&Text\"))\n        });\n        for (let i = 0; i < playFrom.length; i++) {\n            let p1 = \".content_playlist:eq(#id)&&li\".replaceAll(\"#id\", i);\n            let new_vod_list = [];\n            let vodList = [];\n            try {\n                vodList = pdfa(html, p1)\n            } catch (e) {}\n            for (let i = 0; i < vodList.length; i++) {\n                let it = vodList[i];\n                new_vod_list.push(pdfh(it, \"body&&Text\").trim() + \"$\" + pd(it, \"a&&href\"))\n            }\n            let vlist = new_vod_list.join(\"#\");\n            vod_tab_list.push(vlist)\n        }\n        VOD.vod_play_from = playFrom.join(\"$$$\");\n        VOD.vod_play_url = vod_tab_list.join(\"$$$\");"
+   }
+  },
+  {
+   "id": "酷吧-磁",
+   "title": "酷吧[磁]",
+   "host": "https://www.kuba222.com",
+   "searchUrl": "/search/**-1.html",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nlet cookie=\"\";\nif (false){\nlet new_html=request(HOST, {withHeaders:true});\nlet json=JSON.parse(new_html);\nlet setCk=Object.keys(json).find(it=>it.toLowerCase()===\"set-cookie\");\nif (typeof setCk !== \"undefined\"){\n\tlet d=[];\n\tfor(const key in json[setCk]){\n\t\tif (typeof json[setCk][key] === \"string\"){\n\t\t\tlog(\"kuba header setCk key>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\" + json[setCk][key] + \" \" + (typeof json[setCk][key]));\n\t\t\td.push(json[setCk][key].split(\";\")[0]);\n\t\t}\n\t}\n\tcookie=d.join(\";\");\n}\nfetch_params.headers.Cookie=cookie;\nrule_fetch_params.headers.Cookie=cookie;\n}\nlog('kuba search cookie >>>>>>>>>>>>>>>>>>>>>' + cookie);\n\nlet params = 'wd='+ encodeURIComponent(KEY) + '&submit=';\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlet postData = {\n    body: params\n};\nObject.assign(_fetch_params, postData);\nlog(\"kuba search postData>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = post( HOST + '/index.php?m=vod-search', _fetch_params)\nsearch_html = search_html.replace(/<script>.*?<\\/script>/g,\"\");\n//log(\"kuba search result>>>>>>>>>>>>>>>\" + search_html.substring(4096));\nlet d=[];\nlet dlist = pdfa(search_html, 'li.activeclearfix');\nlog(\"kuba search dlist.length>>>>>>>>>>>>>\" + dlist.length);\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'a&&title');\n\tlet img = pd(it, 'a&&data-original', HOST);\n\tlet content = pdfh(it, 'a&&Text');\n\tlet desc = pdfh(it, 'div.detail&&Text');\n\tlet url = pd(it, 'a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t});\n});\ndlist = pdfa(search_html, 'li.active.clearfix');\nlog(\"kuba search dlist.length>>>>>>>>>>>>>\" + dlist.length);\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'a&&title');\n\tlet img = pd(it, 'a&&data-original', HOST);\n\tlet content = pdfh(it, 'a&&Text');\n\tlet desc = pdfh(it, 'div.detail&&Text');\n\tlet url = pd(it, 'a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t});\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet vodUrls=[];\ntry{\n\tvodUrls.push(html.match(/var GvodUrls1 *= *\"([^\"]*)\"/)[1]);\n\tvodUrls.push(html.match(/var GvodUrls2 *= *\"([^\"]*)\"/)[1]);\n\tvodUrls.push(html.match(/var GvodUrls3 *= *\"([^\"]*)\"/)[1]);\n\tvodUrls.push(html.match(/var GvodUrls4 *= *\"([^\"]*)\"/)[1]);\n\tvodUrls.push(html.match(/var GvodUrls5 *= *\"([^\"]*)\"/)[1]);\n}catch(e){\n}\nlet index=1;\nvodUrls.forEach(function (it) {\n\tTABS.push(\"磁力\"+index);\n\tindex = index + 1;\n});\nlog('kuba TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
    "id": "LIBVIO",
    "title": "LIBVIO",
    "host": "https://tv.libvio.cc",
@@ -623,6 +876,48 @@
    }
   },
   {
+   "id": "meow-tg-搜",
+   "title": "meow.tg[搜]",
+   "host": "https://meow.tg",
+   "searchUrl": "/api/results/query?page=fypage&perPage=20&keyword=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nlet newurl = rule.homeUrl + 'api/results/query?page=' + MY_PAGE+ '&perPage=20&keyword=' + encodeURIComponent(KEY);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlog(\"meow search param>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet new_html=request(newurl, _fetch_params);\nlet json=JSON.parse(new_html);\nlet d=[];\nfor(const it in json.finalList){\n\tif (json.finalList.hasOwnProperty(it)){\n\t\t//log(\"meow search it>>>>>>>>>>>>>>>\" + JSON.stringify(json.finalList[it]));\n\t\tlet text = json.finalList[it][\"results\"][\"text\"];\n\t\tlet high = json.finalList[it][\"results\"][\"highLight\"];\n\t\tif (/(www.aliyundrive.com|pan.quark.cn|www.alipan.com)/.test(text)){\n\t\t\ttext = text;\n\t\t}else if (/(www.aliyundrive.com|pan.quark.cn|www.alipan.com)/.test(high)){\n\t\t\ttext = high;\n\t\t}else{\n\t\t\ttext = \"\";\n\t\t}\n\t\tif (text.length>0){\n\t\t\tlet title = \"\";\n\t\t\tif (/.*名称(:|：)([^\\n]*)/.test(text)){\n\t\t\t\ttitle = text.match(/.*名称(:|：)([^\\n]*)/)[2].trim();\n\t\t\t}\n\t\t\tlet content = \"\";\n\t\t\tif (/.*描述(:|：)([^\\n]*)/.test(text)){\n\t\t\t\tcontent = text.match(/.*描述(:|：)([^\\n]*)/)[2].trim();\n\t\t\t}\n\t\t\tlet desc = json.finalList[it][\"source\"][\"name_zh\"];\n\t\t\tlet img = json.finalList[it][\"source\"][\"avatar\"];\n\t\t\tlet matches = text.match(/(www.aliyundrive.com|pan.quark.cn|www.alipan.com)([\\/0-9a-zA-Z\\+\\-_]*)/);\n\t\t\tlet burl = \"https://\" + matches[1] + matches[2];\n\t\t\tif (title.includes(KEY)){\n\t\t\t\tlog(\"meow search title,url,img>>>>>>>>>>>>>>>\" + title + \",[\" + burl + \"], \" + img);\n\t\t\t\tif (searchObj.quick === true){\n\t\t\t\t\ttitle = KEY;\n\t\t\t\t}\n\t\t\t\td.push({\n\t\t\t\t\ttitle:title,\n\t\t\t\t\timg:img,\n\t\t\t\t\tcontent:content,\n\t\t\t\t\tdesc:desc,\n\t\t\t\t\turl:'push://'+burl\n\t\t\t\t});\n\t\t\t}\n\t\t}\n\t}\n}\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "VOD.vod_play_from = \"雲盤\";\nVOD.vod_remarks = detailUrl;\nVOD.vod_actor = \"沒有二級，只有一級鏈接直接推送播放\";\nVOD.vod_content = MY_URL;\nVOD.vod_play_url = \"雲盤$\" + detailUrl;"
+   }
+  },
+  {
+   "id": "MP4电影-磁",
+   "title": "MP4电影[磁]",
+   "host": "https://www.mp4us.com",
+   "searchUrl": "/search/**-1.html",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nif (rule_fetch_params.headers.Cookie.startsWith(\"http\")){\n\trule_fetch_params.headers.Cookie=fetch(rule_fetch_params.headers.Cookie);\n\tlet cookie = rule_fetch_params.headers.Cookie;\n\tsetItem(RULE_CK, cookie);\n};\nlog('mp4us seach cookie>>>>>>>>>>>>>' + rule_fetch_params.headers.Cookie);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\n//log(\"mp4us search params>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = request( HOST + '/search/' + encodeURIComponent(KEY) + '-1.html', _fetch_params)\n//log(\"mp4us search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\n//'div#list_all li;img.lazy&&alt;img.lazy&&src;div.text_info h2&&Text;a&&href;p.info&&Text',\nlet dlist = pdfa(search_html, 'div#list_all li');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'img.lazy&&alt');\n\tif (title.includes(KEY)){\n\t\tif (searchObj.quick === true){\n\t\t\ttitle = KEY;\n\t\t}\n\t\tlet img = pd(it, 'img.lazy&&src', HOST);\n\t\tlet content = pdfh(it, 'div.text_info h2&&Text');\n\t\tlet desc = pdfh(it, 'p.info&&Text');\n\t\tlet url = pd(it, 'a&&href', HOST);\n\t\td.push({\n\t\t\ttitle:title,\n\t\t\timg:img,\n\t\t\tcontent:content,\n\t\t\tdesc:desc,\n\t\t\turl:url\n\t\t\t})\n\t}\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'ul.down-list&&li a');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\nlog('mp4us TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
    "id": "NT动漫",
    "title": "NT动漫",
    "host": "http://www.ntdm8.com",
@@ -647,6 +942,27 @@
     "lists": ".movurl:eq(#id)&&li",
     "list_text": "a&&Text",
     "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "奇妙搜-夸",
+   "title": "奇妙搜[夸]",
+   "host": "https://www.magicalsearch.top",
+   "searchUrl": "/api/pshou/getData?type=%E9%98%BF%E9%87%8C%E7%BD%91%E7%9B%98&word=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let new_html=request(input);\n//log(\"qimiao search result>>>>>>>>>>>>>>>\" + new_html);\nlet json=JSON.parse(JSON.parse(new_html));\njson = json.result.items;\nlet d=[];\nfor(const it in json){\n\tif (json.hasOwnProperty(it)){\n\t\tlog(\"qimiao search it>>>>>>>>>>>>>>>\" + JSON.stringify(json[it]));\n\t\tif (json[it].title.includes(KEY)){\t\t\n\t\t\td.push({\n\t\t\t\ttitle:json[it].title,\n\t\t\t\timg:'',\n\t\t\t\tcontent:json[it].content.title,\n\t\t\t\tdesc:json[it].insert_time,\n\t\t\t\turl:'push://'+json[it].page_url\n\t\t\t\t});\n\t\t}\n\t}\n}\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "utf-8",
+   "detailUrl": "",
+   "detail": {
+    "replay": "VOD.vod_play_from = \"網盤\";\nVOD.vod_remarks = detailUrl;\nVOD.vod_actor = \"沒有二級，只有一級鏈接直接推送播放\";\nVOD.vod_content = MY_URL;\nVOD.vod_play_url = \"播放$\" + detailUrl;"
    }
   },
   {
@@ -697,6 +1013,27 @@
    }
   },
   {
+   "id": "UM电影-V2",
+   "title": "UM电影[V2]",
+   "host": "https://www.umkan.cc/mogai_api.php/v1.vod",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "voflix",
    "title": "voflix",
    "host": "https://www.voflix.me",
@@ -713,6 +1050,69 @@
    "encoding": "",
    "detailUrl": "/detail/fyid.html",
    "detail": null
+  },
+  {
+   "id": "新版6V-磁",
+   "title": "新版6V[磁]",
+   "host": "http://www.xb6v.com",
+   "searchUrl": "/e/search/index.php#tempid=1&tbname=article&mid=1&dopost=search&submit=&keyborad=**;post",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nlet params = 'show=title&tempid=1&tbname=article&mid=1&dopost=search&submit=&keyboard=' + encodeURIComponent(KEY);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlet postData = {\n    method: \"POST\",\n    body: params\n};\ndelete(_fetch_params.headers['Content-Type']);\nObject.assign(_fetch_params, postData);\nlog(\"xb6v search postData>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = request( HOST + '/e/search/index.php', _fetch_params, true);\n//log(\"xb6v search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\nlet dlist = pdfa(search_html, 'div.mainleft&&ul#post_container&&li');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'div.thumbnail img&&alt').replace( /(<([^>]+)>)/ig, '');\n\tif (searchObj.quick === true){\n\t\tif (false && title.includes(KEY)){\n\t\t\ttitle = KEY;\n\t\t}\n\t}\n\tlet img = pd(it, 'div.thumbnail img&&src', HOST);\n\tlet content = pdfh(it, 'div.article div.entry_post&&Text');\n\tlet desc = pdfh(it, 'div.info&&span.info_date&&Text');\n\tlet url = pd(it, 'div.thumbnail&&a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t});\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'div#post_content table tbody tr a');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nlet tabm3u8 = [];\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (false){\nd = pdfa(html, 'div:has(>div#post_content) div.widget:has(>h3)');\nd.forEach(function(it) {\n\ttabm3u8.push(pdfh(it, 'h3&&Text'));\n});\n}\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntabm3u8.forEach(function(it){\n\tTABS.push(it);\n});\nlog('xb6v TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "校长影视-云盘",
+   "title": "校长影视[云盘]",
+   "host": "https://xzys.fun",
+   "searchUrl": "/search.html?keyword=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nif (rule_fetch_params.headers.Cookie.startsWith(\"http\")){\n\trule_fetch_params.headers.Cookie=fetch(rule_fetch_params.headers.Cookie);\n\tlet cookie = rule_fetch_params.headers.Cookie;\n\tsetItem(RULE_CK, cookie);\n};\nlog('xzys seach cookie>>>>>>>>>>>>>' + rule_fetch_params.headers.Cookie);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\nlog(\"xzys search params>>>>>>>>>>>>>>>\" + JSON.stringify(_fetch_params));\nlet search_html = request( HOST + '/search.html?keyword=' + encodeURIComponent(KEY), _fetch_params)\n//log(\"xzys search result>>>>>>>>>>>>>>>\" + search_html);\nlet d=[];\nlet dlist = pdfa(search_html, 'div.container div.row div.list-boxes');\ndlist.forEach(function(it){\n\tlet title = pdfh(it, 'h2 a img&&alt');\n\tif (searchObj.quick === true){\n\t\tif (title.includes(KEY)){\n\t\t\ttitle = KEY;\n\t\t}\n\t}\n\tlet img = pd(it, 'h2 a img&&src', HOST);\n\tlet content = pdfh(it, 'p.text_p&&Text');\n\tlet desc = pdfh(it, 'div.list-actions&&Text'); //remark\n\tlet url = pd(it, 'h2 a&&href', HOST);\n\td.push({\n\t\ttitle:title,\n\t\timg:img,\n\t\tcontent:content,\n\t\tdesc:desc,\n\t\turl:url\n\t\t})\n});\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nTABS=[]\nlet d = pdfa(html, 'div.container div.row a');\nlet tabsa = [];\nlet tabsq = [];\nlet tabsm = false;\nlet tabse = false;\nd.forEach(function(it) {\n\tlet burl = pdfh(it, 'a&&href');\n\tif (burl.startsWith(\"https://www.aliyundrive.com/s/\") || burl.startsWith(\"https://www.alipan.com/s/\")){\n\t\ttabsa.push(\"阿里雲盤\");\n\t}else if (burl.startsWith(\"https://pan.quark.cn/s/\")){\n\t\ttabsq.push(\"夸克網盤\");\n\t}else if (burl.startsWith(\"magnet\")){\n\t\ttabsm = true;\n\t}else if (burl.startsWith(\"ed2k\")){\n\t\ttabse = true;\n\t}\n});\nif (tabsm === true){\n\tTABS.push(\"磁力\");\n}\nif (tabse === true){\n\tTABS.push(\"電驢\");\n}\nif (false && tabsa.length + tabsq.length > 1){\n\tTABS.push(\"選擇右側綫路\");\n}\nlet tmpIndex;\ntmpIndex=1;\ntabsa.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\ntmpIndex=1;\ntabsq.forEach(function(it){\n\tTABS.push(it + tmpIndex);\n\ttmpIndex = tmpIndex + 1;\n});\nlog('xzys TABS >>>>>>>>>>>>>>>>>>' + TABS);"
+   }
+  },
+  {
+   "id": "人人影视-搜",
+   "title": "人人影视[搜]",
+   "host": "https://yyets.click",
+   "searchUrl": "*",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh=jsp.pdfh;pdfa=jsp.pdfa;pd=jsp.pd;\nif (rule_fetch_params.headers.Cookie.startsWith(\"http\")){\n\trule_fetch_params.headers.Cookie=fetch(rule_fetch_params.headers.Cookie);\n\tlet cookie = rule_fetch_params.headers.Cookie;\n\tsetItem(RULE_CK, cookie);\n};\nlog('yyets search cookie>>>>>>>>>>>>>>>' + rule_fetch_params.headers.Cookie);\nlet _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\n_fetch_params.headers.Referer = 'http://yyets.click/search?keyword=' + encodeURIComponent(KEY) + '&type=default';\nlog('yyets search params>>>>>>>>>>>>>>>' + JSON.stringify(_fetch_params));\nlet new_html=request(rule.homeUrl + 'api/resource?keyword=' + encodeURIComponent(KEY) + '&type=default', _fetch_params);\n//log(\"yyets search result>>>>>>>>>>>>>>>\" + new_html);\nlet json=JSON.parse(new_html);\nlet d=[];\nfor(const it in json.comment){\n\tif (json.comment.hasOwnProperty(it)){\n\t\tlog(\"yyets search it>>>>>>>>>>>>>>>\" + JSON.stringify(json.comment[it]));\n\t\tif (/(www.aliyundrive.com|pan.quark.cn|www.alipan.com)/.test(json.comment[it].comment)){\n\t\t\tlet its = json.comment[it].comment.split(\"\\n\");\n\t\t\tlet i=0;\n\t\t\twhile(i<its.length){\n\t\t\t\tlet title=its[i].trim().replaceAll(/\\s+/g,\" \");\n\t\t\t\tif (title.length==0){\n\t\t\t\t\ti++;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tlet urls=[];\n\t\t\t\tlog(\"yyets search title>>>>>>>>>>>>>>>\" + title);\n\t\t\t\twhile(++i<its.length){\n\t\t\t\t\tlog(\"yyets search url>>>>>>>>>>>>>>>\" + its[i]);\n\t\t\t\t\tlet burl = its[i].trim().split(\" \")[0];\n\t\t\t\t\tif (burl.length==0){\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (burl.includes(\"https://\")){\n\t\t\t\t\t\turls.push(\"https:\"+burl.split(\"https:\")[1]);\n\t\t\t\t\t}else{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif (urls.length>0){\n\t\t\t\t\tlog(\"yyets search title,urls>>>>>>>>>>>>>>>\" + title + \",[\" + JSON.stringify(urls) + \"]\");\n\t\t\t\t\tif (title.includes(KEY)){\n\t\t\t\t\t\turls.forEach(function (url) {\n\t\t\t\t\t\t\td.push({\n\t\t\t\t\t\t\t\ttitle:title,\n\t\t\t\t\t\t\t\timg:'',\n\t\t\t\t\t\t\t\tcontent:json.comment[it].comment,\n\t\t\t\t\t\t\t\tdesc:json.comment[it].date,\n\t\t\t\t\t\t\t\turl:'push://'+url\n\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\nsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "VOD.vod_play_from = \"雲盤\";\nVOD.vod_remarks = detailUrl;\nVOD.vod_actor = \"沒有二級，只有一級鏈接直接推送播放\";\nVOD.vod_content = MY_URL;\nVOD.vod_play_url = \"雲盤$\" + detailUrl;"
+   }
   },
   {
    "id": "两个BT",
@@ -820,6 +1220,27 @@
    }
   },
   {
+   "id": "优酷",
+   "title": "优酷",
+   "host": "https://www.%79%6f%75%6b%75.com",
+   "searchUrl": "https://search.%79%6f%75%6b%75.com/api/search?pg=fypage&keyword=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        let html = request(input);\n        let json = JSON.parse(html);\n\n        let searchKeyword = '';\n        if (input.includes('keyword=')) {\n            searchKeyword = input.split('keyword=')[1].split('&')[0];\n            searchKeyword = decodeURIComponent(searchKeyword);\n        }\n\n        let titleFilterConfig = {\n            enabled: true,\n            keywords: ['精彩', '花絮', '预告', '晚会', '揭秘', '解说', '《', '解读', '动态漫', '9528', '杂谈', '十六部电影实验短片集', '片断', '公益', '音频'],\n            caseSensitive: false,\n            exactMatch: false\n        };\n\n        let contentFilterConfig = {\n            enabled: true,\n            keywords: ['游戏', '纪录片', '音频'],\n            caseSensitive: false,\n            exactMatch: false\n        };\n\n        let keywordMatchConfig = {\n            enabled: true,\n            matchType: 'contains',\n            caseSensitive: false\n        };\n\n        json.pageComponentList.forEach(function(it) {\n            if (it.hasOwnProperty(\"commonData\")) {\n                it = it.commonData;\n\n                let item = {\n                    title: it.titleDTO.displayName || '',\n                    img: it.posterDTO.vThumbUrl,\n                    desc: it.stripeBottom || '',\n                    content: (it.updateNotice || '') + \" \" + (it.feature || ''),\n                    url: \"https://search.youku.com/api/search?appScene=show_episode&showIds=\" + it.showId + \"&appCaller=h5\"\n                };\n\n                let titleFiltered = false;\n                if (titleFilterConfig.enabled && titleFilterConfig.keywords.length > 0) {\n                    for (let keyword of titleFilterConfig.keywords) {\n                        let titleText = item.title;\n                        let filterKeyword = keyword;\n\n                        if (!titleFilterConfig.caseSensitive) {\n                            titleText = titleText.toLowerCase();\n                            filterKeyword = filterKeyword.toLowerCase();\n                        }\n\n                        if (titleFilterConfig.exactMatch) {\n                            if (titleText === filterKeyword) {\n                                titleFiltered = true;\n                                break;\n                            }\n                        } else {\n                            if (titleText.includes(filterKeyword)) {\n                                titleFiltered = true;\n                                break;\n                            }\n                        }\n                    }\n                }\n\n                let contentFiltered = false;\n                if (contentFilterConfig.enabled && contentFilterConfig.keywords.length > 0) {\n                    for (let keyword of contentFilterConfig.keywords) {\n                        let contentText = item.content;\n                        let filterKeyword = keyword;\n\n                        if (!contentFilterConfig.caseSensitive) {\n                            contentText = contentText.toLowerCase();\n                            filterKeyword = filterKeyword.toLowerCase();\n                        }\n\n                        if (contentFilterConfig.exactMatch) {\n                            if (contentText === filterKeyword) {\n                                contentFiltered = true;\n                                break;\n                            }\n                        } else {\n                            if (contentText.includes(filterKeyword)) {\n                                contentFiltered = true;\n                                break;\n                            }\n                        }\n                    }\n                }\n\n                let keywordMatched = true;\n                if (keywordMatchConfig.enabled && searchKeyword) {\n                    let titleText = item.title;\n                    let searchKey = searchKeyword;\n\n                    if (!keywordMatchConfig.caseSensitive) {\n                        titleText = titleText.toLowerCase();\n                        searchKey = searchKey.toLowerCase();\n                    }\n\n                    if (keywordMatchConfig.matchType === 'exact') {\n                        keywordMatched = (titleText === searchKey);\n                    } else if (keywordMatchConfig.matchType === 'contains') {\n                        keywordMatched = titleText.includes(searchKey);\n                    } else if (keywordMatchConfig.matchType === 'any') {\n                        let keywords = searchKey.split(/\\s+/);\n                        keywordMatched = keywords.some(keyword => titleText.includes(keyword));\n                    }\n                }\n\n                if (!titleFiltered && !contentFiltered && keywordMatched) {\n                    d.push(item);\n                }\n            }\n        });\n\n        setResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "var d = [];\n        VOD = {};\n        let html = request(input);\n        let json = JSON.parse(html);\n        if (/keyword/.test(input)) {\n            input = \"https://search.youku.com/api/search?appScene=show_episode&showIds=\" + json.pageComponentList[0].commonData.showId;\n            json = JSON.parse(fetch(MY_URL, fetch_params))\n        }\n        let video_lists = json.serisesList;\n        var name = json.sourceName;\n        if (/优酷/.test(name) && video_lists.length > 0) {\n            let ourl = \"https://v.youku.com/v_show/id_\" + video_lists[0].videoId + \".html\";\n            let _img = video_lists[0].thumbUrl;\n            let html = fetch(ourl, {\n                headers: {\n                    Referer: \"https://v.youku.com/\",\n                    \"User-Agent\": PC_UA\n                }\n            });\n            let json = /__INITIAL_DATA__/.test(html) ? html.split(\"window.__INITIAL_DATA__ =\")[1].split(\";\")[0] : \"{}\";\n            if (json === \"{}\") {\n                VOD.vod_pic = _img;\n                VOD.vod_name = video_lists[0].title.replace(/(\\d+)/g, \"\");\n                VOD.vod_content = \"触发了优酷人机验证,本次未获取详情,但不影响播放(\" + ourl + \")\"\n            } else {\n                try {\n                    json = JSON.parse(json);\n                    let data = json.data.data;\n                    let data_extra = data.data.extra;\n                    let img = data_extra.showImgV;\n                    let model = json.data.model;\n                    let m = model.detail.data.nodes[0].nodes[0].nodes[0].data;\n                    let _type = m.showGenre;\n                    let _desc = m.updateInfo || m.subtitle;\n                    let JJ = m.desc;\n                    let _title = m.introTitle;\n                    VOD.vod_pic = img;\n                    VOD.vod_name = _title;\n                    VOD.vod_type = _type;\n                    VOD.vod_remarks = _desc;\n                    VOD.vod_content = JJ\n                } catch (e) {\n                    log(\"海报渲染发生错误:\" + e.message);\n                    print(json);\n                    VOD.vod_remarks = name\n                }\n            }\n        }\n        if (!/优酷/.test(name)) {\n            VOD.vod_content = \"非自家播放源,暂无视频简介及海报\";\n            VOD.vod_remarks = name\n        }\n\n        function adhead(url) {\n            return urlencode(url)\n        }\n\n        play_url = play_url.replace(\"&play_url=\", \"&type=json&play_url=\");\n        video_lists.forEach(function(it) {\n            let url = \"https://v.youku.com/v_show/id_\" + it.videoId + \".html\";\n            if (it.thumbUrl) {\n                d.push({\n                    desc: it.showVideoStage ? it.showVideoStage.replace(\"期\", \"集\") : it.displayName,\n                    pic_url: it.thumbUrl,\n                    title: it.title,\n                    url: play_url + adhead(url)\n                })\n            } else if (name !== \"优酷\") {\n                d.push({\n                    title: it.displayName ? it.displayName : it.title,\n                    url: play_url + adhead(it.url)\n                })\n            }\n        });\n        VOD.vod_play_from = name;\n        VOD.vod_play_url = d.map(function(it) {\n                return it.title + \"$\" + it.url\n            })\n            .join(\"#\");"
+   }
+  },
+  {
    "id": "免费看",
    "title": "免费看",
    "host": "https://qzy998-1.ysgq.xyz",
@@ -865,6 +1286,34 @@
    "detailUrl": "/play/fyid",
    "detail": {
     "sniff": true
+   }
+  },
+  {
+   "id": "六月听书",
+   "title": "六月听书",
+   "host": "http://m.6yueting.com",
+   "searchUrl": "/search/index/search?content=**&type=1&pageNum=fypage&pageSize=40",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d=[];let MY_HOME=\"http://m.6yueting.com\";let html=request(input);html=JSON.parse(html);let list=html.data.content;list.forEach(function(it){d.push({title:it.name.replace(/<.*?>/g,\"\"),img:\"http://img.6yueting.com:20001/\"+it.coverUrlLocal,url:MY_HOME+\"/list/\"+it.code,desc:it.cdate,content:it.descXx.replace(/&nbsp;/g,\"\")})});setResult(d);"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "title": ".book-title&&Text;.text:eq(0)&&Text",
+    "img": ".img&&src",
+    "desc": ".text:eq(3)&&Text;;;.text:eq(1)&&Text;.text:eq(2)&&Text",
+    "content": ".book-intro&&Text",
+    "tabs": ".operate-bar&&.total-num",
+    "lists": ".book-list:eq(#id)&&.list-item",
+    "list_text": "a&&Text",
+    "list_url": "a&&href"
    }
   },
   {
@@ -923,6 +1372,46 @@
    }
   },
   {
+   "id": "凌云影视",
+   "title": "凌云影视",
+   "host": "https://www.lyys8.com",
+   "searchUrl": "/rss/index.xml?wd=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh = jsp.pdfh, pdfa = jsp.pdfa, pd = jsp.pd;\n\t\tlet d = [];\n\t\tvar html = request(input);\n\t\tlet list = pdfa(html, \"rss&&item\");\n\t\tfor (var i = 0; i < list.length; i++) {\n\t\t\tvar title = list[i].match(/\\<title\\>(.*?)\\<\\/title\\>/)[1];\n\t\t\tvar desc = pdfh(list[i], 'description&&Text');\n\t\t\tvar cont = pdfh(list[i], 'pubdate&&Text');\n\t\t\tvar url = list[i].match(/\\<link\\>(.*?)\\n/)[1];\n\t\t\td.push({\n\t\t\t\ttitle: title,\n\t\t\t\tdesc: desc,\n\t\t\t\tcontent: cont,\n\t\t\t\turl: url\n\t\t\t})\n\t\t}\n\t\tsetResult(d)"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
+   "id": "刺桐-V2",
+   "title": "刺桐[V2]",
+   "host": "http://cms.cttv.vip/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'feifan': '非凡2',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'hhyun': '豪华2',\n\t\t\t\t'kbm3u8': '快播',\n\t\t\t\t'hym3u8': '虎牙',\n\t\t\t\t'leshi': '乐视'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('leshi' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('feifan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "剧迷su",
    "title": "剧迷su",
    "host": "https://gimy.su",
@@ -977,6 +1466,27 @@
    }
   },
   {
+   "id": "北极狐-V2",
+   "title": "北极狐[V2]",
+   "host": "https://www.kuin.one/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "华乐影院",
    "title": "华乐影院",
    "host": "https://www.huale.org",
@@ -993,6 +1503,27 @@
    "encoding": "",
    "detailUrl": "/voddetail/fyid.html",
    "detail": null
+  },
+  {
+   "id": "南瓜影视",
+   "title": "南瓜影视",
+   "host": "http://ys.changmengyun.com",
+   "searchUrl": "/api.php/provide/search_result_more?app=ylys&video_name=**&pageSize=20&tid=0&imei=c431ea542cee9679&page=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        let html = request(input, {\n            headers: getHeaders(input)\n        });\n        html = JSON.parse(html);\n        html.data.forEach(function(it) {\n            d.push({\n                title: it.video_name,\n                img: it.img,\n                desc: it.qingxidu + '/' + it.category,\n                url: it.id,\n                content: it.blurb\n            })\n        });\n        setResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/api.php/provide/vod_detail?app=ylys&imei=c431ea542cee9679&id=fyid",
+   "detail": {
+    "replay": "var d = [];\n        VOD = {\n            vod_id: input.split('id=')[1]\n        };\n        try {\n            let html = request(input, {\n                headers: getHeaders(input)\n            });\n            html = JSON.parse(html);\n            let node = html.data;\n            VOD = {\n                vod_name: node['name'],\n                vod_pic: node['img'],\n                type_name: node['type'],\n                vod_year: node['year'],\n                vod_remarks: '更新至: ' + node['msg'] + ' / 评分: ' + node['score'],\n                vod_content: node['info'].strip()\n            };\n            let episodes = node.player_info;\n            let playMap = {};\n            if (typeof play_url === 'undefined') {\n                var play_url = ''\n            }\n            episodes.forEach(function(ep) {\n                let playurls = ep['video_info'];\n                playurls.forEach(function(playurl) {\n                    let source = ep['show'];\n                    if (!playMap.hasOwnProperty(source)) {\n                        playMap[source] = []\n                    }\n                    playMap[source].append(playurl['name'].strip() + '$' + play_url + urlencode(playurl['url']))\n                })\n            });\n            let playFrom = [];\n            let playList = [];\n            Object.keys(playMap)\n                .forEach(function(key) {\n                    playFrom.append(key);\n                    playList.append(playMap[key].join('#'))\n                });\n            let vod_play_from = playFrom.join('$$$');\n            let vod_play_url = playList.join('$$$');\n            VOD['vod_play_from'] = vod_play_from;\n            VOD['vod_play_url'] = vod_play_url\n        } catch (e) {\n            log('获取二级详情页发生错误:' + e.message)\n        }"
+   }
   },
   {
    "id": "博看听书",
@@ -1012,6 +1543,90 @@
    "detailUrl": "/voice/album/units?album_id=fyid&page=1&num=200&order=1",
    "detail": {
     "replay": "let d = [];\n        VOD = {\n            vod_url: input,\n            vod_name: \"\",\n            vod_actor: \"\",\n            vod_year: \"\",\n            vod_director: \"\"\n        };\n        let playlists = [];\n        let data = JSON.parse(request(input)).data;\n        VOD.vod_name = data.list[0].id;\n        VOD.vod_actor = \"▶️创建于\" + data.list[0].created_at;\n        VOD.vod_year = data.list[0].created_at.split(\"-\")[0];\n        VOD.vod_director = \"▶️更新于\" + data.list[0].updated_at;\n        let total = data.total;\n        playlists = data.list;\n        if (total > 200) {\n            for (let i = 2; i < total / 200 + 1; i++) {\n                let listUrl = input.split(\"&\")[0] + \"&page=\" + i + \"&num=200&order=1\";\n                let data = JSON.parse(request(listUrl)).data;\n                playlists = playlists.concat(data.list)\n            }\n        }\n        playlists.forEach(function(it) {\n            d.push({\n                title: it.title,\n                url: it.file\n            })\n        });\n        VOD.vod_play_from = \"bookan\";\n        VOD.vod_play_url = d.map(function(it) {\n            return it.title + \"$\" + it.url\n        }).join(\"#\");"
+   }
+  },
+  {
+   "id": "吼吼-V2",
+   "title": "吼吼[V2]",
+   "host": "https://hoho.tv/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.replace('www.hoho.tv','i.wudiyun.cn'),\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic.replace('www.hoho.tv','i.wudiyun.cn'),\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "咕噜-V2",
+   "title": "咕噜[V2]",
+   "host": "https://w.996w.top/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "哔哩影视",
+   "title": "哔哩影视",
+   "host": "https://api.bilibili.com",
+   "searchUrl": "/x/web-interface/search/type?keyword=**&page=fypage&search_type=",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let url1=input+\"media_bangumi\";let url2=input+\"media_ft\";let html=request(url1);let msg=JSON.parse(html).message;if(msg!==\"0\"){VODS=[{vod_name:KEY+\"➢\"+msg,vod_id:\"no_data\",vod_remarks:\"别点,缺少bili_cookie\",vod_pic:\"https://ghproxy.net/https://raw.githubusercontent.com/hjdhnx/dr_py/main/404.jpg\"}]}else{let jo1=JSON.parse(html).data;html=request(url2);let jo2=JSON.parse(html).data;let videos=[];let vodList=[];if(jo1[\"numResults\"]===0){vodList=jo2[\"result\"]}else if(jo2[\"numResults\"]===0){vodList=jo1[\"result\"]}else{vodList=jo1[\"result\"].concat(jo2[\"result\"])}vodList.forEach(function(vod){let aid=(vod[\"season_id\"]+\"\").trim();let title=KEY+\"➢\"+vod[\"title\"].trim().replace('<em class=\"keyword\">',\"\").replace(\"</em>\",\"\");let img=vod[\"cover\"].trim();let remark=vod[\"index_show\"];videos.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})});VODS=videos}"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/pgc/view/web/season?season_id=fyid",
+   "detail": {
+    "replay": "function zh(num){let p=\"\";if(Number(num)>1e8){p=(num/1e8).toFixed(2)+\"亿\"}else if(Number(num)>1e4){p=(num/1e4).toFixed(2)+\"万\"}else{p=num}return p}let html=request(input);let jo=JSON.parse(html).result;let id=jo[\"season_id\"];let title=jo[\"title\"];let pic=jo[\"cover\"];let areas=jo[\"areas\"][0][\"name\"];let typeName=jo[\"share_sub_title\"];let date=jo[\"publish\"][\"pub_time\"].substr(0,4);let dec=jo[\"evaluate\"];let remark=jo[\"new_ep\"][\"desc\"];let stat=jo[\"stat\"];let status=\"弹幕: \"+zh(stat[\"danmakus\"])+\"　点赞: \"+zh(stat[\"likes\"])+\"　投币: \"+zh(stat[\"coins\"])+\"　追番追剧: \"+zh(stat[\"favorites\"]);let score=jo.hasOwnProperty(\"rating\")?\"评分: \"+jo[\"rating\"][\"score\"]+\"　\"+jo[\"subtitle\"]:\"暂无评分\"+\"　\"+jo[\"subtitle\"];let vod={vod_id:id,vod_name:title,vod_pic:pic,type_name:typeName,vod_year:date,vod_area:areas,vod_remarks:remark,vod_actor:status,vod_director:score,vod_content:dec};let ja=jo[\"episodes\"];let playurls1=[];let playurls2=[];ja.forEach(function(tmpJo){let eid=tmpJo[\"id\"];let cid=tmpJo[\"cid\"];let link=tmpJo[\"link\"];let part=tmpJo[\"title\"].replace(\"#\",\"-\")+\" \"+tmpJo[\"long_title\"];playurls1.push(part+\"$\"+eid+\"_\"+cid);playurls2.push(part+\"$\"+link)});let playUrl=playurls1.join(\"#\")+\"$$$\"+playurls2.join(\"#\");vod[\"vod_play_from\"]=\"B站$$$bilibili\";vod[\"vod_play_url\"]=playUrl;VOD=vod;"
+   }
+  },
+  {
+   "id": "哔哩直播",
+   "title": "哔哩直播",
+   "host": "https://api.live.bilibili.com",
+   "searchUrl": "https://api.bilibili.com/x/web-interface/search/type?search_type=live&keyword=**&page=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let html=request(input);let msg=JSON.parse(html).message;if(msg!==\"0\"){VODS=[{vod_name:KEY+\"➢\"+msg,vod_id:\"no_data\",vod_remarks:\"别点,缺少bili_cookie\",vod_pic:\"https://ghproxy.net/https://raw.githubusercontent.com/hjdhnx/dr_py/main/404.jpg\"}]}else{let videos=[];let vodList=JSON.parse(html).data.result.live_room;vodList.forEach(function(vod){let aid=vod[\"roomid\"];let title=\"直播间：\"+vod[\"title\"].replace('<em class=\"keyword\">',\"\").replace(\"</em>\",\"\");let img=\"https:\"+vod[\"user_cover\"];let remark=vod[\"watched_show\"][\"text_small\"]+\"  \"+vod[\"uname\"];videos.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})});VODS=videos}"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "https://live.bilibili.com/fyid",
+   "detail": {
+    "replay": "let aid=input.match(/\\/(\\d+)/)[1];log(aid);let html=request('https://api.live.bilibili.com/room/v1/Room/get_info?room_id='+aid);let jo=JSON.parse(html).data;let title=jo['title'];let pic=jo['keyframe'];let desc=jo['description'];let dire=jo['uid'];let typeName=jo['area_name'];let remark='在线人数:'+jo['online'];let vod={vod_id:aid,vod_name:title,vod_pic:pic,type_name:typeName,vod_area:'bililivedanmu',vod_remarks:remark,vod_actor:'直播间id-'+aid,vod_director:dire,vod_content:desc};vod['vod_play_from']='B站';vod['vod_play_url']='flv线路原画$platform=web&quality=4_'+aid+'#flv线路高清$platform=web&quality=3_'+aid+'#h5线路原画$platform=h5&quality=4_'+aid+'#h5线路高清$platform=h5&quality=3_'+aid;VOD=vod;"
    }
   },
   {
@@ -1059,6 +1674,27 @@
    "detailUrl": "",
    "detail": {
     "sniff": true
+   }
+  },
+  {
+   "id": "喵次元-APP",
+   "title": "喵次元[APP]",
+   "host": "https://cym.zhui.la/api.php",
+   "searchUrl": "?hpindigo=**&page=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let page=input.split(\"&\")[1].split(\"=\")[1];\n\tlog(page);\n\tvar json2 = '{\"vod_year\":\"\",\"limit\":\"20\",\"orderby\":\"up\",\"vod_area\":\"\",\"vod_class\":\"\",\"page\":\"'+page+'\",\"versionName\":\"5.6.9\",\"uuid\":\"9cc01079c64e2495\",\"version\":\"4835d0a2\",\"vod_name\":\"'+KEY+'\",\"versionCode\":\"35\",\"ctime\":\"'+getTime()+'\"}';\n\tlet url=\"https://cym.zhui.la/api.php/video/get_list\";\n\tlet jo = posturl(url,json2);\n    var d=[];\n    jo.data.list.forEach(function(it){\n    d.push({\n    title:it.vod_name,\n    img:it.vod_pic,\n    desc:it.vod_remarks,\n    url:it.vod_id})\n    });\n    setResult(d);"
+   },
+   "timeout": 10000,
+   "encoding": "",
+   "detailUrl": "?ids=",
+   "detail": {
+    "replay": "log(orId);\n\tvar json2 = '{\"vod_id\":\"'+orId+'\",\"versionName\":\"5.6.9\",\"uuid\":\"3899af59c0b12b98\",\"version\":\"4835d0a2\",\"versionCode\":\"35\",\"ctime\":\"'+getTime()+'\"}';\n\tlog(json2);\n\tlet url=\"https://cym.zhui.la/api.php/video/get_detail\";\n\tlet jo = posturl(url,json2);\n\tlet node = jo.data;\n\tVOD = {\n\t\tvod_id: node[\"vod_id\"],\n\t\tvod_name: node[\"vod_name\"],\n\t\tvod_pic: node[\"vod_pic\"],\n\t\ttype_name: node[\"vod_class\"],\n\t\tvod_year: node[\"vod_year\"],\n\t\tvod_area: node[\"vod_area\"],\n\t\tvod_remarks: node[\"vod_remarks\"],\n\t\tvod_actor: node[\"vod_actor\"],\n\t\tvod_director: node[\"vod_director\"],\n\t\tvod_content: node[\"vod_content\"]\n\t};\n\tlet episodes = node.player;\n\tlet playMap = {};\n\tepisodes.forEach(function(ep) {\n\t\tlet playurls = ep[\"code\"];\n\t\tlet source = ep[\"name\"];\n\t\tlog (playurls);\n\t\tlog (source);\n\t\t//这里分别获取线路\n\t\tvar json2 = '{\"limit\":\"5000\",\"vod_id\":\"'+orId+'\",\"page\":\"1\",\"versionName\":\"5.6.9\",\"uuid\":\"9cc01079c64e2495\",\"version\":\"4835d0a2\",\"versionCode\":\"35\",\"player\":\"'+playurls+'\",\"ctime\":\"'+getTime()+'\"}';\n\t\tlog(json2);\n\t\tlet url=\"https://cym.zhui.la/api.php/video/get_player\";\n\t\tlet jo1 = posturl(url,json2);\n\t\tjo1.data.list.forEach(function(playurl) {\n\t\t\tif (!playMap.hasOwnProperty(source)) {\n\t\t\t\tplayMap[source] = []\n\t\t\t}\n\t\t\tplayMap[source].append(playurl[\"drama\"]+\"$\"+playurl[\"ju_id\"]+\"&\"+playurl[\"plyer\"]+\"&\"+playurl[\"video_id\"])\n\t\t})\n\t});\n\t\n\tlet playFrom = [];\n\tlet playList = [];\n\t\n\tObject.keys(playMap)\n\t\t.forEach(function(key) {\n\t\t\tplayFrom.append(key);\n\t\t\tplayList.append(playMap[key].join(\"#\"))\n\t\t});\n\tlet vod_play_from = playFrom.join(\"$$$\");\n\tlet vod_play_url = playList.join(\"$$$\");\n\tVOD[\"vod_play_from\"] = vod_play_from;\n\tVOD[\"vod_play_url\"] = vod_play_url"
    }
   },
   {
@@ -1141,6 +1777,27 @@
    "encoding": "",
    "detailUrl": "/voddetail/fyid.html",
    "detail": null
+  },
+  {
+   "id": "大米星球-V2",
+   "title": "大米星球[V2]",
+   "host": "https://www.dmxq.vip",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('https') ? it.vod_pic : it.vod_pic.startsWith('http') ? it.vod_pic.replace('http','https') : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
   },
   {
    "id": "天天视频-飞",
@@ -1235,6 +1892,27 @@
    "detail": null
   },
   {
+   "id": "奈飞狗-v2",
+   "title": "奈飞狗[v2]",
+   "host": "https://netflixdog.club/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "好趣网",
    "title": "好趣网",
    "host": "http://tv.haoqu99.com",
@@ -1297,6 +1975,27 @@
     "lists": ".shoutu-playlist:eq(#id) li",
     "list_text": "a&&Text",
     "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "宝片-V2",
+   "title": "宝片[V2]",
+   "host": "https://zpsps.com/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
    }
   },
   {
@@ -1430,6 +2129,67 @@
    }
   },
   {
+   "id": "影探-V2",
+   "title": "影探[V2]",
+   "host": "http://vipcms.lyyytv.cn/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n            var name = {\n                'bfzym3u8': '暴风',\n                '1080zyk': '优质',\n                'kuaikan': '快看',\n                'lzm3u8': '量子',\n                'ffm3u8': '非凡',\n                'haiwaikan': '海外看',\n                'gsm3u8': '光速',\n                'zuidam3u8': '最大',\n                'bjm3u8': '八戒',\n                'snm3u8': '索尼',\n                'wolong': '卧龙',\n                'xlm3u8': '新浪',\n                'yhm3u8': '樱花',\n                'tkm3u8': '天空',\n                'jsm3u8': '极速',\n                'wjm3u8': '无尽',\n                'sdm3u8': '闪电',\n                'kcm3u8': '快车',\n                'jinyingm3u8': '金鹰',\n                'fsm3u8': '飞速',\n                'tpm3u8': '淘片',\n                'lem3u8': '鱼乐',\n                'dbm3u8': '百度',\n                'tomm3u8': '番茄',\n                'ukm3u8': 'U酷',\n                'ikm3u8': '爱坤',\n                'hnzym3u8': '红牛资源',\n                'hnm3u8': '红牛',\n                '68zy_m3u8': '68',\n                'kdm3u8': '酷点',\n                'bdxm3u8': '北斗星',\n                'qhm3u8': '奇虎',\n                'hhm3u8': '豪华',\n                'kbm3u8': '快播'\n            };\n            let episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tObject.keys(playMap).forEach(key => {\n\t\t\t\t\tplayFrom.push(name[key] ? name[key] : key);\n\t\t\t\t\tplayList.push(playMap[key])\n\t\t\t\t});\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "影视之家-V2",
+   "title": "影视之家[V2]",
+   "host": "http://yingszj.xn--654a.cc/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
+   "id": "影视工场",
+   "title": "影视工场",
+   "host": "https://www.ysgc.fun",
+   "searchUrl": "/index.php/rss/index.xml?wd=**",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh = jsp.pdfh, pdfa = jsp.pdfa, pd = jsp.pd;\n\t\tlet d = [];\n\t\tvar html = request(input);\n\t\tlet list = pdfa(html, \"rss&&item\");\n\t\tfor (var i = 0; i < list.length; i++) {\n\t\t\tvar title = list[i].match(/\\<title\\>(.*?)\\<\\/title\\>/)[1];\n\t\t\tvar desc = pdfh(list[i], 'description&&Text');\n\t\t\tvar cont = pdfh(list[i], 'pubdate&&Text');\n\t\t\tvar url = list[i].match(/\\<link\\>(.*?)\\n/)[1];\n\t\t\td.push({\n\t\t\t\ttitle: title,\n\t\t\t\tdesc: desc,\n\t\t\t\tcontent: cont,\n\t\t\t\turl: url\n\t\t\t})\n\t\t}\n\t\tsetResult(d)"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": null
+  },
+  {
    "id": "徕米TV",
    "title": "徕米TV",
    "host": "https://www.laimi.me",
@@ -1502,6 +2262,27 @@
    }
   },
   {
+   "id": "思古影视-V2",
+   "title": "思古影视[V2]",
+   "host": "https://siguyy.cc/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\t// let parse_api = '';\n\t\t\t\t\t// if (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t// \tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t// \t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t// } else {\n\t\t\t\t\t// \tparse_api = ep.parse_api;\n\t\t\t\t\t// }\n\t\t\t\t\t// log('parse_api =========> '+parse_api);\n\t\t\t\t\t// if (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t// \tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t// \tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t// }\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "怡萱动漫",
    "title": "怡萱动漫",
    "host": "https://acgfans.org/pub.html",
@@ -1565,6 +2346,27 @@
    "detail": null
   },
   {
+   "id": "我的哔哩",
+   "title": "我的哔哩",
+   "host": "https://api.bilibili.com",
+   "searchUrl": "/x/web-interface/search/type?search_type=video&keyword=**&page=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let html = request(input);\n        function stripHtmlTag(src) {\n            return src.replace(/<\\/?[^>]+(>|$)/g, '').replace(/&.{1,5};/g, '').replace(/\\s{2,}/g, ' ');\n        }\n        function turnDHM(duration) {\n            let min = '';\n            let sec = '';\n            try {\n                min = duration.split(':')[0];\n                sec = duration.split(':')[1];\n            } catch (e) {\n                min = Math.floor(duration / 60);\n                sec = duration % 60;\n            }\n            if (isNaN(parseInt(duration))) {\n                return '无效输入';\n            }\n            if (min == 0) {\n                return sec + '秒'\n            } else if (0 < min && min < 60) {\n                return min + '分'\n            } else if (60 <= min && min < 1440) {\n                if (min % 60 == 0) {\n                    let h = min / 60;\n                    return h + '小时'\n                } else {\n                    let h = min / 60;\n                    h = (h + '').split('.')[0];\n                    let m = min % 60;\n                    return h + '小时' + m + '分';\n                }\n            } else if (min >= 1440) {\n                let d = min / 60 / 24;\n                d = (d + '').split('.')[0];\n                let h = min / 60 % 24;\n                h = (h + '').split('.')[0];\n                let m = min % 60;\n                let dhm = '';\n                if (d > 0) {\n                    dhm = d + '天'\n                }\n                if (h >= 1) {\n                    dhm = dhm + h + '小时'\n                }\n                if (m > 0) {\n                    dhm = dhm + m + '分'\n                }\n                return dhm\n            }\n            return null\n        }\n        let videos = [];\n        let vodList = JSON.parse(html).data.result;\n        vodList.forEach(function(vod) {\n            let aid = vod.aid;\n            let title = stripHtmlTag(vod.title);\n            let img = vod.pic;\n            if (img.startsWith('//')) {\n                img = 'https:' + img;\n            }\n            let remark = turnDHM(vod.duration);\n            videos.push({\n                vod_id: aid,\n                vod_name: title,\n                vod_pic: img,\n                vod_remarks: remark\n            })\n        });\n        VODS = videos"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/x/web-interface/view/detail?aid=fyid",
+   "detail": {
+    "replay": "function stripHtmlTag(src) {\n            return src.replace(/<\\/?[^>]+(>|$)/g, '').replace(/&.{1,5};/g, '').replace(/\\s{2,}/g, ' ');\n        }\n        let html = request(input);\n        let jo = JSON.parse(html).data.View;\n        // 历史记录\n        let cookies = rule_fetch_params.headers.Cookie.split(';');\n        let bili_jct = '';\n        cookies.forEach(cookie => {\n            if (cookie.includes('bili_jct')) {\n                bili_jct = cookie.split('=')[1];\n            }\n        });\n        if (bili_jct !== '') {\n            let historyReport = 'https://api.bilibili.com/x/v2/history/report';\n            let dataPost = {\n                aid: jo.aid,\n                cid: jo.cid,\n                csrf: bili_jct,\n            };\n            post(historyReport, dataPost, 'form');\n        }\n\n        let stat = jo.stat;\n        let up_info = JSON.parse(html).data.Card;\n        let relation = up_info.following ? '已关注' : '未关注';\n        let aid = jo.aid;\n        let title = stripHtmlTag(jo.title);\n        let pic = jo.pic;\n        let desc = jo.desc;\n\n        let date = new Date(jo.pubdate * 1000);\n        let yy = date.getFullYear().toString();\n        let mm = date.getMonth()+1;\n        mm = mm < 10 ? ('0' + mm) : mm;\n        let dd = date.getDate();\n        dd = dd < 10 ? ('0' + dd) : dd;\n\n        let up_name = jo.owner.name;\n        let typeName = jo.tname;\n        // let remark = jo.duration;\n        let vod = {\n            vod_id: aid,\n            vod_name: title,\n            vod_pic: pic,\n            type_name: typeName,\n            vod_year: yy+mm+dd,\n            vod_area: 'bilidanmu',\n            // vod_remarks: remark,\n            vod_tags: 'mv',\n            // vod_director: '🆙 ' + up_name + '　👥 ' + up_info.follower + '　' + relation,\n            vod_director: '🆙 ' + '[a=cr:' + JSON.stringify({'id':up_name + '_clicklink','name':up_name}) + '/]' + up_name + '[/a]' + '　👥 ' + up_info.follower + '　' + relation,\n            vod_actor: '▶' + stat.view + '　' + '💬' + stat.danmaku + '　' + '👍' + stat.like + '　' + '💰' + stat.coin + '　' + '⭐' + stat.favorite,\n            vod_content: desc\n        };\n        let ja = jo.pages;\n        let treeMap = {};\n        let playurls = [];\n        ja.forEach(function(tmpJo) {\n            let cid = tmpJo.cid;\n            let part = tmpJo.part.replaceAll('#', '﹟').replaceAll('$', '﹩');\n            playurls.push(\n                part + '$' + aid + '_' + cid\n            )\n        });\n        treeMap['B站'] = playurls.join('#');\n        let relatedData = JSON.parse(html).data.Related;\n        playurls = [];\n        relatedData.forEach(function(rd) {\n            let ccid = rd.cid;\n            let title = rd.title.replaceAll('#', '﹟').replaceAll('$', '﹩');\n            let aaid = rd.aid;\n            playurls.push(\n                title + '$' + aaid + '_' + ccid\n            )\n        });\n        treeMap['相关推荐'] = playurls.join('#');\n        vod.vod_play_from = Object.keys(treeMap).join(\"$$$\");\n        vod.vod_play_url = Object.values(treeMap).join(\"$$$\");\n        VOD = vod;"
+   }
+  },
+  {
    "id": "抓饭体育",
    "title": "抓饭体育",
    "host": "https://www.zhuafantiyu.co",
@@ -1582,6 +2384,27 @@
    "detailUrl": "https://m.zhuafantiyu.co/fyid",
    "detail": {
     "sniff": true
+   }
+  },
+  {
+   "id": "斗鱼直播",
+   "title": "斗鱼直播",
+   "host": "https://m.douyu.com",
+   "searchUrl": "/api/search/liveRoom?#did=10000000000000000000000000001501&limit=20&offset=0&sk=**;post",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        let rurls = input.split(';')[0].split('#');\n        let rurl = rurls[0];\n        let params = rurls.length > 1 ?rurls[1]:'';\n        let _fetch_params = JSON.parse(JSON.stringify(rule_fetch_params));\n        let postData = {body:params};\n        Object.assign(_fetch_params,postData);\n        let jo = JSON.parse(post(rurl,_fetch_params)).data.list;\n        jo.forEach(it => {\n            d.push({\n                url: it.roomId,\n                title: it.roomName,\n                img: it.roomSrc,\n                desc: '👁' + it.hn + '  🆙' + it.nickname,\n            })\n        });\n        setResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "http://live.yj1211.work/api/live/getRoomInfo?uid=&platform=douyu&roomId=fyid",
+   "detail": {
+    "replay": "try {\n        if (typeof play_url === \"undefined\") {\n            var play_url = \"\"\n        }\n        var jo = JSON.parse(request(input)).data;\n        VOD = {\n            vod_id: jo.roomId,\n            vod_name: jo.roomName,\n            vod_pic: jo.roomPic,\n            type_name: \"斗鱼.\" + jo.categoryName,\n            vod_director: '🆙 ' + jo.ownerName,\n            vod_content: \"🏷分区：斗鱼\" + \"·\" + jo.categoryName + \" 🏷UP主：\" + jo.ownerName + \" 🏷人气：\" + jo.online + (jo.isLive === 1 ? \" 🏷状态：正在直播\" : \"状态：未开播\")\n        };\n        let episodes = JSON.parse(request(\"http://live.yj1211.work/api/live/getRealUrlMultiSource?platform=\" + jo.platForm + \"&roomId=\" + jo.roomId)).data; //多线路\n        if (Object.keys(episodes).length !== 0) {\n            let playFrom = [];\n            let playList = [];\n            let kplayList = [];\n            Object.keys(episodes).forEach(function(key) {\n                playFrom.append(key);\n                kplayList = episodes[key].map(function(it) {\n                    let title = it.qualityName;\n                    let playUrl = it.playUrl\n                    return title + \"$\" + play_url + urlencode(playUrl)\n                }).join(\"#\")\n                playList.append(kplayList);\n            });\n            let vod_play_from = playFrom.join(\"$$$\");\n            let vod_play_url = playList.join(\"$$$\");\n            VOD[\"vod_play_from\"] = vod_play_from;\n            VOD[\"vod_play_url\"] = vod_play_url;\n        } else {\n            var d = [];\n            episodes = JSON.parse(request(\"http://live.yj1211.work/api/live/getRealUrl?platform=\" + jo.platForm + \"&roomId=\" + jo.roomId)).data; //单线路\n            var name = {\n                \"OD\": \"原画\",\n                \"FD\": \"流畅\",\n                \"LD\": \"标清\",\n                \"SD\": \"高清\",\n                \"HD\": \"超清\",\n                \"2K\": \"2K\",\n                \"4K\": \"4K\",\n                \"FHD\": \"全高清\",\n                \"XLD\": \"极速\",\n                \"SQ\": \"普通音质\",\n                \"HQ\": \"高音质\"\n            };\n            Object.keys(episodes).forEach(function(key) {\n                if (!/ayyuid|to/.test(key)) {\n                    d.push({\n                        title: name[key],\n                        url: episodes[key]\n                    })\n                }\n            });\n            d.push(\n                {\n                    title: \"解析1\",\n                    url: \"http://epg.cdn.loc.cc/huya/\" + jo.roomId\n                },\n                {\n                    title: \"解析2\",\n                    url: \"https://www.aois.eu.org/live/huya/\" + jo.roomId\n                },\n                {\n                    title: \"解析3\",\n                    url: \"https://www.goodiptv.club/huya/\" + jo.roomId\n                },\n                {\n                    title: \"解析4\",\n                    url: \"http://maomao.kandiantv.cn/huya1.php?id=\" + jo.roomId\n                },\n                {\n                    title: \"解析5\",\n                    url: \"http://43.138.170.29:35455/huya/\" + jo.roomId\n                },\n                {\n                    title: \"解析6\",\n                    url: \"http://8.210.232.168/php/huya.php?id=\" + jo.roomId\n                },\n            );\n            VOD[\"vod_play_from\"] = \"播放源\";\n            VOD[\"vod_play_url\"] = d.map(function(it) {\n                return it.title + \"$\" + it.url\n            }).join(\"#\");\n            setResult(d);\n        }\n    } catch (e) {\n        log(\"获取二级详情页发生错误:\" + e.message);\n    }"
    }
   },
   {
@@ -1612,6 +2435,27 @@
    }
   },
   {
+   "id": "映迷-V2",
+   "title": "映迷[V2]",
+   "host": "https://www.inmi.app/xgapp.php/v1",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "曲奇动漫",
    "title": "曲奇动漫",
    "host": "https://www.quqim.net",
@@ -1636,6 +2480,27 @@
     "lists": ".movurl:eq(#id)&&li",
     "list_text": "a&&Text",
     "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "曲奇影视-V2",
+   "title": "曲奇影视[V2]",
+   "host": "https://1234567.weixiaolove.cn/api.php/app",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
    }
   },
   {
@@ -1750,6 +2615,27 @@
    "encoding": "",
    "detailUrl": "/vod/detail/id/fyid.html",
    "detail": null
+  },
+  {
+   "id": "海洋听书",
+   "title": "海洋听书",
+   "host": "http://m.ychy.cc",
+   "searchUrl": "/search.asp?page=fypage&searchword=**&searchtype=-1",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n        pdfh = jsp.pdfh;pdfa = jsp.pdfa;pd = jsp.pd;\n        // log(input);\n        let html = request(input);\n        var list = pdfa(html, '.book_slist&&.bookbox');\n        list.forEach(function(it) {\n            d.push({\n                title: pdfh(it, 'h4&&Text'),\n                desc: pdfh(it, '.update&&Text'),\n                pic_url: pd(it, 'img&&orgsrc'),\n                url: 'http://m.ychy.com/book/' + pdfh(it, '.bookbox&&bookid') + '.html'\n            })\n        });\n        setResult(d);"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pd = jsp.pd;\n            let url = pd(html, \".bookbutton&&a&&href\");\n            // log(url);\n            html = request(url);\n            let v = pd(html, \".booksite&&script&&Html\");\n            var document = {};\n            var VideoListJson;\n            VideoListJson = JSON.parse(v.split(\"VideoListJson=\")[1].split(\",urlinfo\")[0]);\n            // log(typeof VideoListJson);\n            let list1 = VideoListJson[0][1];\n            LISTS = [list1];\n            // log(LISTS);"
+   }
   },
   {
    "id": "清风DJ",
@@ -1920,6 +2806,27 @@
    }
   },
   {
+   "id": "爱迪-V2",
+   "title": "爱迪[V2]",
+   "host": "https://adys.tv/xgapp.php/v1",
+   "searchUrl": "/search?text=**&pg=fypage",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "let d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "/detail?vod_id=fyid",
+   "detail": {
+    "replay": "if (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}"
+   }
+  },
+  {
    "id": "爱迪影视",
    "title": "爱迪影视",
    "host": "https://adys.tv",
@@ -1944,6 +2851,48 @@
     "lists": ".content_playlist.list_scroll:eq(#id) li",
     "list_text": "a&&Text",
     "list_url": "a&&href"
+   }
+  },
+  {
+   "id": "独播库-飞",
+   "title": "独播库[飞]",
+   "host": "https://u.duboku.io",
+   "searchUrl": "/vodsearch/**----------fypage---.html",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "pdfh = jsp.pdfh, pdfa = jsp.pdfa, pd = jsp.pd;\n\t\tlet d = [];\n\t\tlet html = request(input);\n\t\tlet list = pdfa(html, \"#searchList&&li\");\n\t\tlist.forEach(it => {\n\t\t\td.push({\n\t\t\t\ttitle: pdfh(it, \"a&&title\"),\n\t\t\t\tdesc: pdfh(it, \".pic-text&&Text\") + ' ⭐' + pdfh(it, \".tag&&Text\"),\n\t\t\t\tpic_url: pd(it, \".lazyload&&data-original\"),\n\t\t\t\turl: pd(it, \"a&&href\")\n\t\t\t})\n\t\t});\n\t\tsetResult(d)"
+   },
+   "timeout": 8000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh, pdfa = jsp.pdfa, pd = jsp.pd;\n\t\tfunction getLink(data) {\n\t\t\tlet link = data.map(it => {\n\t\t\t\treturn '[a=cr:' + JSON.stringify({'id':it+'_clicklink','name':it}) + '/]' + it + '[/a]'\n\t\t\t}).join(', ');\n\t\t\treturn link\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\tlet vod_actor = pdfh(html, \"p.data--span:eq(2)&&Text\").split(' ');\n\t\t\t\tlog('vod_actor ===> ' + vod_actor);\n\t\t\tlet vod_director = pdfh(html, \"p.data--span:eq(3)&&Text\").split(' ');\n\t\t\t\tlog('vod_director ===> ' + vod_director);\n\t\t\tVOD = {\n\t\t\t\tvod_name: pdfh(html, \"h1&&Text\"),\n\t\t\t\ttype_name: pdfh(html, \"p.data--span:eq(0)&&Text\"),\n\t\t\t\tvod_pic: pd(html, \".lazyload&&data-original\"),\n\t\t\t\tvod_remarks: pdfh(html, \"p.data:eq(1)&&Text\"),\n\t\t\t\tvod_actor: getLink(vod_actor), // 影视TV click lick\n\t\t\t\tvod_director: getLink(vod_director), // 影视TV click lick\n\t\t\t\tvod_content: pdfh(html, \".sketch&&Text\")\n\t\t\t};\n\t\t\tlet playFrom = [];\n\t\t\tlet vod_tab_list = [];\n\t\t\tlet tabs = pdfa(html, \"body .nav-tabs\");\n\t\t\ttabs.forEach((it) => {\n\t\t\t\tplayFrom.push(pdfh(it, \"a&&Text\"))\n\t\t\t});\n\t\t\tfor (let i = 0; i < playFrom.length; i++) {\n\t\t\t\tlet p1 = \".myui-content__list:eq(#id)&&li\".replaceAll(\"#id\", i);\n\t\t\t\tlet new_vod_list = [];\n\t\t\t\tlet vodList = [];\n\t\t\t\ttry {\n\t\t\t\t\tvodList = pdfa(html, p1)\n\t\t\t\t} catch (e) {}\n\t\t\t\tfor (let i = 0; i < vodList.length; i++) {\n\t\t\t\t\tlet it = vodList[i];\n\t\t\t\t\tnew_vod_list.push(pdfh(it, \"body&&Text\").trim() + \"$\" + pd(it, \"a&&href\"))\n\t\t\t\t}\n\t\t\t\tlet vlist = new_vod_list.join(\"#\");\n\t\t\t\tvod_tab_list.push(vlist)\n\t\t\t}\n\t\t\tVOD.vod_play_from = playFrom.join(\"$$$\");\n\t\t\tVOD.vod_play_url = vod_tab_list.join(\"$$$\");\n        } catch (e) {\n            log(\"获取二级详情页发生错误:\" + e.message);\n        }"
+   }
+  },
+  {
+   "id": "百忙无果-官",
+   "title": "百忙无果[官]",
+   "host": "https://pianku.api.mgtv.com",
+   "searchUrl": "https://mobileso.bz.mgtv.com/msite/search/v2?q=**&pn=fypage&pc=10",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "fetch_params.headers.Referer = \"https://www.mgtv.com\";\n        fetch_params.headers[\"User-Agent\"] = MOBILE_UA;\n        let d = [];\n        let html = request(input);\n        let json = JSON.parse(html);\n        json.data.contents.forEach(function(data) {\n            if (data.type && data.type == 'media') {\n                let item = data.data[0];\n                if (item.source === \"imgo\") {\n                    let fyclass = '';\n                    try {\n                        fyclass = item.rpt.match(/idx=(.*?)&/)[1] + '$';\n                    } catch (e) {\n                        log(e.message);\n                    }\n                    d.push({\n                        title: item.title.replace(/<B>|<\\/B>/g, ''),\n                        img: item.img || '',\n                        content: '',\n                        desc: item.desc.join(','),\n                        url: fyclass + item.url.match(/.*\\/(.*?)\\.html/)[1]\n                    });\n                }\n            }\n        });\n        setResult(d);"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "https://pcweb.api.mgtv.com/episode/list?page=1&size=50&video_id=fyid",
+   "detail": {
+    "replay": "fetch_params.headers.Referer = \"https://www.mgtv.com\";\n        fetch_params.headers[\"User-Agent\"] = MOBILE_UA;\n\n        let videoId = input.split('video_id=')[1].split('&')[0];\n        let infoUrl = `https://pcweb.api.mgtv.com/video/info?allowedRC=1&vid=${videoId}&type=b&_support=10000000`;\n        let infoData = JSON.parse(request(infoUrl));\n\n        if (infoData && infoData.data && infoData.data.info) {\n            let detail = infoData.data.info.detail || {};\n            VOD = {\n                vod_name: infoData.data.info.title || \"\",\n                type_name: detail.kind || \"\",\n                vod_year: detail.releaseTime || \"\",\n                vod_area: detail.area || \"\",\n                vod_actor: detail.leader || \"\",\n                vod_director: detail.director || \"\",\n                vod_content: detail.story || \"\",\n                vod_remarks: detail.updateInfo || \"\"\n            };\n            if (detail.img) VOD.vod_pic = detail.img;\n        }\n\n        let d = [];\n        let html = request(input);\n        let json = JSON.parse(html);\n        let host = \"https://www.mgtv.com\";\n        let ourl = json.data.list.length > 0 ? json.data.list[0].url : json.data.series[0].url;\n        if (!/^http/.test(ourl)) ourl = host + ourl;\n\n        fetch_params.headers[\"User-Agent\"] = MOBILE_UA;\n        html = request(ourl);\n        if (html.includes(\"window.location =\")) {\n            ourl = pdfh(html, \"meta[http-equiv=refresh]&&content\").split(\"url=\")[1];\n            html = request(ourl);\n        }\n\n        try {\n            let details = pdfh(html, \".m-details&&Html\").replace(/h1>/, \"h6>\").replace(/div/g, \"br\");\n            let actor = \"\",\n                director = \"\",\n                time = \"\";\n            if (/播出时间/.test(details)) {\n                actor = pdfh(html, \"p:eq(5)&&Text\").substr(0, 25);\n                director = pdfh(html, \"p:eq(4)&&Text\");\n                time = pdfh(html, \"p:eq(3)&&Text\");\n            } else {\n                actor = pdfh(html, \"p:eq(4)&&Text\").substr(0, 25);\n                director = pdfh(html, \"p:eq(3)&&Text\");\n                time = \"已完结\";\n            }\n            let _img = pd(html, \".video-img&&img&&src\");\n            let JJ = pdfh(html, \".desc&&Text\").split(\"牛马简介：\")[1];\n            VOD.vod_name = VOD.vod_name || pdfh(html, \".vt-txt&&Text\");\n            VOD.type_name = VOD.type_name || pdfh(html, \"p:eq(0)&&Text\").substr(0, 6);\n            VOD.vod_area = VOD.vod_area || pdfh(html, \"p:eq(1)&&Text\");\n            VOD.vod_actor = VOD.vod_actor || actor;\n            VOD.vod_director = VOD.vod_director || director;\n            VOD.vod_remarks = VOD.vod_remarks || time;\n            VOD.vod_pic = VOD.vod_pic || _img;\n            VOD.vod_content = VOD.vod_content || JJ;\n            if (!VOD.vod_name) VOD.vod_name = VOD.type_name;\n        } catch (e) {\n            log(\"获取影片信息发生错误:\" + e.message);\n        }\n\n        function getRjpg(imgUrl, xs) {\n            xs = xs || 3;\n            let picSize = /jpg_/.test(imgUrl) ? imgUrl.split(\"jpg_\")[1].split(\".\")[0] : false;\n            let rjpg = false;\n            if (picSize) {\n                let a = parseInt(picSize.split(\"x\")[0]) * xs;\n                let b = parseInt(picSize.split(\"x\")[1]) * xs;\n                rjpg = a + \"x\" + b + \".jpg\";\n            }\n            return /jpg_/.test(imgUrl) && rjpg ? imgUrl.replace(imgUrl.split(\"jpg_\")[1], rjpg) : imgUrl;\n        }\n\n        if (json.data.total === 1 && json.data.list.length === 1) {\n            let data = json.data.list[0];\n            d.push({\n                title: data.t4,\n                desc: data.t2,\n                pic_url: getRjpg(data.img),\n                url: \"https://www.mgtv.com\" + data.url\n            });\n        } else if (json.data.list.length > 1) {\n            for (let i = 1; i <= json.data.total_page; i++) {\n                if (i > 1) json = JSON.parse(fetch(input.replace(\"page=1\", \"page=\" + i), {}));\n                json.data.list.forEach(function(data) {\n                    if (data.isIntact == \"1\") {\n                        d.push({\n                            title: data.t4,\n                            desc: data.t2,\n                            pic_url: getRjpg(data.img),\n                            url: \"https://www.mgtv.com\" + data.url\n                        });\n                    }\n                });\n            }\n        } else {\n            print(input + \"暂无片源\");\n        }\n        VOD.vod_play_from = \"芒果TV\";\n        VOD.vod_play_url = d.map(function(it) {\n            return it.title + \"$\" + it.url;\n        }).join(\"#\");\n        setResult(d);"
    }
   },
   {
@@ -2053,6 +3002,27 @@
    "detailUrl": "",
    "detail": {
     "sniff": true
+   }
+  },
+  {
+   "id": "私人影院",
+   "title": "私人影院",
+   "host": "https://www.bei5dy.net",
+   "searchUrl": "/search/**----------fypage---/",
+   "search": {
+    "mode": "replay",
+    "list": "",
+    "title": "",
+    "pic": "",
+    "remark": "",
+    "link": "",
+    "code": "var d = [];\n        pdfh = jsp.pdfh;\n        pdfa = jsp.pdfa;\n        pd = jsp.pd;\n        var html = request(input, {\n            withHeaders: true\n        });\n        let json = JSON.parse(html);\n        let setCk = Object.keys(json).find(it => it.toLowerCase() === \"set-cookie\");\n        let cookie = setCk ? json[setCk].split(\";\")[0] : \"\";\n        fetch_params.headers.Cookie = cookie;\n        html = JSON.parse(html).body;\n        if (/检测中/.test(html)) {\n            html = request(input + \"?btwaf\" + html.match(/btwaf(.*?)\"/)[1], fetch_params)\n        }\n        let list = pdfa(html, \".stui-vodlist__media&&li\");\n        list.forEach(it => {\n            d.push({\n                title: pdfh(it, \"a&&title\"),\n                desc: pdfh(it, \".pic-text&&Text\"),\n                pic_url: pd(it, \".lazyload&&data-original\"),\n                url: pd(it, \"a&&href\")\n            })\n        });\n        setResult(d)"
+   },
+   "timeout": 5000,
+   "encoding": "",
+   "detailUrl": "",
+   "detail": {
+    "replay": "pdfh = jsp.pdfh;\n        pdfa = jsp.pdfa;\n        pd = jsp.pd;\n        VOD = {};\n        var html = request(input, {\n            withHeaders: true\n        });\n        let json = JSON.parse(html);\n        let setCk = Object.keys(json).find((it) => it.toLowerCase() === \"set-cookie\");\n        let cookie = setCk ? json[setCk].split(\";\")[0] : \"\";\n        fetch_params.headers.Cookie = cookie;\n        html = JSON.parse(html).body;\n        if (/检测中/.test(html)) {\n            html = request(input + \"?btwaf\" + html.match(/btwaf(.*?)\"/)[1], fetch_params)\n        }\n        VOD.vod_name = pdfh(html, \".stui-content__detail&&h1--span&&Text\");\n        VOD.type_name = pdfh(html, \".data--span:eq(0)&&Text\");\n        VOD.vod_pic = pd(html, \".stui-content__thumb&&img&&data-original\");\n        VOD.vod_remarks = pdfh(html, \".stui-content__thumb&&pic-text&&Text\");\n        VOD.vod_actor = pdfh(html, \".data--span:eq(1)&&Text\");\n        VOD.vod_director = pdfh(html, \".data--span:eq(2)&&Text\");\n        VOD.vod_content = pdfh(html, \".desc.hidden-xs--a&&Text\");\n        let playFrom = [];\n        let vod_tab_list = [];\n        let tabs = pdfa(html, \"body .stui-pannel__head.bottom-line\");\n        tabs.forEach((it) => {\n            playFrom.push(pdfh(it, \"h3&&Text\"))\n        });\n        for (let i = 0; i < playFrom.length; i++) {\n            let p1 = \".stui-content__playlist:eq(#id)&&li\".replaceAll(\"#id\", i);\n            let new_vod_list = [];\n            let vodList = [];\n            try {\n                vodList = pdfa(html, p1)\n            } catch (e) {}\n            for (let i = 0; i < vodList.length; i++) {\n                let it = vodList[i];\n                new_vod_list.push(pdfh(it, \"body&&Text\").trim() + \"$\" + pd(it, \"a&&href\"))\n            }\n            let vlist = new_vod_list.join(\"#\");\n            vod_tab_list.push(vlist)\n        }\n        VOD.vod_play_from = playFrom.join(\"$$$\");\n        VOD.vod_play_url = vod_tab_list.join(\"$$$\");"
    }
   }
  ]

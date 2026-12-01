@@ -284,6 +284,7 @@ export function transpileAll(assetsDir = ASSETS) {
     noHost: 0,
     noSearch: 0,
     jsFragment: 0,
+    jsReplay: 0,          // 搜索段为 js: 片段、走重放模式的源
     jsonMode: 0,
     htmlMode: 0,
     withDetail: 0,
@@ -322,8 +323,49 @@ export function transpileAll(assetsDir = ASSETS) {
       stats.noSearch++;
       continue;
     }
+
+    // ── 搜索段是 js: 代码片段 → 重放模式（不再丢弃）──
+    //
+    // 实测 44/176 个源（25%）的搜索列表段是 js: 片段，此前全部被丢弃
+    // → 搜索广度少四分之一，这是最大的单一缺口。
+    //
+    // 这些片段形态高度一致：
+    //   1. request(input) / fetch('https://...') 拿数据
+    //   2. pdfh/pdfa/pd 解析，或 JSON.parse
+    //   3. d.push({title, desc, ...}) 收集结果
+    //
+    // 与详情层的重放完全同构 → 复用同一套沙箱（drpy-replay.mjs），
+    // 片段业务逻辑 100% 保持原样，只替换「怎么拿数据」。
     if (!isDeclarative(effSearch)) {
-      stats.jsFragment++;
+      const t = String(effSearch).trim();
+      if (!t.startsWith('js:')) {
+        stats.jsFragment++;
+        continue;
+      }
+      const code = t.slice(3).trim();
+      if (!code) {
+        stats.jsFragment++;
+        continue;
+      }
+      stats.jsReplay++;
+      const detail = compileDetail(rule);
+      if (detail) stats.withDetail++;
+      if (usedTemplate) stats.fromTemplate++;
+      const id = slug(rule.title || title, host, used);
+      adapters.push({
+        id,
+        title: cleanName(rule.title || title),
+        host: String(host).replace(/\/+$/, ''),
+        searchUrl: String(rule.searchUrl || '').trim(),
+        search: { mode: 'replay', code, list: '', title: '', pic: '', remark: '', link: '', raw: t },
+        links: [],
+        detailUrl: String(rule.detailUrl || '').trim(),
+        detail,
+        timeout: Number(rule.timeout) > 0 ? Number(rule.timeout) : 8000,
+        encoding: rule['搜索编码'] || rule.encoding || '',
+        source: 'drpy2',
+        file: f.rel,
+      });
       continue;
     }
 

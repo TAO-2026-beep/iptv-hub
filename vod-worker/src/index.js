@@ -364,6 +364,12 @@ function score(item) {
  *                导致《喜羊羊与灰太狼》这类噪音挤在《杀破狼2》前面。
  *   2. score  —— 信息完整度（图片/备注/播放地址齐全的优先）。
  *   3. _ord   —— 源顺序，保证排序稳定（同等条件下按源池优先级）。
+ *
+ * 同时记录 _srcId（来源源 id）：
+ *   修复记录：原来 diversify 靠 vod_id.split('~')[0] 分桶做跨源轮转，
+ *   但 diversify 跑在 stampSource【之前】，此时 vod_id 还没有源前缀 →
+ *   所有条目都落进 '_' 桶 → 跨源轮转从未真正生效（多样性形同虚设）。
+ *   现在合并时就记下来源，diversify 直接用它分桶。
  */
 function mergeResults(groups) {
   const map = new Map();
@@ -374,10 +380,10 @@ function mergeResults(groups) {
       if (isBlocked(item)) continue;
       const key = dedupKey(item);
       if (!map.has(key)) {
-        map.set(key, { ...item, _ord: order++, _rel: Number(item._rel || 0) });
+        map.set(key, { ...item, _ord: order++, _rel: Number(item._rel || 0), _srcId: item._srcId || '' });
       } else {
         const prev = map.get(key);
-        const cur = { ...item, _ord: prev._ord, _rel: Math.max(prev._rel || 0, Number(item._rel || 0)) };
+        const cur = { ...item, _ord: prev._ord, _rel: Math.max(prev._rel || 0, Number(item._rel || 0)), _srcId: prev._srcId || item._srcId || '' };
         // 保留信息更全的一条
         if (score(item) > score(prev)) {
           cur.vod_id = item.vod_id;
@@ -771,7 +777,7 @@ async function fetchSearch(src, wd, timeout) {
   const kw = String(wd || '').trim();
   const cleaned = d.list.filter((x) => x && x.vod_name && !isBlocked(x));
 
-  if (!kw) return cleaned.slice(0, CONFIG.perSourceCap).map((x) => ({ ...x, _rel: 50 }));
+  if (!kw) return cleaned.slice(0, CONFIG.perSourceCap).map((x) => ({ ...x, _rel: 50, _srcId: src.id }));
 
   // 相关性打分：完整包含 > 前缀包含 > 部分包含 > 单字匹配
   const scored = cleaned.map((x) => {
@@ -795,7 +801,7 @@ async function fetchSearch(src, wd, timeout) {
   const pool = kept.length ? kept : scored;   // 全不匹配时保留原样，交由上层多样性分配
 
   pool.sort((a, b) => b.score - a.score);
-  return pool.slice(0, CONFIG.perSourceCap).map((s) => ({ ...s.x, _rel: s.score }));
+  return pool.slice(0, CONFIG.perSourceCap).map((s) => ({ ...s.x, _rel: s.score, _srcId: src.id }));
 }
 
 /**
@@ -1218,9 +1224,13 @@ function diversify(merged, okGroups) {
   for (const tier of tiers) {
     if (!tier.length) continue;
     // 层内按源分桶
+    //
+    // 桶键用 _srcId（合并时记录的来源源 id）。
+    // 修复记录：原来用 vod_id.split('~')[0]，但 diversify 跑在 stampSource 之前，
+    // 此时 vod_id 还没有源前缀 → 全部落进 '_' 桶 → 跨源轮转从未生效。
     const buckets = new Map();
     for (const it of tier) {
-      const sid = String(it.vod_id || '').split('~')[0] || '_';
+      const sid = it._srcId || String(it.vod_id || '').split('~')[0] || '_';
       if (!buckets.has(sid)) buckets.set(sid, []);
       buckets.get(sid).push(it);
     }

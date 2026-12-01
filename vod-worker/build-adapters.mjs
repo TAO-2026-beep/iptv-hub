@@ -32,6 +32,9 @@ const slim = adapters.map((a) => ({
     pic: a.search.pic,
     remark: a.search.remark,
     link: a.search.link,
+    // 重放模式：搜索段是 js: 片段时保留源码
+    // （不含 code 的重放适配器无法执行，会静默变成死代码）
+    ...(a.search.mode === 'replay' ? { code: a.search.code } : {}),
   },
   timeout: a.timeout,
   encoding: a.encoding,

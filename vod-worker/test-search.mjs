@@ -212,6 +212,57 @@ console.log('\n=== 后端指纹去重与主备切换 ===');
   ok('通道形态跳过重复熔断计数', hasSkipMark, '未找到 isChannel 判重');
 }
 
+// ─────────────────────────────────────────────────────────────
+// 4. 跨源轮转分桶修复（diversify 曾在 stampSource 之前跑 → 轮转从未生效）
+// ─────────────────────────────────────────────────────────────
+console.log('\n=== 跨源多样性分桶 ===');
+{
+  const hasSrcId = /_srcId/.test(SRC);
+  ok('合并层记录来源 _srcId', hasSrcId, '未找到 _srcId');
+
+  const bucketUsesSrcId = /_srcId\s*\|\|\s*String\(it\.vod_id/.test(SRC);
+  ok('diversify 用 _srcId 分桶（不再依赖尚未加前缀的 vod_id）',
+    bucketUsesSrcId, 'diversify 仍在用 vod_id.split 分桶');
+
+  // 复刻修复后的分桶：多源同层 → 轮转应让不同源交替出现
+  const buckets = new Map();
+  const tier = [
+    { vod_name: 'A1', _srcId: 'srcA' },
+    { vod_name: 'A2', _srcId: 'srcA' },
+    { vod_name: 'B1', _srcId: 'srcB' },
+    { vod_name: 'B2', _srcId: 'srcB' },
+    { vod_name: 'C1', _srcId: 'srcC' },
+  ];
+  for (const it of tier) {
+    const sid = it._srcId || String(it.vod_id || '').split('~')[0] || '_';
+    if (!buckets.has(sid)) buckets.set(sid, []);
+    buckets.get(sid).push(it);
+  }
+  const order = ['srcA', 'srcB', 'srcC'];
+  const out = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const sid of order) {
+      const b = buckets.get(sid);
+      if (b && b.length) { out.push(b.shift()); added = true; }
+    }
+  }
+  ok('轮转后前 3 条来自 3 个不同源',
+    new Set(out.slice(0, 3).map((x) => x._srcId)).size === 3,
+    out.slice(0, 3).map((x) => x._srcId).join(','));
+
+  // 反证：若用无前缀的 vod_id 分桶，全部落进 '_' 桶 → 轮转失效
+  const bad = new Map();
+  for (const it of tier) {
+    const sid = String(it.vod_id || '').split('~')[0] || '_';
+    if (!bad.has(sid)) bad.set(sid, []);
+    bad.get(sid).push(it);
+  }
+  ok('反证：无前缀 vod_id 会全部落进同一桶（轮转失效）',
+    bad.size === 1 && bad.has('_'), `桶数 ${bad.size}`);
+}
+
 console.log(`\n=== 结果：PASS ${pass} / FAIL ${fail} ===`);
 if (failures.length) {
   console.log('失败项：');

@@ -141,9 +141,39 @@ jobs:
           # 关键：Actions 跑在境外 IP，本地探测会严重低估可达源数
           # 多关键词任一命中即算有搜索能力；产出带 hits 权重的启用清单
           # （Worker 端按权重择优，受 50 子请求硬限制约束）
-          node probe-drpy-cloud.mjs --kw 战狼2,庆余年,流浪地球,三体 --conc 8 --timeout 12000 --min 1 || \
-            echo "drpy 探测失败，保留旧清单"
+          #
+          # 降级重试：并发 6 → 3 → 2。
+          # 并发打满时连接层会掐断大量请求（实测本机 29 个 "fetch failed"）；
+          # 搜索重放模式的预取会让请求量翻倍，并发更要压低。
+          ok=0
+          for conf in 6 3 2; do
+            echo "--- 并发 $conf 探测 ---"
+            if node probe-drpy-cloud.mjs --kw 战狼2,庆余年,流浪地球,三体 --conc $conf --timeout 10000 --min 1 --retries 2; then
+              ok=1
+              break
+            fi
+            echo "::warning::并发 $conf 探测失败，降级重试"
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::warning::全部并发档位探测失败，保留旧 drpy_enabled.json"
+          fi
           echo "drpy_enabled=$(node -e 'const fs=require("fs");console.log(fs.readFileSync("drpy_enabled.json","utf8").replace(/\n/g,""))' 2>/dev/null || echo '[]')" >> $GITHUB_OUTPUT
+
+      - name: 统计 drpy 搜索通道（对标饭太硬的核心指标）
+        working-directory: vod-worker
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const A = JSON.parse(fs.readFileSync('drpy_adapters.json', 'utf8'));
+          const E = JSON.parse(fs.readFileSync('drpy_enabled.json', 'utf8'));
+          const byMode = {};
+          for (const a of A.adapters) byMode[a.search.mode] = (byMode[a.search.mode] || 0) + 1;
+          console.log(`适配器 ${A.count} 个：`, JSON.stringify(byMode));
+          console.log(`启用 ${E.length} 个`);
+          for (const e of E) console.log(`  hits=${e.hits} ${e.ms}ms ${e.id}`);
+          const hosts = new Set(A.adapters.map(a => a.host));
+          console.log(`覆盖独立 host ${hosts.size} 个`);
+          JS
 
       - name: 提交探测结果
         uses: stefanzweifel/git-auto-commit-action@v5
