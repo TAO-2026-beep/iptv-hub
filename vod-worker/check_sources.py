@@ -90,7 +90,7 @@ def adult_ratio(class_names):
 def http_get_json(url, timeout=15, retries=2):
     """取回 JSON；失败抛异常"""
     last = None
-    for _ in range(retries):
+    for attempt in range(retries):
         try:
             req = urllib.request.Request(
                 url, headers={"User-Agent": UA, "Accept": "application/json, text/plain, */*"}
@@ -101,11 +101,17 @@ def http_get_json(url, timeout=15, retries=2):
             return json.loads(raw), time.time() - t
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}"
+            # 4xx（除 429）是源自身问题，重试无意义，直接退出
+            if 400 <= e.code < 500 and e.code != 429:
+                break
         except json.JSONDecodeError:
             last = "返回非 JSON"
+            break  # 返回 HTML 错误页，重试也是 HTML
         except Exception as e:
             last = f"{type(e).__name__}: {str(e)[:60]}"
-        time.sleep(1)
+        # 指数退避：并发打满时连接层会掐断请求，退避后重试更稳
+        if attempt < retries - 1:
+            time.sleep(0.8 * (2 ** attempt))
     raise RuntimeError(last)
 
 

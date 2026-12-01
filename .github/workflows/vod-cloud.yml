@@ -31,6 +31,16 @@ concurrency:
   group: vod-cloud
   cancel-in-progress: true
 
+# 权限声明（2026-12-01 补）
+#
+# 为什么必须显式写：仓库若把默认 GITHUB_TOKEN 权限设为 read-only，
+# git-auto-commit-action 会静默失败（步骤带了 continue-on-error: true，
+# 连报错都被吞掉）→ CI 境外节点跑出来的权威巡检结果永远落不了库，
+# 仓库里留着的是本机口径的旧文件（含本机代理故障的过滤结果）。
+# 后果：仓库状态 ≠ 生产状态，本地复现时结论全错。
+permissions:
+  contents: write
+
 jobs:
   # ───────────────────────── 测试门禁 ─────────────────────────
   test:
@@ -62,6 +72,23 @@ jobs:
         working-directory: vod-worker
         run: npm run test:integration
 
+      - name: 构建单文件产物 + 漂移检查
+        working-directory: vod-worker
+        run: |
+          # dist/worker-bundle.js 是「粘贴代码」部署路径的产物。
+          # 原先是手工产物（入口文件已删除），改了 src 不会同步 ——
+          # 实测发现 dist 里还留着含成人源的旧 SOURCES_JSON_BUNDLE。
+          # 现在 dist 可重复构建，且构建脚本自带成人源自检。
+          npm install --no-audit --no-fund
+          node build-dist.mjs
+          # 漂移检查：重建后与仓库版本不一致 → 说明仓库里的 dist 是陈旧的
+          if ! git diff --quiet -- dist/worker-bundle.js; then
+            echo "::warning::dist/worker-bundle.js 与重建结果不一致，已由本次构建更新"
+            git diff --stat -- dist/worker-bundle.js || true
+          else
+            echo "✓ dist 与源码一致，无漂移"
+          fi
+
   # ───────────────────────── CMS 源池巡检 ─────────────────────────
   check:
     name: CMS 源池巡检
@@ -85,7 +112,11 @@ jobs:
           #
           # 探针词用 3 个（而非 1 个）：单词可能刚好在源站无命中，
           # 多词任一命中即算有搜索能力 → 避免误杀活源
-          python check_sources.py --probe 杀破狼,庆余年,流浪地球 --timeout 15 --max-ms 6000 --workers 8
+          #
+          # 候选池 401 个（2026-12-01 从 GitHub 公开配置批量提取），
+          # 单源最多 4 次请求 → 约 1600 次。并发 12 / 单次超时 12s，
+          # 配合脚本内的指数退避重试，总耗时约 8~12 分钟。
+          python check_sources.py --probe 杀破狼,庆余年,流浪地球 --timeout 12 --max-ms 6000 --workers 12
           echo "sources_json=$(python -c 'import json;print(json.dumps(json.load(open("sources.json"))))')" >> $GITHUB_OUTPUT
 
       - name: 统计搜索通道数（对标饭太硬的核心指标）
@@ -111,6 +142,58 @@ jobs:
           # 底线：成人源零容忍
           assert not any('成人' in str(s.get('name','')) for s in S), "成人源混入启用池"
           print("✓ 成人源零混入")
+
+          # 写入作业摘要 —— 不依赖日志也能读到境外权威口径的关键指标
+          import os as _os
+          ms = sorted(s.get('ms',0) for s in S)
+          med = ms[len(ms)//2] if ms else 0
+          fast = sum(1 for x in ms if x <= 2000)
+          zero = sum(1 for s in S if not (s.get('hits',0) > 0))
+          summary = []
+          summary.append("### CMS 源池巡检（境外节点权威口径）")
+          summary.append("")
+          summary.append(f"- 启用源：**{len(S)}**　独立搜索通道：**{ch}**（对标 25~32）")
+          summary.append(f"- 快源（≤2000ms）：**{fast}/{len(S)}**（{int(fast*100/max(len(S),1))}%，对标 78%）")
+          summary.append(f"- 响应中位数：**{med}ms**　最快：**{ms[0] if ms else 0}ms**")
+          summary.append(f"- 搜索零命中：**{zero}**")
+          summary.append("- 成人源：**0**（已断言）")
+          summary.append("")
+          summary.append("| 源 | 响应 | 分类 | 条目 | 搜索命中 |")
+          summary.append("| --- | --- | --- | --- | --- |")
+          for s in S:
+              summary.append(f"| {s.get('name')} | {s.get('ms')}ms | {s.get('classes')} | {s.get('total')} | {s.get('hits')} |")
+          with open(_os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write("\n".join(summary)+"\n")
+          PY
+
+      - name: 内容库聚类（搜索广度真值口径）
+        working-directory: vod-worker
+        run: |
+          # 关键概念区分（2026-12-01 实测确立）：
+          #   独立搜索通道（运维口径）= 精确指纹（分类数+条目数）分组数
+          #     → 用于省 CF 子请求，同库多域名转故障转移备胎
+          #   独立内容库（广度真值）= 标题口径聚类数
+          #     → 对标饭太硬「32 个独立搜索资产」应该用这个数
+          #
+          # 实测证据：红牛/速博/金鹰点播三个不同域名返回完全相同的标题，
+          # 但条目数分别 119139/119655/119717 → 精确指纹判为三个独立通道，
+          # 实际是同一个采集库 → 精确指纹口径会把广度虚高 5 个。
+          # 而 vod_id 重叠率也不可靠（同库不同域名编号体系不同，重叠 0%）。
+          python cluster_content.py --src sources.json --wd 杀破狼,庆余年,流浪地球 --workers 8
+          python3 - <<'PY'
+          import json, os
+          c = json.load(open('content-clusters.json'))
+          fp = c['fingerprint_channels']; libs = c['content_libraries']
+          print(f"运维口径独立通道 {fp} 个 / 广度真值内容库 {libs} 个（虚高 {fp-libs}）")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write("### 内容库聚类（广度真值）\n\n")
+              f.write(f"- 独立搜索通道（运维口径）：**{fp}**\n")
+              f.write(f"- 独立内容库（广度真值）：**{libs}**\n")
+              f.write(f"- 同库换皮虚高：**{fp-libs}** 个\n\n")
+              f.write("| 内容库 | 源数 | 分类 | 条目 | 域名 |\n| --- | --- | --- | --- | --- |\n")
+              for g in c['groups']:
+                  names = ' | '.join(g['names'])
+                  f.write(f"| {names} | {len(g['names'])} | {g['classes']} | {g['total']} |  |\n")
           PY
 
       - name: 提交巡检结果
@@ -118,7 +201,7 @@ jobs:
         continue-on-error: true
         with:
           commit_message: "chore(vod): 源池巡检更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md"
+          file_pattern: "vod-worker/sources.json vod-worker/sources-report.md vod-worker/content-clusters.json"
 
   # ───────────────────────── drpy 适配器探测 ─────────────────────────
   drpy-probe:

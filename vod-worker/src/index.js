@@ -89,7 +89,7 @@ const DEFAULT_SOURCES = [
   { id: 'mdzy', name: '魔都资源', url: 'https://www.mdzyapi.com/api.php/provide/vod/from/modum3u8/', enabled: true },
 ];
 
-const SOURCES_JSON_BUNDLE = "[{\"id\": \"slapibf\", \"name\": \"森林资源\", \"url\": \"https://slapibf.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 42, \"total\": 266331, \"searchHits\": 20, \"ms\": 319, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"bfzyapi\", \"name\": \"暴風资源\", \"url\": \"https://bfzyapi.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 49, \"total\": 174341, \"searchHits\": 20, \"ms\": 371, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"155api\", \"name\": \"155资源\", \"url\": \"https://155api.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 24, \"total\": 194793, \"searchHits\": 20, \"ms\": 114, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"ukuapi\", \"name\": \"尤酷资源\", \"url\": \"https://api.ukuapi.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 29, \"total\": 61449, \"searchHits\": 2, \"ms\": 470, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"jszyapi\", \"name\": \"极速资源\", \"url\": \"https://jszyapi.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 48, \"total\": 118052, \"searchHits\": 1, \"ms\": 74, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"dyttzyapi\", \"name\": \"电影天堂\", \"url\": \"http://caiji.dyttzyapi.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 32, \"total\": 85375, \"searchHits\": 1, \"ms\": 298, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"apibdzy\", \"name\": \"百度资源\", \"url\": \"https://api.apibdzy.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 54, \"total\": 49880, \"searchHits\": 1, \"ms\": 353, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"jingpinx\", \"name\": \"精品资源\", \"url\": \"http://www.jingpinx.com/api.php/provide/vod/\", \"enabled\": true, \"searchable\": 1, \"quickSearch\": 1, \"timeout\": 8, \"classes\": 29, \"total\": 69691, \"searchHits\": 1, \"ms\": 574, \"searchMs\": 0, \"error\": \"\"}, {\"id\": \"jkunzyapi\", \"name\": \"jkun资源\", \"url\": \"https://jkunzyapi.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 10, \"classes\": 25, \"total\": 136074, \"searchHits\": 0, \"ms\": 86, \"searchMs\": 0, \"error\": \"搜索零命中，待复核\"}, {\"id\": \"vnzyz\", \"name\": \"越南资源\", \"url\": \"https://vnzyz.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 10, \"classes\": 21, \"total\": 13101, \"searchHits\": 0, \"ms\": 229, \"searchMs\": 0, \"error\": \"搜索零命中，待复核\"}, {\"id\": \"madouse\", \"name\": \"魔法资源\", \"url\": \"http://madouse.la/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 8, \"total\": 150900, \"searchHits\": 0, \"ms\": 810, \"searchMs\": 0, \"error\": \"搜索零命中，待复核\"}, {\"id\": \"fhapi9\", \"name\": \"废柴资源\", \"url\": \"http://fhapi9.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 32, \"total\": 239945, \"searchHits\": 0, \"ms\": 582, \"searchMs\": 0, \"error\": \"搜索零命中，待复核\"}, {\"id\": \"tyyszy\", \"name\": \"天涯资源\", \"url\": \"http://tyyszy.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 39, \"total\": 77888, \"searchHits\": 0, \"ms\": 237, \"searchMs\": 0, \"error\": \"返回非 JSON\"}, {\"id\": \"suoniapi\", \"name\": \"索尼资源\", \"url\": \"https://suoniapi.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 61, \"total\": 150222, \"searchHits\": 0, \"ms\": 108, \"searchMs\": 0, \"error\": \"返回非 JSON\"}, {\"id\": \"ddapi\", \"name\": \"滴滴资源\", \"url\": \"https://api.ddapi.cc/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 28, \"total\": 47653, \"searchHits\": 0, \"ms\": 240, \"searchMs\": 0, \"error\": \"DNS 解析失败\"}, {\"id\": \"ffzy_tv\", \"name\": \"非凡影视\", \"url\": \"https://ffzy.tv/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 0, \"total\": 0, \"searchHits\": 0, \"ms\": 1448, \"searchMs\": 0, \"error\": \"HTTP 403\"}, {\"id\": \"ffzyapi\", \"name\": \"非凡采集\", \"url\": \"http://cj.ffzyapi.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 0, \"total\": 0, \"searchHits\": 0, \"ms\": 1092, \"searchMs\": 0, \"error\": \"返回非 JSON\"}, {\"id\": \"lziapi\", \"name\": \"量子资源\", \"url\": \"https://cj.lziapi.com/api.php/provide/vod/\", \"enabled\": false, \"searchable\": 1, \"quickSearch\": 0, \"timeout\": 12, \"classes\": 0, \"total\": 0, \"searchHits\": 0, \"ms\": 1151, \"searchMs\": 0, \"error\": \"返回非 JSON\"}]";
+const SOURCES_JSON_BUNDLE = "[{\"id\":\"ffzy\",\"name\":\"非凡影视\",\"url\":\"https://ffzy.tv/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":31,\"total\":99365,\"hits\":8,\"searchHits\":8,\"ms\":401,\"searchMs\":517,\"error\":\"\"},{\"id\":\"ffzy2\",\"name\":\"非凡www\",\"url\":\"https://www.ffzy.tv/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":31,\"total\":99365,\"hits\":8,\"searchHits\":8,\"ms\":731,\"searchMs\":716,\"error\":\"\"},{\"id\":\"ffzyapi\",\"name\":\"非凡采集\",\"url\":\"https://api.ffzyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":31,\"total\":99365,\"hits\":8,\"searchHits\":8,\"ms\":751,\"searchMs\":771,\"error\":\"\"},{\"id\":\"bdzy\",\"name\":\"百度资源\",\"url\":\"https://api.apibdzy.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":54,\"total\":49881,\"hits\":7,\"searchHits\":7,\"ms\":1179,\"searchMs\":1824,\"error\":\"\"},{\"id\":\"jszy\",\"name\":\"极速资源\",\"url\":\"https://jszyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":48,\"total\":118059,\"hits\":-1,\"searchHits\":-1,\"ms\":1073,\"searchMs\":0,\"error\":\"\"},{\"id\":\"360zy\",\"name\":\"360资源\",\"url\":\"https://360zy.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":51,\"total\":76200,\"hits\":3,\"searchHits\":3,\"ms\":691,\"searchMs\":678,\"error\":\"\"},{\"id\":\"mdzy\",\"name\":\"魔都资源\",\"url\":\"https://www.mdzyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":42,\"total\":92704,\"hits\":8,\"searchHits\":8,\"ms\":2605,\"searchMs\":1058,\"error\":\"\"},{\"id\":\"gsm\",\"name\":\"光速资源\",\"url\":\"https://api.guangsuapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":44,\"total\":119728,\"hits\":-1,\"searchHits\":-1,\"ms\":912,\"searchMs\":0,\"error\":\"\"},{\"id\":\"jyzy\",\"name\":\"金鹰资源\",\"url\":\"https://jyzyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":44,\"total\":119708,\"hits\":-1,\"searchHits\":-1,\"ms\":894,\"searchMs\":0,\"error\":\"\"},{\"id\":\"zuid\",\"name\":\"最大资源\",\"url\":\"https://api.zuidapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":59,\"total\":126559,\"hits\":20,\"searchHits\":20,\"ms\":1073,\"searchMs\":896,\"error\":\"\"},{\"id\":\"wujin\",\"name\":\"无尽资源\",\"url\":\"https://api.wujinapi.me/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":63,\"total\":126382,\"hits\":-1,\"searchHits\":-1,\"ms\":2555,\"searchMs\":0,\"error\":\"\"},{\"id\":\"wujin2\",\"name\":\"无尽备用\",\"url\":\"https://api.wujinapi.cc/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":63,\"total\":126387,\"hits\":-1,\"searchHits\":-1,\"ms\":1318,\"searchMs\":0,\"error\":\"\"},{\"id\":\"wujin3\",\"name\":\"无尽主域\",\"url\":\"https://api.wujinapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":63,\"total\":126387,\"hits\":9,\"searchHits\":9,\"ms\":872,\"searchMs\":4661,\"error\":\"\"},{\"id\":\"hongniu\",\"name\":\"红牛资源\",\"url\":\"https://www.hongniuzy2.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":44,\"total\":119135,\"hits\":8,\"searchHits\":8,\"ms\":1232,\"searchMs\":1096,\"error\":\"\"},{\"id\":\"hhzy\",\"name\":\"豪华资源\",\"url\":\"https://hhzyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":48,\"total\":118818,\"hits\":8,\"searchHits\":8,\"ms\":814,\"searchMs\":1078,\"error\":\"\"},{\"id\":\"iqiyi\",\"name\":\"爱奇艺\",\"url\":\"https://iqiyizyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":43,\"total\":71700,\"hits\":9,\"searchHits\":9,\"ms\":1195,\"searchMs\":2067,\"error\":\"\"},{\"id\":\"iqiyi2\",\"name\":\"爱奇艺www\",\"url\":\"https://www.iqiyizyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":43,\"total\":71700,\"hits\":9,\"searchHits\":9,\"ms\":1317,\"searchMs\":1483,\"error\":\"\"},{\"id\":\"maoyan\",\"name\":\"猫眼资源\",\"url\":\"https://api.maoyanapi.top/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":53,\"total\":34742,\"hits\":6,\"searchHits\":6,\"ms\":144,\"searchMs\":519,\"error\":\"\"},{\"id\":\"maoyan2\",\"name\":\"猫眼主域\",\"url\":\"https://www.maoyanzy.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":53,\"total\":34742,\"hits\":6,\"searchHits\":6,\"ms\":2343,\"searchMs\":1664,\"error\":\"\"},{\"id\":\"jying\",\"name\":\"金鹰点播\",\"url\":\"https://jinyingzy.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":44,\"total\":119713,\"hits\":8,\"searchHits\":8,\"ms\":1134,\"searchMs\":1436,\"error\":\"\"},{\"id\":\"dyttcj\",\"name\":\"电影天堂\",\"url\":\"https://api.dyttcj.com/api.php/provide/vod/at/json/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":32,\"total\":85375,\"hits\":7,\"searchHits\":7,\"ms\":1300,\"searchMs\":763,\"error\":\"\"},{\"id\":\"apibfzy\",\"name\":\"暴风资源\",\"url\":\"https://apibfzy.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":49,\"total\":174345,\"hits\":20,\"searchHits\":20,\"ms\":1177,\"searchMs\":1508,\"error\":\"\"},{\"id\":\"lzzy\",\"name\":\"量子资源\",\"url\":\"https://lzzyapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":40,\"total\":166344,\"hits\":20,\"searchHits\":20,\"ms\":1329,\"searchMs\":1465,\"error\":\"\"},{\"id\":\"xinlang\",\"name\":\"新浪资源\",\"url\":\"https://api.xinlangapi.me/xinlangapi.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":48,\"total\":119759,\"hits\":8,\"searchHits\":8,\"ms\":1271,\"searchMs\":1530,\"error\":\"\"},{\"id\":\"subocj\",\"name\":\"速博资源\",\"url\":\"https://subocj.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":44,\"total\":119651,\"hits\":8,\"searchHits\":8,\"ms\":2057,\"searchMs\":1476,\"error\":\"\"},{\"id\":\"rytv\",\"name\":\"如意资源\",\"url\":\"https://bycj.rytvapi.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":39,\"total\":91116,\"hits\":6,\"searchHits\":6,\"ms\":758,\"searchMs\":714,\"error\":\"\"},{\"id\":\"moducj\",\"name\":\"魔都采集\",\"url\":\"https://caiji.moduapi.cc/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":42,\"total\":92704,\"hits\":8,\"searchHits\":8,\"ms\":1556,\"searchMs\":1315,\"error\":\"\"},{\"id\":\"zeqaht\",\"name\":\"则奇资源\",\"url\":\"https://api.zeqaht.com/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":48,\"total\":45905,\"hits\":4,\"searchHits\":4,\"ms\":1905,\"searchMs\":1584,\"error\":\"\"},{\"id\":\"jszy2\",\"name\":\"极速m3u8\",\"url\":\"https://jszyapi.com/api.php/provide/vod/from/jsm3u8/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":48,\"total\":118059,\"hits\":-1,\"searchHits\":-1,\"ms\":1081,\"searchMs\":0,\"error\":\"\"},{\"id\":\"mdzy2\",\"name\":\"魔都m3u8\",\"url\":\"https://www.mdzyapi.com/api.php/provide/vod/from/modum3u8/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":42,\"total\":92698,\"hits\":8,\"searchHits\":8,\"ms\":1314,\"searchMs\":1157,\"error\":\"\"},{\"id\":\"gsm2\",\"name\":\"光速m3u8\",\"url\":\"https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":0,\"timeout\":8,\"classes\":44,\"total\":119728,\"hits\":-1,\"searchHits\":-1,\"ms\":1243,\"searchMs\":0,\"error\":\"\"},{\"id\":\"hn2\",\"name\":\"红牛m3u8\",\"url\":\"https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":44,\"total\":119135,\"hits\":8,\"searchHits\":8,\"ms\":2179,\"searchMs\":1136,\"error\":\"\"},{\"id\":\"360zy2\",\"name\":\"360m3u8\",\"url\":\"https://360zy.com/api.php/provide/vod/from/360zy/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":51,\"total\":76197,\"hits\":3,\"searchHits\":3,\"ms\":661,\"searchMs\":657,\"error\":\"\"},{\"id\":\"ffzy4\",\"name\":\"非凡5.tv\",\"url\":\"https://ffzy5.tv/api.php/provide/vod/\",\"enabled\":true,\"searchable\":1,\"quickSearch\":1,\"timeout\":8,\"classes\":31,\"total\":99365,\"hits\":8,\"searchHits\":8,\"ms\":1906,\"searchMs\":713,\"error\":\"\"}]";
 let SOURCES = DEFAULT_SOURCES;
 
 /** 运行时判定为成人站的源（分类表确认后拉黑，整源排除） */
@@ -101,26 +101,72 @@ const screenedSources = new Set();
 /**
  * 载入源池：优先 env.SOURCES_JSON，其次打包进来的 sources.json
  * 源池条目带巡检统计（hits/total/ms），用于质量评分
+ *
+ * 【2026-12-01 安全加固】载入后统一过一道「准入闸门」：
+ *   1. 拉黑名单里的成人源域名（即使上游注入时漏判也拦下）
+ *   2. 只保留显式 enabled !== false 的源（缺省不放行）
+ *   3. 丢弃没有合法 http(s) URL 的条目
+ *
+ * 为什么必须做（实测证据）：
+ *   原先 SOURCES_JSON_BUNDLE 是手工粘贴的旧快照，里面含 slapibf（74% 成人
+ *   分类）和 155api（83% 成人分类）两个成人源且 enabled=true。线上正常路径
+ *   走 env.SOURCES_JSON 所以不暴露，但 env 一旦缺失（首次部署 / 变量被清 /
+ *   本地 wrangler dev），这两个成人源就会被启用 —— 内容质量底线被打破。
+ *   运行时筛查 screenAdultSource 是异步触发的，存在窗口期，
+ *   所以准入闸门必须同步、在载入那一刻就生效。
  */
+const ADULT_DENY_HOSTS = new Set([
+  'slapibf.com', 'chujia.cc', 'apiyutu.com', '155api.com', 'apilsbzy1.com',
+  'apidanaizi.com', 'fhapi9.com', 'dadiapi.com', 'vnzyz.com', 'xingba222.com',
+  'api.11bat.com', 'madouse.la',
+]);
+
+function sanitizeSourcePool(list) {
+  const out = [];
+  let droppedAdult = 0;
+  let droppedDisabled = 0;
+  let droppedBadUrl = 0;
+  for (const s of list || []) {
+    if (!s || typeof s !== 'object') continue;
+    const url = String(s.url || '');
+    if (!/^https?:\/\//i.test(url)) { droppedBadUrl++; continue; }
+    let host = '';
+    try { host = new URL(url).host.toLowerCase(); } catch (e) { droppedBadUrl++; continue; }
+    if (ADULT_DENY_HOSTS.has(host)) { droppedAdult++; continue; }
+    // 显式关闭的源不放行；未标注 enabled 的按不放行处理（默认安全）
+    if (s.enabled === false) { droppedDisabled++; continue; }
+    if (s.enabled !== true) { droppedDisabled++; continue; }
+    out.push(s);
+  }
+  if (droppedAdult || droppedDisabled || droppedBadUrl) {
+    console.warn(
+      `[source-gate] 准入闸门拦下：成人源 ${droppedAdult}，未启用/关闭 ${droppedDisabled}，URL 非法 ${droppedBadUrl}；放行 ${out.length} 个`
+    );
+  }
+  return out;
+}
+
 async function loadSources(env) {
+  let parsed = null;
   if (env && env.SOURCES_JSON) {
     try {
-      const parsed = JSON.parse(env.SOURCES_JSON);
-      if (Array.isArray(parsed) && parsed.length) {
-        SOURCES = parsed;
-        return;
+      const p = JSON.parse(env.SOURCES_JSON);
+      if (Array.isArray(p) && p.length) parsed = p;
+    } catch (e) { /* 用默认 */ }
+  }
+  if (!parsed) {
+    try {
+      if (typeof SOURCES_JSON_BUNDLE !== 'undefined' && SOURCES_JSON_BUNDLE) {
+        const p = JSON.parse(SOURCES_JSON_BUNDLE);
+        if (Array.isArray(p) && p.length) parsed = p;
       }
     } catch (e) { /* 用默认 */ }
   }
-  try {
-    if (typeof SOURCES_JSON_BUNDLE !== 'undefined' && SOURCES_JSON_BUNDLE) {
-      const parsed = JSON.parse(SOURCES_JSON_BUNDLE);
-      if (Array.isArray(parsed) && parsed.length) {
-        SOURCES = parsed;
-        return;
-      }
-    }
-  } catch (e) { /* 用默认 */ }
+  if (parsed) {
+    const clean = sanitizeSourcePool(parsed);
+    if (clean.length) { SOURCES = clean; return; }
+    console.warn('[source-gate] 注入源池过闸后为空，回落内置默认源');
+  }
 }
 
 /**

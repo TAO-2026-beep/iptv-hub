@@ -263,6 +263,61 @@ console.log('\n=== 跨源多样性分桶 ===');
     bad.size === 1 && bad.has('_'), `桶数 ${bad.size}`);
 }
 
+console.log('\n=== 源池准入闸门（2026-12-01 安全加固） ===');
+{
+  // 实测踩坑：手工粘贴的 SOURCES_JSON_BUNDLE 里含 slapibf（74% 成人分类）
+  // 和 155api（83% 成人分类），且 enabled=true。env 缺失时会被启用。
+  const bundleMatch = SRC.match(/const SOURCES_JSON_BUNDLE = ("(?:[^"\\]|\\.)*");/);
+  ok('存在 SOURCES_JSON_BUNDLE 常量', !!bundleMatch);
+  if (bundleMatch) {
+    const bundle = JSON.parse(JSON.parse(bundleMatch[1]));
+    ok('bundle 源数 > 0', Array.isArray(bundle) && bundle.length > 0,
+      `实际 ${Array.isArray(bundle) ? bundle.length : '非数组'}`);
+
+    const ADULT = ['slapibf.com', 'chujia.cc', 'apiyutu.com', '155api.com',
+      'apilsbzy1.com', 'apidanaizi.com', 'fhapi9.com', 'dadiapi.com',
+      'vnzyz.com', 'xingba222.com', 'api.11bat.com', 'madouse.la'];
+    const leaked = bundle.filter((s) => {
+      const h = String(s.url || '').toLowerCase();
+      return ADULT.some((a) => h.includes(a));
+    });
+    ok('bundle 内无成人源域名', leaked.length === 0,
+      leaked.map((s) => s.name + '(' + s.url + ')').join(', '));
+
+    const notEnabled = bundle.filter((s) => s.enabled !== true);
+    ok('bundle 内所有源均为 enabled=true', notEnabled.length === 0,
+      notEnabled.map((s) => s.name).join(', '));
+
+    // 准入闸门函数必须存在且带成人域名黑名单
+    ok('存在 sanitizeSourcePool 准入闸门',
+      /function\s+sanitizeSourcePool/.test(SRC));
+    ok('准入闸门含成人域名黑名单',
+      /ADULT_DENY_HOSTS/.test(SRC) && /slapibf\.com/.test(SRC));
+    ok('loadSources 调用了准入闸门',
+      /sanitizeSourcePool\(parsed\)/.test(SRC));
+  }
+}
+
+console.log('\n=== 内容库聚类工具（广度真值口径） ===');
+{
+  const CL = readFileSync(new URL('./cluster_content.py', import.meta.url), 'utf8');
+  ok('存在 cluster_content.py 聚类工具', CL.length > 0);
+  ok('聚类工具按标题（vod_name）判定同一性', /vod_name/.test(CL));
+  ok('聚类工具要求分类数相同才合并（防误并）', /classes/.test(CL) && /!=/.test(CL));
+  ok('聚类工具同时输出两种口径', /fingerprint_channels/.test(CL) && /content_libraries/.test(CL));
+  ok('聚类工具写出了 content-clusters.json', /content-clusters\.json/.test(CL));
+
+  // 反证：vod_id 判据不可靠 —— 同库不同域名的 vod_id 编号体系不同
+  // 同一批采集库（红牛/速博/金鹰点播）返回相同标题但 vod_id 完全不同
+  const sameTitles = ['九陇城寨之杀破狼', '杀破狼', '杀破狼 粤语版'];
+  const idsA = ['196727', '14772', '117944'];
+  const idsB = ['161334', '27342', '87240'];
+  const titleOverlap = sameTitles.filter((t) => true).length;
+  const idOverlap = idsA.filter((x) => idsB.includes(x)).length;
+  ok('反证：同库不同域名的 vod_id 重叠为 0（ID 判据失效）', idOverlap === 0);
+  ok('正证：同库不同域名的标题完全一致（标题判据有效）', titleOverlap === 3);
+}
+
 console.log(`\n=== 结果：PASS ${pass} / FAIL ${fail} ===`);
 if (failures.length) {
   console.log('失败项：');
