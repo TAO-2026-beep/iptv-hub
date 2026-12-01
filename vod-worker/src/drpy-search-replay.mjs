@@ -264,8 +264,49 @@ export function runSearchReplay(code, ctx) {
       return s;
     },
     是否正版: () => false,
-    fetch_params: { headers: { 'User-Agent': 'Mozilla/5.0' } },
   };
+
+    // ── drpy2 引擎全局量补齐（2026-12-01 实测：缺任一个都是 "xxx is not defined"）──
+    //
+    // 证据：CI 境外探测 138 个适配器，失败分布里
+    //   rule_fetch_params is not defined  6 个
+    //   KEY is not defined                 6 个
+    //   rule / getHeaders / MOBILE_UA     各 1 个
+    // → 共 15 个源纯粹因为缺这些全局量而失败，不是源失效。
+    //
+    // 语义（查 drpy2.mjs 与真实源确认，不是猜）：
+    //   rule_fetch_params —— 请求参数对象 {headers, withHeaders, redirect}
+    //                        源里典型用法：rule_fetch_params.headers.Cookie
+    //   fetch_params      —— 同上，片段里另一种叫法
+    //   rule              —— 规则对象（片段里读 rule.xxx）
+    //   KEY / RKEY        —— 加密 key（片段用它做 sign / 解密）
+    //   getHeaders        —— 取请求头
+    //   MOBILE_UA         —— drpy2 的 UA 占位符（headers:{"User-Agent":"MOBILE_UA"}）
+    //   RULE_CK           —— 存储 cookie 的键（setItem(RULE_CK, cookie)）
+  const UA_MOBILE = 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
+  const UA_DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+  const defaultHeaders = { 'User-Agent': UA_MOBILE };
+  const ruleFetchParams = {
+      headers: { ...defaultHeaders },
+      withHeaders: true,
+      redirect: 0,
+      timeout: 15000,
+    };
+    sandbox.rule_fetch_params = ruleFetchParams;
+    sandbox.fetch_params = ruleFetchParams;
+    sandbox.rule = { ...(ctx.rule || {}) };
+    sandbox.KEY = ctx.KEY || '';
+    sandbox.RKEY = ctx.RKEY || ctx.KEY || '';
+    sandbox.getHeaders = () => ({ ...defaultHeaders });
+    sandbox.MOBILE_UA = UA_MOBILE;
+    sandbox.PC_UA = UA_DESKTOP;
+    sandbox.USER_AGENT = UA_MOBILE;
+    sandbox.RULE_CK = 'RULE_CK';
+    // setItem/getItem：drpy2 的键值存储（片段用它存 cookie 等）
+    const store = new Map();
+    sandbox.setItem = (k, v) => { store.set(String(k), v); return v; };
+    sandbox.getItem = (k) => (store.has(String(k)) ? store.get(String(k)) : '');
+    sandbox.removeItem = (k) => { store.delete(String(k)); };
 
   const names = Object.keys(sandbox);
   const vals = names.map((k) => sandbox[k]);

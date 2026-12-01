@@ -9,6 +9,7 @@
  *
  * 运行：node test-replay-search.mjs
  */
+import { readFileSync } from 'node:fs';
 import { runSearchReplay, normalizeSearchItems } from './src/drpy-search-replay.mjs';
 
 let pass = 0;
@@ -163,6 +164,23 @@ console.log('\n=== 录制模式（record-then-replay）===');
   ok('执行遍命中池后产出结果', ex.ok && ex.list.length === 1, ex.error || `实际 ${ex.list.length}`);
   ok('执行遍结果标题正确', ex.ok && ex.list[0] && ex.list[0].vod_name === '杀破狼2',
     ex.ok && ex.list[0] ? ex.list[0].vod_name : '无');
+}
+
+console.log('\n=== drpy2 引擎全局量补齐（2026-12-01） ===');
+{
+  // CI 境外探测实证：138 个适配器里 15 个纯粹因为缺这些全局量而失败
+  //   rule_fetch_params is not defined  6 个
+  //   KEY is not defined                 6 个
+  //   rule / getHeaders / MOBILE_UA     各 1 个
+  const RS = readFileSync(new URL('./src/drpy-search-replay.mjs', import.meta.url), 'utf8');
+  const need = ['rule_fetch_params', 'KEY', 'RKEY', 'rule', 'getHeaders', 'MOBILE_UA', 'RULE_CK', 'setItem', 'getItem'];
+  for (const n of need) {
+    ok(`沙箱提供 ${n}`, new RegExp('sandbox\\.' + n + '\\s*=').test(RS) || new RegExp('\\b' + n + '\\s*:').test(RS));
+  }
+  // 关键：这些赋值必须在对象字面量之外（否则 TDZ 报错）
+  const litEnd = RS.indexOf('const names = Object.keys(sandbox);');
+  ok('全局量赋值在字面量之外（避免 TDZ）', litEnd > 0 && RS.lastIndexOf('sandbox.rule_fetch_params =') < litEnd);
+  ok('沙箱对象字面量已闭合', /const sandbox = \{[\s\S]*?\n  \};/.test(RS));
 }
 
 console.log(`\n=== 结果：PASS ${pass} / FAIL ${fail} ===`);
