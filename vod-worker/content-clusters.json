@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01 07:29:38",
-  "sources_total": 55,
-  "measured": 54,
+  "generated_at": "2026-12-01 07:55:07",
+  "sources_total": 53,
+  "measured": 52,
   "unmeasured": 1,
   "fingerprint_channels": 27,
   "content_libraries": 18,
@@ -54,24 +54,6 @@
     },
     {
       "names": [
-        "cj.lzcaiji.com",
-        "lzizy1.com",
-        "量子m3u8",
-        "量子资源",
-        "量子采集"
-      ],
-      "urls": [
-        "https://cj.lzcaiji.com/api.php/provide/vod",
-        "https://lzizy1.com/api.php/provide/vod",
-        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
-        "https://lzzyapi.com/api.php/provide/vod/",
-        "https://cj.lziapi.com/api.php/provide/vod/"
-      ],
-      "classes": 40,
-      "total": 166369
-    },
-    {
-      "names": [
         "app.bfzyapi.com",
         "by.bfzyapi.com",
         "暴風资源",
@@ -85,6 +67,22 @@
       ],
       "classes": 49,
       "total": 174353
+    },
+    {
+      "names": [
+        "cj.lzcaiji.com",
+        "lzizy1.com",
+        "量子m3u8",
+        "量子采集"
+      ],
+      "urls": [
+        "https://cj.lzcaiji.com/api.php/provide/vod",
+        "https://lzizy1.com/api.php/provide/vod",
+        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
+        "https://cj.lziapi.com/api.php/provide/vod/"
+      ],
+      "classes": 40,
+      "total": 166369
     },
     {
       "names": [
@@ -168,7 +166,7 @@
         "https://api.ukuapi88.com/api.php/provide/vod"
       ],
       "classes": 29,
-      "total": 61091
+      "total": 61099
     },
     {
       "names": [
@@ -208,18 +206,6 @@
     },
     {
       "names": [
-        "猫眼主域",
-        "猫眼资源"
-      ],
-      "urls": [
-        "https://www.maoyanzy.com/api.php/provide/vod/",
-        "https://api.maoyanapi.top/api.php/provide/vod/"
-      ],
-      "classes": 53,
-      "total": 34743
-    },
-    {
-      "names": [
         "ikunzyapi.com"
       ],
       "urls": [
@@ -247,6 +233,16 @@
       ],
       "classes": 48,
       "total": 45909
+    },
+    {
+      "names": [
+        "猫眼资源"
+      ],
+      "urls": [
+        "https://api.maoyanapi.top/api.php/provide/vod/"
+      ],
+      "classes": 53,
+      "total": 34743
     },
     {
       "names": [
