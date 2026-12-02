@@ -579,6 +579,33 @@
       }
     },
     {
+      "key": "cms_bfzy",
+      "name": "★暴风资源",
+      "type": 1,
+      "api": "https://apibfzy.com/api.php/provide/vod/ac/detail",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_dytt",
+      "name": "★电影天堂",
+      "type": 1,
+      "api": "https://api.dyttcj.com/api.php/provide/vod/at/json/ac/detail",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "cms_bdzy",
+      "name": "★百度资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/ac/detail",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
       "key": "cms_iqiyi2",
       "name": "★爱奇艺www",
       "type": 1,
