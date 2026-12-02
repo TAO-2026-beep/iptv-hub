@@ -96,7 +96,9 @@ const all = ls.trim().split('\n').filter(Boolean).map((line) => {
 console.log(`提交内文件 ${all.length} 个`);
 
 const changed = new Set();
-const raw = git('diff', '--raw', '--no-abbrev', BASE_COMMIT, LOCAL_COMMIT);
+// 关键：中文路径必须关闭 quotepath，否则 diff 输出带引号，
+// 与 ls-tree 的无引号路径匹配不上 → 中文 blob 被当成"无需上传"→ tree 报 not a valid blob
+const raw = git('-c', 'core.quotepath=false', 'diff', '--raw', '--no-abbrev', BASE_COMMIT, LOCAL_COMMIT);
 for (const line of raw.trim().split('\n')) {
   if (!line) continue;
   const mm = line.match(/^:\d{6} \d{6} [0-9a-f]+ [0-9a-f]+ ([A-Z])\d*\t(.*)$/);
