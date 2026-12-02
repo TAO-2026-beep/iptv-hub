@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01 09:18:21",
-  "sources_total": 55,
-  "measured": 54,
+  "generated_at": "2026-12-02 04:57:37",
+  "sources_total": 52,
+  "measured": 51,
   "unmeasured": 1,
-  "fingerprint_channels": 27,
+  "fingerprint_channels": 29,
   "content_libraries": 18,
   "groups": [
     {
@@ -30,27 +30,7 @@
         "https://jyzyapi.com/api.php/provide/vod/"
       ],
       "classes": 44,
-      "total": 119182
-    },
-    {
-      "names": [
-        "ffzy1.tv",
-        "非凡5.tv",
-        "非凡www",
-        "非凡影视",
-        "非凡采集",
-        "非凡采集2"
-      ],
-      "urls": [
-        "http://ffzy1.tv/api.php/provide/vod",
-        "https://ffzy5.tv/api.php/provide/vod/",
-        "https://www.ffzy.tv/api.php/provide/vod/",
-        "https://ffzy.tv/api.php/provide/vod/",
-        "https://api.ffzyapi.com/api.php/provide/vod/",
-        "https://cj.ffzyapi.com/api.php/provide/vod/"
-      ],
-      "classes": 31,
-      "total": 99368
+      "total": 119226
     },
     {
       "names": [
@@ -68,7 +48,7 @@
         "https://cj.lziapi.com/api.php/provide/vod/"
       ],
       "classes": 40,
-      "total": 166369
+      "total": 166538
     },
     {
       "names": [
@@ -84,7 +64,7 @@
         "https://apibfzy.com/api.php/provide/vod/"
       ],
       "classes": 49,
-      "total": 174356
+      "total": 174509
     },
     {
       "names": [
@@ -100,7 +80,7 @@
         "https://caiji.moduapi.cc/api.php/provide/vod/"
       ],
       "classes": 42,
-      "total": 92710
+      "total": 92749
     },
     {
       "names": [
@@ -116,7 +96,7 @@
         "https://hhzyapi.com/api.php/provide/vod/"
       ],
       "classes": 48,
-      "total": 119806
+      "total": 119850
     },
     {
       "names": [
@@ -130,7 +110,7 @@
         "https://cj.rycjapi.com/api.php/provide/vod/"
       ],
       "classes": 39,
-      "total": 91174
+      "total": 91186
     },
     {
       "names": [
@@ -144,7 +124,21 @@
         "https://api.wujinapi.me/api.php/provide/vod/"
       ],
       "classes": 63,
-      "total": 126388
+      "total": 126434
+    },
+    {
+      "names": [
+        "非凡5.tv",
+        "非凡采集",
+        "非凡采集2"
+      ],
+      "urls": [
+        "https://ffzy5.tv/api.php/provide/vod/",
+        "https://api.ffzyapi.com/api.php/provide/vod/",
+        "https://cj.ffzyapi.com/api.php/provide/vod/"
+      ],
+      "classes": 31,
+      "total": 99383
     },
     {
       "names": [
@@ -156,7 +150,7 @@
         "https://360zy.com/api.php/provide/vod/"
       ],
       "classes": 51,
-      "total": 76208
+      "total": 76270
     },
     {
       "names": [
@@ -168,7 +162,7 @@
         "https://api.ukuapi88.com/api.php/provide/vod"
       ],
       "classes": 29,
-      "total": 61102
+      "total": 61122
     },
     {
       "names": [
@@ -180,7 +174,7 @@
         "https://api.dyttcj.com/api.php/provide/vod/at/json/"
       ],
       "classes": 32,
-      "total": 85379
+      "total": 85385
     },
     {
       "names": [
@@ -192,7 +186,7 @@
         "https://api.zuidapi.com/api.php/provide/vod/"
       ],
       "classes": 59,
-      "total": 126562
+      "total": 126586
     },
     {
       "names": [
@@ -204,7 +198,7 @@
         "https://www.iqiyizyapi.com/api.php/provide/vod/"
       ],
       "classes": 43,
-      "total": 71738
+      "total": 71776
     },
     {
       "names": [
@@ -216,7 +210,7 @@
         "https://api.maoyanapi.top/api.php/provide/vod/"
       ],
       "classes": 53,
-      "total": 34743
+      "total": 34752
     },
     {
       "names": [
@@ -226,7 +220,7 @@
         "https://ikunzyapi.com/api.php/provide/vod"
       ],
       "classes": 53,
-      "total": 67886
+      "total": 67893
     },
     {
       "names": [
@@ -236,7 +230,7 @@
         "https://lovedan.net/api.php/provide/vod"
       ],
       "classes": 70,
-      "total": 191407
+      "total": 191520
     },
     {
       "names": [
@@ -246,7 +240,7 @@
         "https://api.zeqaht.com/api.php/provide/vod/"
       ],
       "classes": 48,
-      "total": 45916
+      "total": 45931
     },
     {
       "names": [
@@ -256,7 +250,7 @@
         "https://api.apibdzy.com/api.php/provide/vod/"
       ],
       "classes": 54,
-      "total": 49885
+      "total": 49889
     }
   ]
 }
