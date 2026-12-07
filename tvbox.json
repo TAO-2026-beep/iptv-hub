@@ -823,14 +823,13 @@
   ],
   "lives": [
     {
-      "name": "自建直播(121频道)",
+      "name": "自建直播(345频道)",
       "type": 0,
       "url": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/live.m3u",
-      "playerType": 2,
-      "ua": "okhttp/3.8.1",
+      "playerType": 1,
+      "ua": "okhttp/3.15",
       "epg": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/epg/{name}.json",
-      "logo": "https://epg.112114.xyz/logo/{name}.png",
-      "timeout": 10
+      "logo": "https://epg.112114.xyz/logo/{name}.png"
     }
   ],
   "parses": [

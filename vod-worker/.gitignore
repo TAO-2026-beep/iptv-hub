@@ -1,0 +1,17 @@
+# 依赖目录（由 npm install 生成，不入库）
+node_modules/
+
+# wrangler 本地状态与构建产物
+.wrangler/
+
+# 日志与临时文件
+*.log
+.DS_Store
+_tmp_*
+
+# Cloudflare 部署凭证（含密钥，禁止入库）
+.env
+
+# 转译语料（本地资产，体积大不入库；仅 _muban.json 入库）
+/_assets/*
+!/_assets/_muban.json
