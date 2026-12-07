@@ -1,6 +1,6 @@
 # 聚合接口生成报告
 
-生成时间：2026-11-30 21:03:29（北京时间）
+生成时间：2026-12-07 21:03:43（北京时间）
 
 ## 直播接口 hub/live.m3u
 
@@ -8,26 +8,26 @@
 - 卫视频道：212 个频道
 - 港澳台：81 个频道
 - 金鹰动画：29 个频道
-- 候选源总数：2344
-- 探测确认存活：245
+- 候选源总数：2341
+- 探测确认存活：246
 - 探测失败原因分布：
   - URLError：457
-  - ct：281
-  - http-403：67
+  - ct：284
+  - http-403：68
   - http-404：40
-  - http-500：26
-  - TimeoutError：16
+  - http-500：25
+  - TimeoutError：17
   - m3u8-body：14
-  - http-429：12
+  - http-429：10
   - http-502：9
   - http-523：4
   - http-304：3
   - unknown-ct：3
+  - html-page：2
   - http-302：1
-  - ConnectionResetError：1
+  - RemoteDisconnected：1
   - http-418：1
   - http-504：1
-  - html-page：1
   - http-409：1
 
 ## 点播接口 hub/tvbox.json

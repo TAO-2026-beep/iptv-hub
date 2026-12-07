@@ -19,9 +19,9 @@ https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/tvbox.json
 [![IPTV 订阅](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/shield.json)](https://github.com/TAO-2026-beep/iptv-hub)
 
 <!-- STATUS_START -->
-- 最近更新：2026-11-30 21:03:29（北京时间）
+- 最近更新：2026-12-07 21:03:43（北京时间）
 - 配置源健康：4/4 可用
-- 直播：345 个频道，2344 个候选源，探测存活 245
+- 直播：345 个频道，2341 个候选源，探测存活 246
   - 央视：23 个频道
   - 卫视：212 个频道
   - 港台：81 个频道
