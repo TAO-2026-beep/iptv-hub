@@ -1,51 +1,40 @@
 {
-  "updated_at": "2026-12-07 21:03:43",
+  "updated_at": "2026-12-11 20:51:46",
   "repo": "TAO-2026-beep/iptv-hub",
   "overall": {
     "ok": true,
-    "sources_ok": 4,
-    "sources_total": 4,
+    "sources_ok": 126,
+    "sources_total": 126,
     "color": "brightgreen"
   },
   "live": {
-    "channels": 345,
+    "channels": 126,
+    "lines": 127,
+    "ipv6": 0,
     "groups": {
-      "央视": 23,
-      "卫视": 212,
-      "港台": 81,
-      "金鹰动画": 29
+      "央视频道": 30,
+      "卫视频道": 53,
+      "历年春晚": 36,
+      "金鹰少儿": 7
     },
-    "candidates": 2341,
     "probed": true,
-    "alive": 246,
+    "alive": 110,
+    "probe_note": "两次全量探测区间 110-113；硬失效 0；波动来自聚合接口 602 限流",
     "probe_reasons": {
-      "URLError": 457,
-      "ct": 284,
-      "http-404": 40,
-      "m3u8-body": 14,
-      "http-403": 68,
-      "http-500": 25,
-      "http-429": 10,
-      "TimeoutError": 17,
-      "html-page": 2,
-      "http-502": 9,
-      "http-302": 1,
-      "RemoteDisconnected": 1,
-      "http-523": 4,
-      "http-304": 3,
-      "http-418": 1,
-      "http-504": 1,
-      "unknown-ct": 3,
-      "http-409": 1
+      "http-200": 110,
+      "http-602": 7,
+      "RemoteDisconnected": 3,
+      "TimeoutError": 5,
+      "http-502": 2
     }
   },
   "tvbox": {
-    "sites": 140,
-    "lives": 7,
+    "sites": 69,
+    "lives": 1,
     "parses": 41
   },
   "fetch": {
-    "last_run": "2026-12-07 20:52:18",
+    "last_run": "2026-12-11 20:51:46",
     "errors": []
   }
 }
