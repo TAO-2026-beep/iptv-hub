@@ -19,7 +19,7 @@
       "api": "csp_MyDriveGuard",
       "changeable": 0,
       "indexs": 0,
-      "searchable": 1,
+      "searchable": 0,
       "style": {
         "type": "oval"
       },
@@ -99,7 +99,7 @@
       "type": 3,
       "api": "csp_SeedhubGuard",
       "ext": "5++kwLhNYm9UrO9wh7Dl7eKamTee4s/5",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0,
       "indexs": 0
@@ -396,7 +396,7 @@
       "name": "🎈盘搜┃四盘",
       "type": 3,
       "api": "csp_S_zpsGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
@@ -412,7 +412,7 @@
       "name": "🦋易搜┃四盘",
       "type": 3,
       "api": "csp_S_zpsGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
@@ -428,7 +428,7 @@
       "name": "🐌盘她┃夸父",
       "type": 3,
       "api": "csp_YpanSoGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0,
       "ext": {
@@ -440,7 +440,7 @@
       "name": "🐞盘他┃嘟嘟",
       "type": 3,
       "api": "csp_BpanSoGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0,
       "ext": {
@@ -452,7 +452,7 @@
       "name": "🌶️抠抠┃搜搜",
       "type": 3,
       "api": "csp_KkSsGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0,
       "ext": {
@@ -464,7 +464,7 @@
       "name": "🌈优汐┃搜搜",
       "type": 3,
       "api": "csp_UuSsGuard",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0,
       "ext": {
@@ -745,7 +745,7 @@
       "type": 3,
       "api": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/drpy2.min.js",
       "ext": "https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/FTY/%E7%9B%98%E4%BB%96.js",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 1,
       "changeable": 0
     },
