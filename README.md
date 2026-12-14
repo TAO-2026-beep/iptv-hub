@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/tvbox.json
 [![IPTV 订阅](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/shield.json)](https://github.com/TAO-2026-beep/iptv-hub)
 
 <!-- STATUS_START -->
-- 最近更新：2026-12-14 17:17:19（北京时间）
+- 最近更新：2026-12-14 17:17:39（北京时间）
 - 直播：92 个频道，110 条线路（去重后 68 个频道），IPv6 线路 0
   - 央视频道：30 个
   - 卫视频道：55 个

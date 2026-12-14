@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 17:17:19",
+  "updated_at": "2026-12-14 17:17:39",
   "repo": "TAO-2026-beep/iptv-hub",
   "overall": {
     "ok": true,
@@ -28,7 +28,7 @@
     "spider": ""
   },
   "fetch": {
-    "last_run": "2026-12-14 17:17:19",
+    "last_run": "2026-12-14 17:17:39",
     "errors": []
   }
 }
