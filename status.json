@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-14 20:49:14",
+  "updated_at": "2026-12-15 18:56:21",
   "repo": "TAO-2026-beep/iptv-hub",
   "overall": {
     "ok": true,
-    "sources_ok": 106,
-    "sources_total": 106,
+    "sources_ok": 112,
+    "sources_total": 112,
     "color": "brightgreen"
   },
   "live": {
     "channels": 92,
-    "lines": 106,
+    "lines": 112,
     "ipv6": 0,
     "uniq_names": 68,
     "groups": {
@@ -28,7 +28,7 @@
     "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/jar/fan.txt;md5;fa149671d3bfb3a718b98c77f47cef45"
   },
   "fetch": {
-    "last_run": "2026-12-14 20:49:14",
+    "last_run": "2026-12-15 18:56:21",
     "errors": []
   }
 }
