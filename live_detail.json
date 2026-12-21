@@ -1,28 +1,29 @@
 {
   "groups": {
     "央视": 23,
-    "卫视": 214,
-    "港台": 80,
+    "卫视": 207,
+    "港台": 81,
     "金鹰动画": 29
   },
-  "candidates": 2339,
+  "candidates": 2343,
   "probed": true,
-  "alive": 232,
+  "alive": 235,
   "probe_reasons": {
-    "URLError": 485,
-    "ct": 268,
-    "http-404": 45,
+    "URLError": 457,
+    "ct": 273,
+    "http-404": 46,
+    "unknown-ct": 7,
     "m3u8-body": 14,
-    "http-403": 52,
+    "http-403": 73,
     "http-500": 25,
-    "http-429": 9,
-    "TimeoutError": 18,
+    "TimeoutError": 17,
     "html-page": 3,
-    "http-502": 9,
+    "http-502": 8,
+    "http-429": 5,
     "http-302": 1,
     "http-523": 4,
     "http-304": 3,
-    "unknown-ct": 3,
+    "http-418": 1,
     "http-409": 1
   }
 }
