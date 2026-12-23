@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-19 20:59:20",
+  "updated_at": "2026-12-23 18:42:09",
   "repo": "TAO-2026-beep/iptv-hub",
   "overall": {
     "ok": true,
-    "sources_ok": 88,
-    "sources_total": 88,
+    "sources_ok": 97,
+    "sources_total": 97,
     "color": "brightgreen"
   },
   "live": {
-    "channels": 65,
-    "lines": 88,
+    "channels": 58,
+    "lines": 97,
     "ipv6": 0,
-    "uniq_names": 50,
+    "uniq_names": 49,
     "groups": {
       "央视频道": 20,
-      "卫视频道": 39,
-      "金鹰少儿": 6
+      "卫视频道": 33,
+      "金鹰少儿": 5
     },
     "probed": false,
     "probe_note": "状态文件由 sync-publish.mjs 派生，未重新探测；可用性以理论验证（preflight 六道闸门）结论为准"
@@ -28,7 +28,7 @@
     "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/jar/fan.txt;md5;fa149671d3bfb3a718b98c77f47cef45"
   },
   "fetch": {
-    "last_run": "2026-12-19 20:59:20",
+    "last_run": "2026-12-23 18:42:09",
     "errors": []
   }
 }
