@@ -1,49 +1,34 @@
 {
-  "updated_at": "2026-12-22 04:46:34",
+  "updated_at": "2026-12-19 20:59:20",
   "repo": "TAO-2026-beep/iptv-hub",
   "overall": {
     "ok": true,
-    "sources_ok": 4,
-    "sources_total": 4,
+    "sources_ok": 88,
+    "sources_total": 88,
     "color": "brightgreen"
   },
   "live": {
-    "channels": 340,
+    "channels": 65,
+    "lines": 88,
+    "ipv6": 0,
+    "uniq_names": 50,
     "groups": {
-      "央视": 23,
-      "卫视": 207,
-      "港台": 81,
-      "金鹰动画": 29
+      "央视频道": 20,
+      "卫视频道": 39,
+      "金鹰少儿": 6
     },
-    "candidates": 2343,
-    "probed": true,
-    "alive": 235,
-    "probe_reasons": {
-      "URLError": 457,
-      "ct": 273,
-      "http-404": 46,
-      "unknown-ct": 7,
-      "m3u8-body": 14,
-      "http-403": 73,
-      "http-500": 25,
-      "TimeoutError": 17,
-      "html-page": 3,
-      "http-502": 8,
-      "http-429": 5,
-      "http-302": 1,
-      "http-523": 4,
-      "http-304": 3,
-      "http-418": 1,
-      "http-409": 1
-    }
+    "probed": false,
+    "probe_note": "状态文件由 sync-publish.mjs 派生，未重新探测；可用性以理论验证（preflight 六道闸门）结论为准"
   },
   "tvbox": {
-    "sites": 140,
-    "lives": 7,
-    "parses": 41
+    "sites": 80,
+    "searchable": 51,
+    "lives": 1,
+    "parses": 41,
+    "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/TAO-2026-beep/iptv-hub/main/vod/jar/fan.txt;md5;fa149671d3bfb3a718b98c77f47cef45"
   },
   "fetch": {
-    "last_run": "2026-12-22 04:35:18",
+    "last_run": "2026-12-19 20:59:20",
     "errors": []
   }
 }
