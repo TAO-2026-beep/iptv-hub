@@ -6,11 +6,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 190,
-    "searchMs": 188,
+    "ms": 255,
+    "searchMs": 812,
     "error": ""
   },
   {
@@ -20,11 +20,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 589,
-    "searchMs": 264,
+    "ms": 441,
+    "searchMs": 227,
     "error": ""
   },
   {
@@ -34,11 +34,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 877,
-    "searchMs": 497,
+    "ms": 1144,
+    "searchMs": 629,
     "error": ""
   },
   {
@@ -48,11 +48,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 54,
-    "total": 50231,
+    "total": 50248,
     "hits": 7,
     "searchHits": 7,
-    "ms": 323,
-    "searchMs": 976,
+    "ms": 271,
+    "searchMs": 2264,
     "error": ""
   },
   {
@@ -62,11 +62,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 120140,
+    "total": 120228,
     "hits": 8,
     "searchHits": 8,
-    "ms": 99,
-    "searchMs": 68,
+    "ms": 119,
+    "searchMs": 61,
     "error": ""
   },
   {
@@ -76,11 +76,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 51,
-    "total": 77789,
+    "total": 77860,
     "hits": 3,
     "searchHits": 3,
-    "ms": 627,
-    "searchMs": 482,
+    "ms": 852,
+    "searchMs": 509,
     "error": ""
   },
   {
@@ -90,11 +90,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 42,
-    "total": 93758,
+    "total": 93814,
     "hits": 8,
     "searchHits": 8,
-    "ms": 685,
-    "searchMs": 201,
+    "ms": 363,
+    "searchMs": 149,
     "error": ""
   },
   {
@@ -104,11 +104,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121811,
+    "total": 121900,
     "hits": 8,
     "searchHits": 8,
-    "ms": 180,
-    "searchMs": 107,
+    "ms": 144,
+    "searchMs": 100,
     "error": ""
   },
   {
@@ -118,11 +118,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121794,
+    "total": 121878,
     "hits": 8,
     "searchHits": 8,
-    "ms": 187,
-    "searchMs": 118,
+    "ms": 73,
+    "searchMs": 100,
     "error": ""
   },
   {
@@ -132,11 +132,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 59,
-    "total": 127534,
+    "total": 127556,
     "hits": 20,
     "searchHits": 20,
-    "ms": 253,
-    "searchMs": 243,
+    "ms": 269,
+    "searchMs": 229,
     "error": ""
   },
   {
@@ -146,11 +146,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 63,
-    "total": 128146,
+    "total": 128197,
     "hits": 20,
     "searchHits": 20,
-    "ms": 81,
-    "searchMs": 172,
+    "ms": 172,
+    "searchMs": 163,
     "error": ""
   },
   {
@@ -160,11 +160,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 63,
-    "total": 128146,
+    "total": 128197,
     "hits": 20,
     "searchHits": 20,
-    "ms": 277,
-    "searchMs": 256,
+    "ms": 279,
+    "searchMs": 180,
     "error": ""
   },
   {
@@ -174,11 +174,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 63,
-    "total": 128146,
+    "total": 128197,
     "hits": 20,
     "searchHits": 20,
-    "ms": 302,
-    "searchMs": 272,
+    "ms": 223,
+    "searchMs": 244,
     "error": ""
   },
   {
@@ -188,11 +188,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121216,
+    "total": 121304,
     "hits": 8,
     "searchHits": 8,
-    "ms": 167,
-    "searchMs": 137,
+    "ms": 128,
+    "searchMs": 234,
     "error": ""
   },
   {
@@ -202,11 +202,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 120898,
+    "total": 120990,
     "hits": 8,
     "searchHits": 8,
-    "ms": 310,
-    "searchMs": 262,
+    "ms": 267,
+    "searchMs": 265,
     "error": ""
   },
   {
@@ -216,11 +216,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 43,
-    "total": 72816,
+    "total": 72838,
     "hits": 9,
     "searchHits": 9,
-    "ms": 1047,
-    "searchMs": 1435,
+    "ms": 1545,
+    "searchMs": 2207,
     "error": ""
   },
   {
@@ -230,11 +230,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 43,
-    "total": 72816,
+    "total": 72838,
     "hits": 9,
     "searchHits": 9,
-    "ms": 1070,
-    "searchMs": 1818,
+    "ms": 1532,
+    "searchMs": 2140,
     "error": ""
   },
   {
@@ -244,11 +244,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121794,
+    "total": 121886,
     "hits": 8,
     "searchHits": 8,
-    "ms": 718,
-    "searchMs": 161,
+    "ms": 546,
+    "searchMs": 378,
     "error": ""
   },
   {
@@ -258,11 +258,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 32,
-    "total": 85799,
+    "total": 85827,
     "hits": 7,
     "searchHits": 7,
-    "ms": 265,
-    "searchMs": 254,
+    "ms": 412,
+    "searchMs": 281,
     "error": ""
   },
   {
@@ -272,11 +272,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 177129,
+    "total": 177291,
     "hits": 20,
     "searchHits": 20,
-    "ms": 1020,
-    "searchMs": 860,
+    "ms": 962,
+    "searchMs": 919,
     "error": ""
   },
   {
@@ -286,11 +286,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 177129,
+    "total": 177291,
     "hits": 20,
     "searchHits": 20,
-    "ms": 552,
-    "searchMs": 527,
+    "ms": 547,
+    "searchMs": 536,
     "error": ""
   },
   {
@@ -300,11 +300,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 40,
-    "total": 169798,
+    "total": 169989,
     "hits": 20,
     "searchHits": 20,
-    "ms": 755,
-    "searchMs": 689,
+    "ms": 404,
+    "searchMs": 324,
     "error": ""
   },
   {
@@ -314,11 +314,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 40,
-    "total": 169798,
+    "total": 169989,
     "hits": 20,
     "searchHits": 20,
-    "ms": 1165,
-    "searchMs": 734,
+    "ms": 1246,
+    "searchMs": 13020,
     "error": ""
   },
   {
@@ -328,11 +328,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 121841,
+    "total": 121933,
     "hits": 8,
     "searchHits": 8,
-    "ms": 265,
-    "searchMs": 188,
+    "ms": 258,
+    "searchMs": 191,
     "error": ""
   },
   {
@@ -342,11 +342,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121730,
+    "total": 121822,
     "hits": 8,
     "searchHits": 8,
-    "ms": 876,
-    "searchMs": 697,
+    "ms": 898,
+    "searchMs": 722,
     "error": ""
   },
   {
@@ -356,11 +356,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 39,
-    "total": 92907,
+    "total": 92998,
     "hits": 6,
     "searchHits": 6,
-    "ms": 963,
-    "searchMs": 413,
+    "ms": 922,
+    "searchMs": 482,
     "error": ""
   },
   {
@@ -370,11 +370,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 39,
-    "total": 92907,
+    "total": 92998,
     "hits": 6,
     "searchHits": 6,
-    "ms": 1470,
-    "searchMs": 1018,
+    "ms": 1522,
+    "searchMs": 1063,
     "error": ""
   },
   {
@@ -384,11 +384,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 42,
-    "total": 93758,
+    "total": 93814,
     "hits": 8,
     "searchHits": 8,
-    "ms": 346,
-    "searchMs": 145,
+    "ms": 767,
+    "searchMs": 301,
     "error": ""
   },
   {
@@ -398,25 +398,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 46418,
+    "total": 46444,
     "hits": 4,
     "searchHits": 4,
-    "ms": 1807,
-    "searchMs": 970,
-    "error": ""
-  },
-  {
-    "id": "cjlz",
-    "name": "量子m3u8",
-    "url": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
-    "enabled": true,
-    "timeout": 8,
-    "classes": 40,
-    "total": 169789,
-    "hits": 20,
-    "searchHits": 20,
-    "ms": 877,
-    "searchMs": 784,
+    "ms": 1864,
+    "searchMs": 1189,
     "error": ""
   },
   {
@@ -426,11 +412,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 120140,
+    "total": 120232,
     "hits": 8,
     "searchHits": 8,
-    "ms": 59,
-    "searchMs": 179,
+    "ms": 60,
+    "searchMs": 227,
     "error": ""
   },
   {
@@ -440,11 +426,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 30,
-    "total": 62266,
+    "total": 62336,
     "hits": 5,
     "searchHits": 5,
-    "ms": 468,
-    "searchMs": 144,
+    "ms": 210,
+    "searchMs": 131,
     "error": ""
   },
   {
@@ -454,11 +440,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 42,
-    "total": 93752,
+    "total": 93808,
     "hits": 8,
     "searchHits": 8,
-    "ms": 368,
-    "searchMs": 391,
+    "ms": 469,
+    "searchMs": 243,
     "error": ""
   },
   {
@@ -468,11 +454,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121811,
+    "total": 121899,
     "hits": 8,
     "searchHits": 8,
-    "ms": 117,
-    "searchMs": 378,
+    "ms": 99,
+    "searchMs": 285,
     "error": ""
   },
   {
@@ -482,11 +468,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121216,
+    "total": 121308,
     "hits": 8,
     "searchHits": 8,
-    "ms": 125,
-    "searchMs": 244,
+    "ms": 92,
+    "searchMs": 309,
     "error": ""
   },
   {
@@ -496,11 +482,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 51,
-    "total": 77789,
+    "total": 77860,
     "hits": 3,
     "searchHits": 3,
-    "ms": 345,
-    "searchMs": 1405,
+    "ms": 461,
+    "searchMs": 1438,
     "error": ""
   },
   {
@@ -510,11 +496,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 762,
-    "searchMs": 536,
+    "ms": 1088,
+    "searchMs": 624,
     "error": ""
   },
   {
@@ -524,11 +510,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121730,
+    "total": 121822,
     "hits": 8,
     "searchHits": 8,
-    "ms": 688,
-    "searchMs": 480,
+    "ms": 706,
+    "searchMs": 320,
     "error": ""
   },
   {
@@ -538,11 +524,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 39,
-    "total": 92907,
+    "total": 92998,
     "hits": 6,
     "searchHits": 6,
-    "ms": 985,
-    "searchMs": 958,
+    "ms": 1078,
+    "searchMs": 1030,
     "error": ""
   },
   {
@@ -552,11 +538,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 188,
-    "searchMs": 186,
+    "ms": 254,
+    "searchMs": 983,
     "error": ""
   },
   {
@@ -566,11 +552,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 30,
-    "total": 62656,
+    "total": 62726,
     "hits": 5,
     "searchHits": 5,
-    "ms": 880,
-    "searchMs": 109,
+    "ms": 113,
+    "searchMs": 104,
     "error": ""
   },
   {
@@ -580,11 +566,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 40,
-    "total": 169798,
+    "total": 169989,
     "hits": 20,
     "searchHits": 20,
-    "ms": 565,
-    "searchMs": 516,
+    "ms": 540,
+    "searchMs": 288,
     "error": ""
   },
   {
@@ -594,11 +580,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 44,
-    "total": 121216,
+    "total": 121308,
     "hits": 8,
     "searchHits": 8,
-    "ms": 257,
-    "searchMs": 218,
+    "ms": 268,
+    "searchMs": 230,
     "error": ""
   },
   {
@@ -608,11 +594,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 59,
-    "total": 127534,
+    "total": 127556,
     "hits": 20,
     "searchHits": 20,
-    "ms": 309,
-    "searchMs": 171,
+    "ms": 211,
+    "searchMs": 221,
     "error": ""
   },
   {
@@ -622,11 +608,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 177129,
+    "total": 177291,
     "hits": 20,
     "searchHits": 20,
     "ms": 537,
-    "searchMs": 482,
+    "searchMs": 506,
     "error": ""
   },
   {
@@ -636,11 +622,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 40,
-    "total": 169798,
+    "total": 169989,
     "hits": 20,
     "searchHits": 20,
-    "ms": 905,
-    "searchMs": 855,
+    "ms": 1172,
+    "searchMs": 882,
     "error": ""
   },
   {
@@ -650,11 +636,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 53,
-    "total": 68172,
+    "total": 68190,
     "hits": 6,
     "searchHits": 6,
-    "ms": 281,
-    "searchMs": 132,
+    "ms": 226,
+    "searchMs": 215,
     "error": ""
   },
   {
@@ -664,11 +650,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 70,
-    "total": 194097,
+    "total": 194272,
     "hits": 12,
     "searchHits": 12,
-    "ms": 851,
-    "searchMs": 3075,
+    "ms": 828,
+    "searchMs": 2056,
     "error": ""
   },
   {
@@ -678,11 +664,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 48,
-    "total": 177129,
+    "total": 177291,
     "hits": 20,
     "searchHits": 20,
-    "ms": 520,
-    "searchMs": 501,
+    "ms": 524,
+    "searchMs": 506,
     "error": ""
   },
   {
@@ -692,11 +678,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 32,
-    "total": 85799,
+    "total": 85827,
     "hits": 7,
     "searchHits": 7,
-    "ms": 464,
-    "searchMs": 128,
+    "ms": 274,
+    "searchMs": 219,
     "error": ""
   },
   {
@@ -706,11 +692,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 31,
-    "total": 99816,
+    "total": 99835,
     "hits": 8,
     "searchHits": 8,
-    "ms": 723,
-    "searchMs": 744,
+    "ms": 146,
+    "searchMs": 147,
     "error": ""
   },
   {
@@ -720,10 +706,10 @@
     "enabled": true,
     "timeout": 8,
     "classes": 33,
-    "total": 106981,
+    "total": 107050,
     "hits": -1,
     "searchHits": -1,
-    "ms": 465,
+    "ms": 316,
     "searchMs": 0,
     "error": ""
   },
@@ -734,11 +720,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 42,
-    "total": 93758,
+    "total": 93814,
     "hits": 8,
     "searchHits": 8,
-    "ms": 366,
-    "searchMs": 300,
+    "ms": 776,
+    "searchMs": 368,
     "error": ""
   },
   {
@@ -748,11 +734,11 @@
     "enabled": true,
     "timeout": 8,
     "classes": 30,
-    "total": 172731,
+    "total": 172949,
     "hits": 9,
     "searchHits": 9,
-    "ms": 1239,
-    "searchMs": 2643,
+    "ms": 1321,
+    "searchMs": 2521,
     "error": ""
   }
 ]
