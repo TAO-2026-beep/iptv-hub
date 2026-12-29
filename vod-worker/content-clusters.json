@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28 10:32:11",
-  "sources_total": 54,
-  "measured": 53,
-  "unmeasured": 1,
+  "generated_at": "2026-12-29 10:11:04",
+  "sources_total": 53,
+  "measured": 51,
+  "unmeasured": 2,
   "fingerprint_channels": 27,
-  "content_libraries": 18,
+  "content_libraries": 16,
   "groups": [
     {
       "names": [
@@ -30,7 +30,7 @@
         "https://jyzyapi.com/api.php/provide/vod/"
       ],
       "classes": 44,
-      "total": 121560
+      "total": 121644
     },
     {
       "names": [
@@ -50,7 +50,7 @@
         "https://cj.ffzyapi.com/api.php/provide/vod/"
       ],
       "classes": 31,
-      "total": 99909
+      "total": 99927
     },
     {
       "names": [
@@ -68,7 +68,7 @@
         "https://cj.lziapi.com/api.php/provide/vod/"
       ],
       "classes": 40,
-      "total": 170501
+      "total": 170552
     },
     {
       "names": [
@@ -84,7 +84,7 @@
         "https://apibfzy.com/api.php/provide/vod/"
       ],
       "classes": 48,
-      "total": 177734
+      "total": 177837
     },
     {
       "names": [
@@ -100,7 +100,7 @@
         "https://caiji.moduapi.cc/api.php/provide/vod/"
       ],
       "classes": 42,
-      "total": 93980
+      "total": 94027
     },
     {
       "names": [
@@ -116,7 +116,7 @@
         "https://hhzyapi.com/api.php/provide/vod/"
       ],
       "classes": 48,
-      "total": 122186
+      "total": 122269
     },
     {
       "names": [
@@ -130,7 +130,7 @@
         "https://cj.rycjapi.com/api.php/provide/vod/"
       ],
       "classes": 39,
-      "total": 93270
+      "total": 93355
     },
     {
       "names": [
@@ -144,7 +144,7 @@
         "https://api.wujinapi.me/api.php/provide/vod/"
       ],
       "classes": 63,
-      "total": 128518
+      "total": 128550
     },
     {
       "names": [
@@ -156,7 +156,7 @@
         "https://360zy.com/api.php/provide/vod/"
       ],
       "classes": 51,
-      "total": 78080
+      "total": 78124
     },
     {
       "names": [
@@ -168,7 +168,7 @@
         "https://api.ukuapi88.com/api.php/provide/vod"
       ],
       "classes": 30,
-      "total": 62478
+      "total": 62534
     },
     {
       "names": [
@@ -180,7 +180,7 @@
         "https://api.dyttcj.com/api.php/provide/vod/at/json/"
       ],
       "classes": 32,
-      "total": 85873
+      "total": 85892
     },
     {
       "names": [
@@ -192,7 +192,7 @@
         "https://api.zuidapi.com/api.php/provide/vod/"
       ],
       "classes": 59,
-      "total": 127712
+      "total": 127724
     },
     {
       "names": [
@@ -204,7 +204,7 @@
         "https://www.iqiyizyapi.com/api.php/provide/vod/"
       ],
       "classes": 43,
-      "total": 73040
+      "total": 73048
     },
     {
       "names": [
@@ -214,17 +214,7 @@
         "https://ikunzyapi.com/api.php/provide/vod"
       ],
       "classes": 53,
-      "total": 68236
-    },
-    {
-      "names": [
-        "lovedan.net"
-      ],
-      "urls": [
-        "https://lovedan.net/api.php/provide/vod"
-      ],
-      "classes": 70,
-      "total": 194753
+      "total": 68248
     },
     {
       "names": [
@@ -234,7 +224,7 @@
         "https://www.gnpt.net/api.php/provide/vod"
       ],
       "classes": 30,
-      "total": 173296
+      "total": 173412
     },
     {
       "names": [
@@ -244,17 +234,7 @@
         "https://api.zeqaht.com/api.php/provide/vod/"
       ],
       "classes": 48,
-      "total": 46512
-    },
-    {
-      "names": [
-        "百度资源"
-      ],
-      "urls": [
-        "https://api.apibdzy.com/api.php/provide/vod/"
-      ],
-      "classes": 54,
-      "total": 50292
+      "total": 46533
     }
   ]
 }
